@@ -27,12 +27,12 @@
     <section id="setup">
       <h2>開始測驗</h2>
       <div class="callout"><strong>聽力題請用 Chrome 開啟。</strong>請先按「測試聲音」確認聽得到。計時固定 10 分鐘，時間到會自動交卷。</div>
-      <p>全選單元時，每次約 24 題：聽力 6、單字 6、片語 4、文法 4、課文理解 4。題目從題庫抽出並打亂。本課文法是 the...the...（愈……愈……）和 so that（表目的）。聽力用瀏覽器的英文語音（en-US）。</p>
+      <p>全選單元時，每次 27 題：聽單字 3、聽課文 3、A1 英英解釋 3、單字 6、片語 4、文法 4、課文理解 4。題目從題庫抽出並打亂。聽力用瀏覽器的英文語音（en-US），每題最多播放 2 次，作答前不顯示原文。本課文法是 the...the...（愈……愈……）和 so that（表目的）。</p>
       <p><button type="button" class="btn" id="test-sound">測試聲音</button></p>
       <p id="sound-msg"></p>
       <label class="toggle"><input type="checkbox" id="slow"> 較慢語速</label>
       <p>選擇要考的單元：</p>
-      <label class="toggle"><input type="checkbox" id="on-listening" checked> <span id="listening-label">聽力（6 題）</span></label>
+      <label class="toggle"><input type="checkbox" id="on-listening" checked> <span id="listening-label">聽力（9 題）</span></label>
       <label class="toggle"><input type="checkbox" id="on-vocab" checked> 單字（6 題）</label>
       <label class="toggle"><input type="checkbox" id="on-phrase" checked> 片語（4 題）</label>
       <label class="toggle"><input type="checkbox" id="on-grammar" checked> 文法（4 題）</label>
@@ -57,6 +57,7 @@
         <div class="btnrow">
           <button type="button" class="btn" id="play">播放</button>
           <button type="button" class="btn quiet hidden" id="skip-listening">略過聽力，繼續作答</button>
+          <span class="meta">每題最多 2 次</span>
         </div>
         <p id="quiz-sound-msg"></p>
       </div>

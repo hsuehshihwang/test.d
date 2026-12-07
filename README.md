@@ -26,7 +26,7 @@
 
 - 第 4 課 Sniffing Out More Than Just Bones：六支影片（概覽＋單字、片語、課文上下、文法、全英文複習），每支有字幕，並附 YouTube 連結。播放清單：https://www.youtube.com/playlist?list=PLR9y0IjFrr2Y
 - 第 5 課 The Life of a Plastic Bag：單字聽寫（基本測試 #1–37、認識字彙 #38–53）和可展開的故事心智圖。聽寫先播 `audio/l5-tts/` 的 MP3，播不了才用 `speechSynthesis`。
-- 第 8 課 Convenience Stores：10 分鐘限時測驗（約 24 題，含 6 題聽力）、A1 英英解釋單字問答（含純音檔）和文法影片。聽力用 `speechSynthesis`、語言 `en-US`。時間到會自動交卷。
+- 第 8 課 Convenience Stores：10 分鐘限時測驗（27 題，含 9 題聽力，其中 3 題是 A1 英英解釋）、A1 英英解釋單字問答（含純音檔）和文法影片。聽力用 `speechSynthesis`、語言 `en-US`，每題最多 2 次。時間到會自動交卷。
 - 第 9 課 Fighting for or against Graffiti：兩支預習影片。
 
 每部影片播完會用這台瀏覽器的 `localStorage`（鍵 `hsenglish.watch.v1`）記下觀看次數，也可以勾「已看完」。

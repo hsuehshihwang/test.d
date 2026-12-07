@@ -28,6 +28,7 @@
     usedSec: 0,
     timedOut: false,
     played: false,
+    plays: {},
     retryWrong: false
   };
   var endAt = 0;
@@ -163,7 +164,7 @@
   function paintSetup() {
     document.getElementById("on-listening").checked = state.onListening && state.speechReady;
     document.getElementById("on-listening").disabled = !state.speechReady;
-    document.getElementById("listening-label").textContent = state.speechReady ? "聽力（6 題）" : "聽力（這個瀏覽器無法播放，將自動略過）";
+    document.getElementById("listening-label").textContent = state.speechReady ? "聽力（9 題）" : "聽力（這個瀏覽器無法播放，將自動略過）";
     document.getElementById("on-vocab").checked = state.onVocab;
     document.getElementById("on-phrase").checked = state.onPhrase;
     document.getElementById("on-grammar").checked = state.onGrammar;
@@ -179,13 +180,18 @@
   function paintQuestion() {
     var q = current();
     if (!q) return;
-    document.getElementById("q-heading").textContent = SECTION_LABEL[q.section] + "　第 " + (state.index + 1) + " 題，共 " + state.questions.length + " 題";
+    var heading = SECTION_LABEL[q.section];
+    if (q.group) heading += "　" + q.group;
+    document.getElementById("q-heading").textContent = heading + "　第 " + (state.index + 1) + " 題，共 " + state.questions.length + " 題";
     document.getElementById("q-callout").classList.toggle("hidden", q.section !== "listening");
     document.getElementById("q-prompt").textContent = q.prompt;
     var listen = document.getElementById("q-listen");
     listen.classList.toggle("hidden", !q.speak);
     document.getElementById("slow-q").checked = state.slow;
-    document.getElementById("play").textContent = state.played ? "再聽一次" : "播放";
+    var used = state.plays[q.id] || 0;
+    var playBtn = document.getElementById("play");
+    playBtn.disabled = used >= 2;
+    playBtn.textContent = used >= 2 ? "已播放 2 次" : (used === 1 ? "再聽一次" : "播放");
     document.getElementById("skip-listening").classList.toggle("hidden", q.section !== "listening");
     document.getElementById("quiz-sound-msg").textContent = state.soundMsg;
     var options = document.getElementById("options");
@@ -289,7 +295,7 @@
         block.appendChild(p);
       }
       line(SECTION_LABEL[q.section] + " · " + q.prompt);
-      if (q.speak) line("朗讀內容：" + q.speak);
+      if (q.speak) line((q.group ? "英文解釋：" : "朗讀內容：") + q.speak);
       line("你的答案：" + givenLabel);
       line("正確答案：" + correctLabel);
       line(q.explain);
@@ -376,6 +382,7 @@
     if (includeListening) {
       add(pick(LISTENING_WORDS, 3));
       add(pick(LISTENING_SENTS, 3));
+      add(pick(LISTENING_A1, 3));
     }
     if (state.onVocab) add(pick(VOCAB, 6));
     if (state.onPhrase) add(pick(PHRASES, 4));
@@ -391,6 +398,7 @@
     state.index = 0;
     state.answers = {};
     state.played = false;
+    state.plays = {};
     state.retryWrong = wrongOnly;
     state.timedOut = false;
     state.usedSec = 0;
@@ -529,9 +537,16 @@
   document.getElementById("play").addEventListener("click", function () {
     var q = current();
     if (!q || !q.speak) return;
+    if ((state.plays[q.id] || 0) >= 2) return;
     var ok = speakEnglish(q.speak, state.slow);
+    if (!ok) {
+      state.soundMsg = "無法播放語音。可以略過聽力，計時仍會繼續。";
+      paintQuestion();
+      return;
+    }
+    state.plays[q.id] = (state.plays[q.id] || 0) + 1;
     state.played = true;
-    state.soundMsg = ok ? "" : "無法播放語音。可以略過聽力，計時仍會繼續。";
+    state.soundMsg = "";
     paintQuestion();
   });
   document.getElementById("skip-listening").addEventListener("click", skipListeningNow);
