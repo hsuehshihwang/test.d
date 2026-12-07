@@ -5,7 +5,7 @@
     vocab: "單字",
     phrase: "片語",
     grammar: "文法",
-    reading: "課文理解"
+    reading: "Reading Comprehension"
   };
   var state = {
     phase: "setup",
