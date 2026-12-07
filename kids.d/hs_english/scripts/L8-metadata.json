@@ -1,0 +1,46 @@
+{
+  "videos": [
+    {
+      "title": "高中英文 第八課 單字片語 A1 英英問答複習｜Convenience Stores: Where Our Wallets Are Always Open",
+      "description": "配合高中英文第八課〈Convenience Stores: Where Our Wallets Are Always Open〉的單字與片語複習影片。\n\n用法：先聽女聲用簡單英文解釋，在 5 秒倒數內說出英文單字或片語，再聽男聲公布答案。畫面上會顯示詞性與課本中文意思。\n\n內容：Words for Production 全部（含課本列出的衍生字）與 Idioms and Phrases，共 28 題。不含認識字彙。\n\n語速略慢。適合高一課後複習與聽寫練習。\n",
+      "tags": [
+        "高中英文",
+        "第八課",
+        "單字",
+        "片語",
+        "A1",
+        "英英解釋",
+        "Convenience Stores",
+        "聽寫",
+        "複習"
+      ],
+      "file": "L8-vocab-A1-QA.mp4",
+      "srt": "L8-vocab-A1-QA.srt",
+      "lesson": "Lesson 8 Convenience Stores: Where Our Wallets Are Always Open",
+      "item_count": 28,
+      "language": "en",
+      "playlist_hint": "高中英文",
+      "privacy_hint": "unlisted",
+      "uploaded": false,
+      "id": "l8-vocab-qa"
+    },
+    {
+      "id": "l8-grammar",
+      "title": "高中英文 第八課 文法教學｜the..., the... 與 so that｜Convenience Stores",
+      "description": "配合高中英文第八課〈Convenience Stores: Where Our Wallets Are Always Open〉的文法教學影片。\n\n兩個重點：\n1. The + comparative..., the + comparative...（愈……愈……）\n2. so that 表目的（Action vs. purpose）\n\n先看課本句型與課文原句，再聽分級英文例句，並練習改寫與合併。倒數五秒後公布答案。片尾有全英文總複習。文法較弱的同學可以暫停、跟讀。\n",
+      "file": "L8-grammar.mp4",
+      "srt": "L8-grammar.srt",
+      "lesson": "Lesson 8 Convenience Stores: Where Our Wallets Are Always Open",
+      "grammar_points": [
+        "The + comparative + S + V..., the + comparative + S + V....",
+        "so that (Action vs. purpose)"
+      ],
+      "duration_sec": 635.105,
+      "english_share": 0.535,
+      "language": "zh-TW / en",
+      "playlist_hint": "高中英文",
+      "privacy_hint": "unlisted",
+      "uploaded": false
+    }
+  ]
+}

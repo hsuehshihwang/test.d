@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>高中英文 第八課 限時測驗</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="quiz-top">
+    <div class="wrap">
+      <div>
+        <strong>高中英文 第八課 限時測驗</strong>
+        <div>Convenience Stores: Where Our Wallets Are Always Open</div>
+      </div>
+      <a href="../index.html">回學習站</a>
+    </div>
+  </header>
+  <div id="timerbar" class="timerbar hidden">
+    <div class="wrap">
+      <span class="time" id="time-left">剩餘 10:00</span>
+      <span id="time-q">第 1 / 1 題</span>
+      <div class="progress" style="flex-basis:100%"><div id="time-bar"></div></div>
+    </div>
+  </div>
+  <main class="wrap" style="padding:22px 0 48px">
+    <section id="setup">
+      <h2>開始測驗</h2>
+      <div class="callout"><strong>聽力題請用 Chrome 開啟。</strong>請先按「測試聲音」確認聽得到。計時固定 10 分鐘，時間到會自動交卷。</div>
+      <p>全選單元時，每次約 24 題：聽力 6、單字 6、片語 4、文法 4、課文理解 4。題目從題庫抽出並打亂。本課文法是 the...the...（愈……愈……）和 so that（表目的）。聽力用瀏覽器的英文語音（en-US）。</p>
+      <p><button type="button" class="btn" id="test-sound">測試聲音</button></p>
+      <p id="sound-msg"></p>
+      <label class="toggle"><input type="checkbox" id="slow"> 較慢語速</label>
+      <p>選擇要考的單元：</p>
+      <label class="toggle"><input type="checkbox" id="on-listening" checked> <span id="listening-label">聽力（6 題）</span></label>
+      <label class="toggle"><input type="checkbox" id="on-vocab" checked> 單字（6 題）</label>
+      <label class="toggle"><input type="checkbox" id="on-phrase" checked> 片語（4 題）</label>
+      <label class="toggle"><input type="checkbox" id="on-grammar" checked> 文法（4 題）</label>
+      <label class="toggle"><input type="checkbox" id="on-reading" checked> 課文理解（4 題）</label>
+      <label class="toggle"><input type="checkbox" id="perq"> 每題限時（可選）</label>
+      <label class="field hidden" id="perq-field">每題秒數
+        <select id="perq-sec">
+          <option value="30">30 秒</option>
+          <option value="45" selected>45 秒</option>
+          <option value="60">60 秒</option>
+        </select>
+      </label>
+      <p><button type="button" class="btn" id="start">開始測驗</button></p>
+    </section>
+
+    <section id="quiz" class="hidden">
+      <h2 id="q-heading"></h2>
+      <div id="q-callout" class="callout hidden"><strong>聽力題請用 Chrome 開啟。</strong>作答中不會顯示聽力原文，交卷後才看得到。若沒有聲音，可以略過整個聽力單元，計時不會中斷。</div>
+      <p class="prompt" id="q-prompt"></p>
+      <div id="q-listen" class="hidden">
+        <label class="toggle"><input type="checkbox" id="slow-q"> 較慢語速</label>
+        <div class="btnrow">
+          <button type="button" class="btn" id="play">播放</button>
+          <button type="button" class="btn quiet hidden" id="skip-listening">略過聽力，繼續作答</button>
+        </div>
+        <p id="quiz-sound-msg"></p>
+      </div>
+      <div id="options"></div>
+      <label class="field hidden" id="spell-field">你的答案
+        <input id="spell" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="請輸入英文單字或片語">
+      </label>
+      <div class="btnrow">
+        <button type="button" class="btn quiet" id="prev">上一題</button>
+        <button type="button" class="btn" id="next">下一題</button>
+        <button type="button" class="btn quiet" id="submit-early">交卷</button>
+      </div>
+    </section>
+
+    <section id="result" class="hidden">
+      <h2>成績</h2>
+      <div id="result-flags"></div>
+      <p id="result-score"></p>
+      <div class="scroll">
+        <table class="sheet" id="result-table">
+          <thead><tr><th>單元</th><th>答對</th><th>題數</th></tr></thead>
+          <tbody id="result-body"></tbody>
+        </table>
+      </div>
+      <p id="result-empty" class="hidden">這次沒有計分的題目。</p>
+      <div class="btnrow">
+        <button type="button" class="btn" id="again">再考一次</button>
+        <button type="button" class="btn quiet" id="retry">只重考錯的</button>
+        <button type="button" class="btn quiet" id="back-setup">回到設定</button>
+      </div>
+      <h2>錯題檢討</h2>
+      <div id="review"></div>
+    </section>
+  </main>
+  <script src="l8_data.js"></script>
+  <script src="l8_quiz.js"></script>
+</body>
+</html>

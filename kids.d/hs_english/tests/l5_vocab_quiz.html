@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>高中英文 單字聽寫測驗 · 第 5 課</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="quiz-top">
+    <div class="wrap">
+      <div>
+        <strong>高中英文 單字聽寫測驗</strong>
+        <div>Lesson 5 The Life of a Plastic Bag</div>
+      </div>
+      <a href="../index.html">回學習站</a>
+    </div>
+  </header>
+  <main class="wrap" style="padding:22px 0 48px">
+    <p class="lead" id="summary"></p>
+
+    <section>
+      <h2>快速開始</h2>
+      <div class="btnrow">
+        <button type="button" class="btn" id="basic">基本測試 #1–37</button>
+        <button type="button" class="btn" id="recog">認識字彙 #38–53</button>
+      </div>
+      <p>基本測試是主要單字、衍生字、片語（題號 1–37）。認識字彙是第 38–53 題，含認識字彙 12 個和補充 4 個。出題模式和要不要打亂順序，用下面的設定。</p>
+    </section>
+
+    <section>
+      <h2>聲音</h2>
+      <p>中文題會先播預錄的 MP3。檔案播不了時，改由瀏覽器朗讀。iPhone 或 Android 若沒有聲音，請關掉靜音，再按一次「再唸一次」。</p>
+      <p><button type="button" class="btn" id="test-sound">🔊 測試聲音</button></p>
+      <p id="diag"></p>
+    </section>
+
+    <section id="setup">
+      <h2>設定</h2>
+      <p class="prompt">模式</p>
+      <div class="choices" id="mode">
+        <button type="button" data-mode="zh" aria-pressed="true">中文聽→打英文</button>
+        <button type="button" data-mode="en" aria-pressed="false">英文聽→拼字</button>
+      </div>
+      <label class="field">範圍
+        <select id="scope"></select>
+      </label>
+      <div id="range" class="hidden">
+        <label class="field">從第
+          <input id="from" type="number" min="1" value="1">
+        </label>
+        <label class="field">到第
+          <input id="to" type="number" min="1" value="53">
+        </label>
+        <p>題號見下方單字表。</p>
+      </div>
+      <label class="toggle"><input type="checkbox" id="rand" checked> 隨機順序</label>
+      <label class="toggle"><input type="checkbox" id="show-text" checked> 畫面顯示題目文字（關閉＝純聽）</label>
+      <p><button type="button" class="btn" id="start">開始測驗</button></p>
+      <div id="done" class="hidden card"></div>
+    </section>
+
+    <section id="play" class="hidden">
+      <h2 id="qhead"></h2>
+      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+      <div class="card" style="margin-top:12px">
+        <p id="qtext" class="bigscore"></p>
+        <p id="audio-note"></p>
+        <div class="btnrow">
+          <button type="button" class="btn quiet" id="replay">🔊 再唸一次</button>
+        </div>
+        <label class="field">英文答案
+          <input id="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="輸入英文，按 Enter 送出">
+        </label>
+        <div id="feedback"></div>
+        <div class="btnrow">
+          <button type="button" class="btn" id="submit">送出</button>
+          <button type="button" class="btn quiet" id="hear-en">🔊 聽英文</button>
+          <button type="button" class="btn quiet" id="end">結束測驗</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <details class="ans">
+        <summary><span class="when-closed">顯示單字表</span><span class="when-open">隱藏單字表</span></summary>
+        <div class="scroll">
+          <table class="sheet">
+            <thead>
+              <tr><th>#</th><th>英文</th><th>詞性</th><th>中文</th><th>分類</th></tr>
+            </thead>
+            <tbody id="word-body"></tbody>
+          </table>
+        </div>
+        <p>＊課本未提供中文，為補充的標準釋義。</p>
+      </details>
+      <p class="scriptlink"><a href="l5_story.html">看單字故事和心智圖</a></p>
+    </section>
+  </main>
+  <script src="l5_data.js"></script>
+  <script src="l5_quiz.js"></script>
+</body>
+</html>

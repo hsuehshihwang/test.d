@@ -1,0 +1,1391 @@
+import {
+  Page,
+  Section,
+  Text,
+  Callout,
+  Button,
+  Toggle,
+  Select,
+  Input,
+  Floating,
+  Table,
+  useState,
+  useEffect,
+  useRef,
+  useGrokTheme,
+  type CSSProperties,
+  type KeyboardEvent,
+  type GrokTheme,
+} from "grok/canvas";
+
+type SectionId = "listening" | "vocab" | "phrase" | "grammar" | "reading";
+type Kind = "mc" | "spell";
+
+type Option = { id: string; text: string };
+
+type Question = {
+  id: string;
+  section: SectionId;
+  kind: Kind;
+  prompt: string;
+  speak?: string;
+  options?: Option[];
+  answer: string;
+  accept?: string[];
+  explain: string;
+};
+
+const SECTION_LABEL: Record<SectionId, string> = {
+  listening: "聽力",
+  vocab: "單字",
+  phrase: "片語",
+  grammar: "文法",
+  reading: "課文理解",
+};
+
+const TOTAL_SECONDS = 600;
+
+const LISTENING_WORDS: Question[] = [
+  {
+    id: "lw1",
+    section: "listening",
+    kind: "spell",
+    prompt: "請聽語音，拼出聽到的英文單字。",
+    speak: "strategy",
+    answer: "strategy",
+    explain: "聽到的單字是 strategy，課本釋義為「策略」。",
+  },
+  {
+    id: "lw2",
+    section: "listening",
+    kind: "spell",
+    prompt: "請聽語音，拼出聽到的英文單字。",
+    speak: "purchase",
+    answer: "purchase",
+    explain: "聽到的單字是 purchase，課本釋義為「購買」。",
+  },
+  {
+    id: "lw3",
+    section: "listening",
+    kind: "spell",
+    prompt: "請聽語音，拼出聽到的英文單字。",
+    speak: "profitable",
+    answer: "profitable",
+    explain: "聽到的單字是 profitable，課本釋義為「有利潤的」。",
+  },
+  {
+    id: "lw4",
+    section: "listening",
+    kind: "mc",
+    prompt: "請聽語音，選出聽到的英文單字。",
+    speak: "visible",
+    options: [
+      { id: "visible", text: "visible" },
+      { id: "familiar", text: "familiar" },
+      { id: "similar", text: "similar" },
+      { id: "clever", text: "clever" },
+    ],
+    answer: "visible",
+    explain: "聽到的單字是 visible，課本釋義為「看得見的」。",
+  },
+  {
+    id: "lw5",
+    section: "listening",
+    kind: "mc",
+    prompt: "請聽語音，選出聽到的英文單字。",
+    speak: "impulse",
+    options: [
+      { id: "impulse", text: "impulse" },
+      { id: "impress", text: "impress" },
+      { id: "improve", text: "improve" },
+      { id: "import", text: "import" },
+    ],
+    answer: "impulse",
+    explain: "聽到的單字是 impulse，課本釋義為「衝動」。",
+  },
+  {
+    id: "lw6",
+    section: "listening",
+    kind: "mc",
+    prompt: "請聽語音，選出聽到的英文單字。",
+    speak: "eventually",
+    options: [
+      { id: "eventually", text: "eventually" },
+      { id: "eventual", text: "eventual" },
+      { id: "evidently", text: "evidently" },
+      { id: "especially", text: "especially" },
+    ],
+    answer: "eventually",
+    explain: "聽到的單字是 eventually，課本釋義為「最後」（副詞）。",
+  },
+  {
+    id: "lw7",
+    section: "listening",
+    kind: "mc",
+    prompt: "請聽語音，選出聽到的英文單字。",
+    speak: "advantage",
+    options: [
+      { id: "advantage", text: "advantage" },
+      { id: "adventure", text: "adventure" },
+      { id: "advance", text: "advance" },
+      { id: "advice", text: "advice" },
+    ],
+    answer: "advantage",
+    explain: "聽到的單字是 advantage，課本釋義為「優勢；有利條件」。",
+  },
+];
+
+const LISTENING_SENTS: Question[] = [
+  {
+    id: "ls1",
+    section: "listening",
+    kind: "mc",
+    prompt: "請聽課文句子，選出最符合的中文意思。",
+    speak: "The more visible the products are, the easier it is for shoppers to notice and purchase them.",
+    options: [
+      { id: "a", text: "＊商品愈容易被看見，購物者就愈容易注意到並購買它們。" },
+      { id: "b", text: "＊商品愈貴，購物者就愈想買。" },
+      { id: "c", text: "＊商品愈便宜，店家就愈容易賺錢。" },
+      { id: "d", text: "＊商品放得愈低，小孩就愈看不到。" },
+    ],
+    answer: "a",
+    explain: "課文原句：The more visible the products are, the easier it is for shoppers to notice and purchase them.（愈…愈…）。中文譯文為補上，已標＊。",
+  },
+  {
+    id: "ls2",
+    section: "listening",
+    kind: "mc",
+    prompt: "請聽課文句子，選出最符合的中文意思。",
+    speak: "The longer people stay inside, the more products they buy.",
+    options: [
+      { id: "a", text: "＊人們進店愈早，買的東西就愈少。" },
+      { id: "b", text: "＊人們在店裡待得愈久，購買的商品就愈多。" },
+      { id: "c", text: "＊人們在店裡待得愈久，就愈想離開。" },
+      { id: "d", text: "＊店裡人愈多，商品就賣得愈貴。" },
+    ],
+    answer: "b",
+    explain: "課文原句：The longer people stay inside, the more products they buy.。中文譯文為補上，已標＊。",
+  },
+  {
+    id: "ls3",
+    section: "listening",
+    kind: "mc",
+    prompt: "請聽課文句子，選出最符合的中文意思。",
+    speak: "These are displayed near cash registers and are thus easily noticed and within quick reach.",
+    options: [
+      { id: "a", text: "＊這些商品藏在倉庫，所以顧客不容易看到。" },
+      { id: "b", text: "＊這些商品掛在天花板上，專門吸引小孩。" },
+      { id: "c", text: "＊這些商品陳列在收銀機附近，因此很容易被注意到，而且伸手可及。" },
+      { id: "d", text: "＊這些商品只能在網路上購買。" },
+    ],
+    answer: "c",
+    explain: "課文原句：These are displayed near cash registers and are thus easily noticed and within quick reach.。中文譯文為補上，已標＊。",
+  },
+  {
+    id: "ls4",
+    section: "listening",
+    kind: "mc",
+    prompt: "請聽課文句子，選出最符合的中文意思。",
+    speak: "Shops take advantage of this by setting up bar-style seating or dining areas.",
+    options: [
+      { id: "a", text: "＊商店利用這一點，設置吧台式座位或用餐區。" },
+      { id: "b", text: "＊商店把座位全數撤走，讓顧客快點離開。" },
+      { id: "c", text: "＊商店把最受歡迎的商品放在較低的貨架上。" },
+      { id: "d", text: "＊商店要求顧客先付錢才能坐下。" },
+    ],
+    answer: "a",
+    explain: "課文原句：Shops take advantage of this by setting up bar-style seating or dining areas.。take advantage of 是「利用」，set up 是「設置」。中文譯文為補上，已標＊。",
+  },
+  {
+    id: "ls5",
+    section: "listening",
+    kind: "mc",
+    prompt: "請聽課文句子，選出最符合的中文意思。",
+    speak: "Products that are aimed at children, such as toys, are placed on lower shelves so that younger shoppers will surely see them.",
+    options: [
+      { id: "a", text: "＊玩具等針對兒童的商品會掛在天花板，讓小孩抬頭看。" },
+      { id: "b", text: "＊針對兒童的商品（例如玩具）會放在較低的貨架上，好讓較年幼的購物者一定看得到。" },
+      { id: "c", text: "＊玩具會放在收銀機旁，說服家長買一送一。" },
+      { id: "d", text: "＊玩具只賣給成人，避免小孩看到。" },
+    ],
+    answer: "b",
+    explain: "課文原句：Products that are aimed at children, such as toys, are placed on lower shelves so that younger shoppers will surely see them.。so that 表目的。中文譯文為補上，已標＊。",
+  },
+  {
+    id: "ls6",
+    section: "listening",
+    kind: "mc",
+    prompt: "請聽課文句子，選出最符合的中文意思。",
+    speak: "To avoid falling into any of the traps above, try to be more aware of the clever strategies convenience stores use to get deeper into your pocket.",
+    options: [
+      { id: "a", text: "＊為了避免掉進上述圈套，要更意識到便利商店用來讓你多花錢的聰明策略。" },
+      { id: "b", text: "＊為了省錢，應該選擇價格最低的便利商店。" },
+      { id: "c", text: "＊要避免花錢，最好完全不進便利商店。" },
+      { id: "d", text: "＊店家的策略很聰明，所以顧客不必擔心花太多錢。" },
+    ],
+    answer: "a",
+    explain: "課文原句：To avoid falling into any of the traps above, try to be more aware of the clever strategies convenience stores use to get deeper into your pocket.。trap 為「圈套」，aware 為「意識到」。中文譯文為補上，已標＊。",
+  },
+];
+
+const VOCAB: Question[] = [
+  {
+    id: "v1",
+    section: "vocab",
+    kind: "mc",
+    prompt: "形容詞，熟悉的",
+    options: [
+      { id: "familiar", text: "familiar" },
+      { id: "similar", text: "similar" },
+      { id: "visible", text: "visible" },
+      { id: "clever", text: "clever" },
+    ],
+    answer: "familiar",
+    explain: "familiar（adj.）在課本中的意思是「熟悉的」。similar 是「相似的」。",
+  },
+  {
+    id: "v2",
+    section: "vocab",
+    kind: "spell",
+    prompt: "名詞，策略",
+    answer: "strategy",
+    explain: "strategy（n.）策略。",
+  },
+  {
+    id: "v3",
+    section: "vocab",
+    kind: "mc",
+    prompt: "形容詞，看得見的",
+    options: [
+      { id: "visible", text: "visible" },
+      { id: "aware", text: "aware" },
+      { id: "similar", text: "similar" },
+      { id: "eventual", text: "eventual" },
+    ],
+    answer: "visible",
+    explain: "visible（adj.）看得見的。aware 是「知道；意識到」。",
+  },
+  {
+    id: "v4",
+    section: "vocab",
+    kind: "spell",
+    prompt: "動詞或名詞，購買",
+    answer: "purchase",
+    explain: "purchase 作動詞或名詞時，課本釋義都是「購買」。",
+  },
+  {
+    id: "v5",
+    section: "vocab",
+    kind: "mc",
+    prompt: "形容詞，有利潤的",
+    options: [
+      { id: "profitable", text: "profitable" },
+      { id: "popular", text: "popular" },
+      { id: "possible", text: "possible" },
+      { id: "powerful", text: "powerful" },
+    ],
+    answer: "profitable",
+    explain: "profitable（adj.）有利潤的。同字根的 profit 可作動詞「獲得好處」或名詞「利潤」。",
+  },
+  {
+    id: "v6",
+    section: "vocab",
+    kind: "spell",
+    prompt: "名詞，利潤",
+    answer: "profit",
+    explain: "profit（n.）利潤。作動詞時意思是「獲得好處」。",
+  },
+  {
+    id: "v7",
+    section: "vocab",
+    kind: "mc",
+    prompt: "副詞，同樣地；相似地",
+    options: [
+      { id: "similarly", text: "similarly" },
+      { id: "similar", text: "similar" },
+      { id: "similarity", text: "similarity" },
+      { id: "simply", text: "simply" },
+    ],
+    answer: "similarly",
+    explain: "similarly（adv.）同樣地；相似地。similar 是形容詞「相似的」，similarity 是名詞「相似性；相似處」。",
+  },
+  {
+    id: "v8",
+    section: "vocab",
+    kind: "mc",
+    prompt: "動詞，針對；對象是",
+    options: [
+      { id: "aim", text: "aim" },
+      { id: "offer", text: "offer" },
+      { id: "display", text: "display" },
+      { id: "urge", text: "urge" },
+    ],
+    answer: "aim",
+    explain: "aim（vt.）針對；對象是。作名詞時意思是「目的；目標」。",
+  },
+  {
+    id: "v9",
+    section: "vocab",
+    kind: "spell",
+    prompt: "名詞，衝動（突然想做某事，通常未經思考後果）",
+    answer: "impulse",
+    explain: "impulse（n.）衝動；課本定義為突然想做某事的衝動，通常未經思考可能的結果。別和 urge（強烈的欲望）搞混。",
+  },
+  {
+    id: "v10",
+    section: "vocab",
+    kind: "mc",
+    prompt: "動詞，催促",
+    options: [
+      { id: "urge", text: "urge" },
+      { id: "trap", text: "trap" },
+      { id: "aim", text: "aim" },
+      { id: "offer", text: "offer" },
+    ],
+    answer: "urge",
+    explain: "urge（vt.）催促。作名詞時意思是「衝動」（強烈的欲望）。",
+  },
+  {
+    id: "v11",
+    section: "vocab",
+    kind: "spell",
+    prompt: "名詞，顧客；客戶",
+    answer: "customer",
+    explain: "customer（n.）顧客；客戶。",
+  },
+  {
+    id: "v12",
+    section: "vocab",
+    kind: "mc",
+    prompt: "名詞，特價",
+    options: [
+      { id: "offer", text: "offer" },
+      { id: "display", text: "display" },
+      { id: "profit", text: "profit" },
+      { id: "purchase", text: "purchase" },
+    ],
+    answer: "offer",
+    explain: "offer（n.）特價。作動詞時意思是「提供」。",
+  },
+  {
+    id: "v13",
+    section: "vocab",
+    kind: "spell",
+    prompt: "名詞，優勢；有利條件",
+    answer: "advantage",
+    explain: "advantage（n.）優勢；有利條件。片語 take advantage of 意為「利用」。",
+  },
+  {
+    id: "v14",
+    section: "vocab",
+    kind: "mc",
+    prompt: "副詞，最後",
+    options: [
+      { id: "eventually", text: "eventually" },
+      { id: "eventual", text: "eventual" },
+      { id: "similarly", text: "similarly" },
+      { id: "invitingly", text: "invitingly" },
+    ],
+    answer: "eventually",
+    explain: "eventually（adv.）最後。eventual 是形容詞「最後的」。",
+  },
+  {
+    id: "v15",
+    section: "vocab",
+    kind: "spell",
+    prompt: "名詞，圈套",
+    answer: "trap",
+    explain: "trap（n.）圈套。作動詞時意思是「困住」。",
+  },
+  {
+    id: "v16",
+    section: "vocab",
+    kind: "mc",
+    prompt: "形容詞，知道；意識到",
+    options: [
+      { id: "aware", text: "aware" },
+      { id: "visible", text: "visible" },
+      { id: "clever", text: "clever" },
+      { id: "familiar", text: "familiar" },
+    ],
+    answer: "aware",
+    explain: "aware（adj.）知道；意識到。名詞 awareness 意為「意識；認識」。",
+  },
+  {
+    id: "v17",
+    section: "vocab",
+    kind: "mc",
+    prompt: "形容詞，聰明的",
+    options: [
+      { id: "clever", text: "clever" },
+      { id: "visible", text: "visible" },
+      { id: "profitable", text: "profitable" },
+      { id: "eye-catching", text: "eye-catching" },
+    ],
+    answer: "clever",
+    explain: "clever（adj.）聰明的。",
+  },
+  {
+    id: "v18",
+    section: "vocab",
+    kind: "spell",
+    prompt: "動詞，展示；陳列",
+    answer: "display",
+    explain: "display（vt.）展示；陳列。作名詞時意思是「展覽；陳列」。",
+  },
+  {
+    id: "v19",
+    section: "vocab",
+    kind: "mc",
+    prompt: "名詞，收銀機",
+    options: [
+      { id: "cash register", text: "cash register" },
+      { id: "eye level", text: "eye level" },
+      { id: "seating", text: "seating" },
+      { id: "beverage", text: "beverage" },
+    ],
+    answer: "cash register",
+    explain: "cash register（n.）是課本認識字彙，意思是「收銀機」。",
+  },
+  {
+    id: "v20",
+    section: "vocab",
+    kind: "spell",
+    prompt: "名詞，飲料",
+    answer: "beverage",
+    explain: "beverage（n.）是課本認識字彙，意思是「飲料」。",
+  },
+];
+
+const PHRASES: Question[] = [
+  {
+    id: "p1",
+    section: "phrase",
+    kind: "spell",
+    prompt: "Shops ________ this by setting up bar-style seating or dining areas.（利用）",
+    answer: "take advantage of",
+    explain: "片語 take advantage of 在課本中的意思是「利用」。主詞 Shops 為複數，要用 take。",
+  },
+  {
+    id: "p2",
+    section: "phrase",
+    kind: "spell",
+    prompt: "These items are displayed near cash registers and are thus easily noticed and ________.（在伸手可及的範圍內）",
+    answer: "within quick reach",
+    accept: ["within reach"],
+    explain: "課文用 within quick reach；片語 within (...) reach 意為「在（……）伸手可及的範圍內」。within reach 也算對。",
+  },
+  {
+    id: "p3",
+    section: "phrase",
+    kind: "spell",
+    prompt: "Since customers are ________ at cash registers to pay for their things anyway, these items can easily be grabbed.（排隊）",
+    answer: "lining up",
+    explain: "片語 line up 意為「排隊」。句中是現在進行式 are lining up。",
+  },
+  {
+    id: "p4",
+    section: "phrase",
+    kind: "spell",
+    prompt: "Although these customers might ________ with just a beverage, they often grow hungry over time.（開始）",
+    answer: "start off",
+    explain: "片語 start off 在課本中的意思是「開始」。課文：might start off with just a beverage。",
+  },
+  {
+    id: "p5",
+    section: "phrase",
+    kind: "spell",
+    prompt: "Smart shop owners place popular items at eye level to make sure that those items are most ________ be seen.（有可能會）",
+    answer: "likely to",
+    explain: "片語 be likely to 意為「有可能會」。課文：are most likely to be seen。",
+  },
+  {
+    id: "p6",
+    section: "phrase",
+    kind: "spell",
+    prompt: "When it started to rain, the campers ________ their tent immediately.（設立；設置）",
+    answer: "set up",
+    explain: "片語 set up 意為「設立；設置」。這是課本片語例句；課文也用 setting up bar-style seating。",
+  },
+];
+
+const GRAMMAR: Question[] = [
+  {
+    id: "g1",
+    section: "grammar",
+    kind: "mc",
+    prompt: "The ________ visible the products are, the ________ it is for shoppers to notice and purchase them.",
+    options: [
+      { id: "a", text: "more; easier" },
+      { id: "b", text: "most; easiest" },
+      { id: "c", text: "more; easily" },
+      { id: "d", text: "much; easy" },
+    ],
+    answer: "a",
+    explain: "本課句型 The + 比較級..., the + 比較級... 表示「愈……愈……」。課文原句為 The more visible the products are, the easier it is...。",
+  },
+  {
+    id: "g2",
+    section: "grammar",
+    kind: "mc",
+    prompt: "The longer people stay inside, ________",
+    options: [
+      { id: "a", text: "the more products they buy." },
+      { id: "b", text: "the most products they buy." },
+      { id: "c", text: "more products they buy." },
+      { id: "d", text: "they buy the more products." },
+    ],
+    answer: "a",
+    explain: "後半句也要用 the + 比較級。課文原句：The longer people stay inside, the more products they buy.",
+  },
+  {
+    id: "g3",
+    section: "grammar",
+    kind: "mc",
+    prompt: "慣用語中常省略主詞與動詞。下列哪一句符合課本說法？",
+    options: [
+      { id: "a", text: "The sooner, the better." },
+      { id: "b", text: "The sooner, better." },
+      { id: "c", text: "Sooner, the better." },
+      { id: "d", text: "The soon, the better." },
+    ],
+    answer: "a",
+    explain: "課本例句為 The sooner, the better.（愈快愈好），兩邊都保留 the + 比較級，省略主詞與動詞。",
+  },
+  {
+    id: "g4",
+    section: "grammar",
+    kind: "mc",
+    prompt: "「If I spend more time with you, I am happier.」改寫成 the...the... 句型，哪一句正確？",
+    options: [
+      { id: "a", text: "The more time I spend with you, the happier I am." },
+      { id: "b", text: "The more I spend time with you, the more happier I am." },
+      { id: "c", text: "The most time I spend with you, the happiest I am." },
+      { id: "d", text: "The more time I spend with you, I am happier." },
+    ],
+    answer: "a",
+    explain: "要用兩個比較級：more time、happier。more happier 是重複的錯誤用法。這題改寫自課本 Sentence Pattern Practice。",
+  },
+  {
+    id: "g5",
+    section: "grammar",
+    kind: "mc",
+    prompt: "用 so that 連接兩個子句時，表達的關係是什麼？",
+    options: [
+      { id: "a", text: "事實與意見（Fact vs. opinion）" },
+      { id: "b", text: "行動與目的（Action vs. purpose）" },
+      { id: "c", text: "問題與解決方法（Problem vs. solution）" },
+      { id: "d", text: "原因與結果（Cause vs. result）" },
+    ],
+    answer: "b",
+    explain: "課本 Language in Use 的答案是 Action vs. purpose（行動與目的）。so that 用來說明做某事的目的。",
+  },
+  {
+    id: "g6",
+    section: "grammar",
+    kind: "mc",
+    prompt: "Products that are aimed at children are placed on lower shelves ________ younger shoppers will surely see them.",
+    options: [
+      { id: "a", text: "so that" },
+      { id: "b", text: "even though" },
+      { id: "c", text: "as if" },
+      { id: "d", text: "because of" },
+    ],
+    answer: "a",
+    explain: "課文用 so that 表目的：把商品放在較低貨架，好讓較年幼的購物者一定看得到。because of 後面要接名詞片語，不能接子句。",
+  },
+  {
+    id: "g7",
+    section: "grammar",
+    kind: "mc",
+    prompt: "The superstar wears a disguise so that the paparazzi ________ recognize him.",
+    options: [
+      { id: "a", text: "won't" },
+      { id: "b", text: "will" },
+      { id: "c", text: "can" },
+      { id: "d", text: "must" },
+    ],
+    answer: "a",
+    explain: "課本例句：The superstar wears a disguise so that the paparazzi won't recognize him.。so that 之後也可接否定目的（以免被認出）。",
+  },
+  {
+    id: "g8",
+    section: "grammar",
+    kind: "mc",
+    prompt: "「When we talked more, I got to know you better.」改寫成 the...the... 句型，哪一句正確？",
+    options: [
+      { id: "a", text: "The more we talked, the better I got to know you." },
+      { id: "b", text: "The more we talked, I got to know you better." },
+      { id: "c", text: "The most we talked, the best I got to know you." },
+      { id: "d", text: "The more we talked, the more better I got to know you." },
+    ],
+    answer: "a",
+    explain: "兩邊都要有 the + 比較級：the more we talked, the better I got to know you。more better 是錯誤用法。這題改寫自課本 Practice。",
+  },
+  {
+    id: "g9",
+    section: "grammar",
+    kind: "mc",
+    prompt: "A third strategy is to make customers spend more time in stores ________ they will spend more money, too.",
+    options: [
+      { id: "a", text: "so that" },
+      { id: "b", text: "even if" },
+      { id: "c", text: "as soon as" },
+      { id: "d", text: "no matter" },
+    ],
+    answer: "a",
+    explain: "課文原句用 so that 表目的：讓顧客在店裡待久一點，目的是讓他們也花更多錢。",
+  },
+];
+
+const READING: Question[] = [
+  {
+    id: "r1",
+    section: "reading",
+    kind: "mc",
+    prompt: "這篇課文的主旨是什麼？",
+    options: [
+      { id: "a", text: "便利商店的顧客較容易衝動購買。" },
+      { id: "b", text: "「視線高度就是購買高度」是店家的黃金守則。" },
+      { id: "c", text: "便利商店使用聰明的策略吸引購物者買更多東西。" },
+      { id: "d", text: "避免在便利商店花太多錢是很重要的。" },
+    ],
+    answer: "c",
+    explain: "課本 Comprehension Practice 第 1 題答案：Convenience stores use clever strategies to attract shoppers to buy more.。（A）（B）只見到部分策略，（D）是結論的建議，不是全文主旨。",
+  },
+  {
+    id: "r2",
+    section: "reading",
+    kind: "mc",
+    prompt: "下列哪一種情形最不可能出現在課文描述的便利商店？",
+    options: [
+      { id: "a", text: "用「買一送一」來推銷糖果條。" },
+      { id: "b", text: "把玩具掛在天花板上來吸引小孩。" },
+      { id: "c", text: "顧客坐下休息、聊天。" },
+      { id: "d", text: "學生在店裡吃微波食品。" },
+    ],
+    answer: "b",
+    explain: "課本第 2 題：LEAST likely。課文說玩具是放在較低的貨架上，不是掛在天花板。（A）（C）（D）都有課文依據。",
+  },
+  {
+    id: "r3",
+    section: "reading",
+    kind: "mc",
+    prompt: "從課文可以推論出什麼？",
+    options: [
+      { id: "a", text: "店家比顧客聰明。" },
+      { id: "b", text: "店裡暢銷的商品大多沒用。" },
+      { id: "c", text: "小孩比較容易衝動購物。" },
+      { id: "d", text: "購物者往往花得比預期多。" },
+    ],
+    answer: "d",
+    explain: "課本第 3 題 Implied 答案：Shoppers often spend more than they expected.。開頭「只想買一樣卻拿一袋」和結尾 get deeper into your pocket 都支持這點。",
+  },
+  {
+    id: "r4",
+    section: "reading",
+    kind: "mc",
+    prompt: "若要加入這段話作為支持細節：「To keep customers around longer, convenience stores all over the world are expanding and redesigning their floor space...」應該放在哪一段？",
+    options: [
+      { id: "a", text: "第 2 段（視線高度策略）" },
+      { id: "b", text: "第 3 段（衝動購買策略）" },
+      { id: "c", text: "第 4 段（讓顧客待久一點）" },
+      { id: "d", text: "第 5 段（結論：避免掉入圈套）" },
+    ],
+    answer: "c",
+    explain: "課本 Reading Comprehension 答案是 Paragraph 4。這段話講擴大空間、讓人待久，支持第三種策略（讓顧客在店裡待更久）。",
+  },
+  {
+    id: "r5",
+    section: "reading",
+    kind: "mc",
+    prompt: "根據課文，店家把最有利潤、最受歡迎的商品放在哪裡？",
+    options: [
+      { id: "a", text: "天花板上" },
+      { id: "b", text: "一般購物者的視線高度" },
+      { id: "c", text: "收銀機後面" },
+      { id: "d", text: "較低的貨架上" },
+    ],
+    answer: "b",
+    explain: "課文：smart shop owners usually place their most profitable and popular items at the average shopper's eye level。較低的貨架是用來放針對兒童的商品。",
+  },
+  {
+    id: "r6",
+    section: "reading",
+    kind: "mc",
+    prompt: "根據課文，研究顯示什麼？",
+    options: [
+      { id: "a", text: "價格愈低，賣得愈多。" },
+      { id: "b", text: "人們在店裡待得愈久，買的商品就愈多。" },
+      { id: "c", text: "年輕人一定買得比較多。" },
+      { id: "d", text: "座位愈少，賣得愈好。" },
+    ],
+    answer: "b",
+    explain: "課文：Studies have shown that the longer people stay inside, the more products they buy.",
+  },
+  {
+    id: "r7",
+    section: "reading",
+    kind: "mc",
+    prompt: "課文提到，顧客一開始可能只點了一杯飲料，後來常常會怎樣？",
+    options: [
+      { id: "a", text: "覺得尷尬就離開。" },
+      { id: "b", text: "愈來愈餓，最後加買微波食品和水果包。" },
+      { id: "c", text: "把飲料退掉。" },
+      { id: "d", text: "開始抱怨價錢。" },
+    ],
+    answer: "b",
+    explain: "課文：they might start off with just a beverage, they often grow hungry over time. Eventually, they end up purchasing more things like microwave dinners and fruit packs.",
+  },
+  {
+    id: "r8",
+    section: "reading",
+    kind: "mc",
+    prompt: "關於課文資訊圖中台灣便利商店密度，下列何者正確？",
+    options: [
+      { id: "a", text: "全球最高，每 137 人就有一間。" },
+      { id: "b", text: "全球第二高，平均每 1,966 人就有一間。" },
+      { id: "c", text: "全球第二高，每人每年消費 1,966 元。" },
+      { id: "d", text: "全球最高，平均每 84 人就有一間。" },
+    ],
+    answer: "b",
+    explain: "課文資訊圖：2nd highest in the world；one store for every 1,966 people。137 是平均顧客每年進店次數，NT$84.16 是每次消費金額。",
+  },
+];
+
+function shuffle<T>(items: T[]): T[] {
+  const arr = items.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    const swap = arr[j];
+    if (tmp === undefined || swap === undefined) continue;
+    arr[i] = swap;
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
+function pick<T>(items: T[], n: number): T[] {
+  return shuffle(items).slice(0, Math.min(n, items.length));
+}
+
+function withShuffledOptions(q: Question): Question {
+  if (!q.options) return q;
+  return { ...q, options: shuffle(q.options) };
+}
+
+function norm(s: string): string {
+  return s
+    .trim()
+    .toLowerCase()
+    .replace(/[’]/g, "'")
+    .replace(/　/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/[.,!?;:]+$/g, "");
+}
+
+function isCorrect(q: Question, raw: string): boolean {
+  if (q.kind === "mc") return raw === q.answer;
+  const got = norm(raw);
+  if (!got) return false;
+  const answers = [q.answer, ...(q.accept ?? [])].map(norm);
+  return answers.indexOf(got) !== -1;
+}
+
+function fmtTime(sec: number): string {
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" : "") + String(r);
+}
+
+function fmtUsed(sec: number): string {
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  if (m <= 0) return r + " 秒";
+  return m + " 分 " + r + " 秒";
+}
+
+function hasSpeech(): boolean {
+  return typeof window !== "undefined" && "speechSynthesis" in window;
+}
+
+function pickVoice(): SpeechSynthesisVoice | null {
+  if (!hasSpeech()) return null;
+  const voices = window.speechSynthesis.getVoices();
+  const us = voices.find((v) => v.lang.toLowerCase().indexOf("en-us") !== -1);
+  if (us) return us;
+  const en = voices.find((v) => v.lang.toLowerCase().indexOf("en") === 0);
+  return en ?? null;
+}
+
+function speakEnglish(text: string, slow: boolean): boolean {
+  if (!hasSpeech()) return false;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = slow ? 0.7 : 1;
+  u.volume = 1;
+  const voice = pickVoice();
+  if (voice) u.voice = voice;
+  window.speechSynthesis.speak(u);
+  return true;
+}
+
+function stopSpeech(): void {
+  if (hasSpeech()) window.speechSynthesis.cancel();
+}
+
+type Phase = "setup" | "quiz" | "result";
+
+export default function App() {
+  const theme = useGrokTheme();
+  const [phase, setPhase] = useState<Phase>("setup");
+  const [onListening, setOnListening] = useState(true);
+  const [onVocab, setOnVocab] = useState(true);
+  const [onPhrase, setOnPhrase] = useState(true);
+  const [onGrammar, setOnGrammar] = useState(true);
+  const [onReading, setOnReading] = useState(true);
+  const [perQOn, setPerQOn] = useState(false);
+  const [perQSec, setPerQSec] = useState("45");
+  const [slow, setSlow] = useState(false);
+  const [speechReady, setSpeechReady] = useState(false);
+  const [soundMsg, setSoundMsg] = useState("");
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [skippedListening, setSkippedListening] = useState(false);
+  const [remaining, setRemaining] = useState(TOTAL_SECONDS);
+  const [qLeft, setQLeft] = useState(0);
+  const [usedSec, setUsedSec] = useState(0);
+  const [timedOut, setTimedOut] = useState(false);
+  const [played, setPlayed] = useState(false);
+  const [retryWrong, setRetryWrong] = useState(false);
+  const endAtRef = useRef(0);
+  const qEndAtRef = useRef(0);
+  const submittedRef = useRef(false);
+  const answersRef = useRef(answers);
+  const questionsRef = useRef(questions);
+  const indexRef = useRef(index);
+  const skippedRef = useRef(skippedListening);
+  answersRef.current = answers;
+  questionsRef.current = questions;
+  indexRef.current = index;
+  skippedRef.current = skippedListening;
+
+  useEffect(() => {
+    if (!hasSpeech()) {
+      setSpeechReady(false);
+      return;
+    }
+    setSpeechReady(true);
+    const load = () => {
+      window.speechSynthesis.getVoices();
+    };
+    load();
+    window.speechSynthesis.addEventListener("voiceschanged", load);
+    return () => {
+      window.speechSynthesis.removeEventListener("voiceschanged", load);
+    };
+  }, []);
+
+  const finish = (auto: boolean) => {
+    if (submittedRef.current) return;
+    submittedRef.current = true;
+    stopSpeech();
+    const left = Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000));
+    setRemaining(left);
+    setUsedSec(Math.min(TOTAL_SECONDS, TOTAL_SECONDS - left));
+    setTimedOut(auto);
+    setPhase("result");
+  };
+
+  useEffect(() => {
+    if (phase !== "quiz") return;
+    const id = window.setInterval(() => {
+      const left = Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000));
+      setRemaining(left);
+      if (perQOn) {
+        const ql = Math.max(0, Math.ceil((qEndAtRef.current - Date.now()) / 1000));
+        setQLeft(ql);
+        if (ql <= 0) {
+          const qs = questionsRef.current;
+          const i = indexRef.current;
+          if (i < qs.length - 1) {
+            setIndex(i + 1);
+            setPlayed(false);
+            const limit = Number(perQSec) || 45;
+            const overall = Math.max(0, Math.ceil((endAtRef.current - Date.now()) / 1000));
+            qEndAtRef.current = Date.now() + Math.min(limit, Math.max(1, overall)) * 1000;
+            setQLeft(Math.min(limit, Math.max(1, overall)));
+          } else {
+            finish(true);
+          }
+        }
+      }
+      if (left <= 0) finish(true);
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [phase, perQOn, perQSec]);
+
+  useEffect(() => {
+    return () => stopSpeech();
+  }, [index, phase]);
+
+  const sectionOn = {
+    listening: onListening && !skippedListening,
+    vocab: onVocab,
+    phrase: onPhrase,
+    grammar: onGrammar,
+    reading: onReading,
+  };
+
+  const anySection =
+    (onListening && (speechReady || phase !== "setup") && !skippedListening) ||
+    onVocab ||
+    onPhrase ||
+    onGrammar ||
+    onReading;
+
+  const startWith = (list: Question[], wrongOnly: boolean) => {
+    stopSpeech();
+    submittedRef.current = false;
+    setQuestions(list);
+    setIndex(0);
+    setAnswers({});
+    answersRef.current = {};
+    setPlayed(false);
+    setRetryWrong(wrongOnly);
+    setTimedOut(false);
+    setUsedSec(0);
+    setRemaining(TOTAL_SECONDS);
+    endAtRef.current = Date.now() + TOTAL_SECONDS * 1000;
+    const limit = Number(perQSec) || 45;
+    qEndAtRef.current = Date.now() + (perQOn ? limit : TOTAL_SECONDS) * 1000;
+    setQLeft(perQOn ? limit : 0);
+    setPhase("quiz");
+  };
+
+  const buildFull = (includeListening: boolean): Question[] => {
+    const list: Question[] = [];
+    if (includeListening) {
+      list.push(...pick(LISTENING_WORDS, 3).map(withShuffledOptions));
+      list.push(...pick(LISTENING_SENTS, 3).map(withShuffledOptions));
+    }
+    if (onVocab) list.push(...pick(VOCAB, 6).map(withShuffledOptions));
+    if (onPhrase) list.push(...pick(PHRASES, 4).map(withShuffledOptions));
+    if (onGrammar) list.push(...pick(GRAMMAR, 4).map(withShuffledOptions));
+    if (onReading) list.push(...pick(READING, 4).map(withShuffledOptions));
+    return list;
+  };
+
+  const startQuiz = () => {
+    const includeListening = onListening && speechReady && !skippedListening;
+    if (onListening && !speechReady) setSkippedListening(true);
+    const list = buildFull(includeListening);
+    if (list.length === 0) return;
+    startWith(list, false);
+  };
+
+  const skipListeningNow = () => {
+    stopSpeech();
+    setSkippedListening(true);
+    const kept = questions.filter((q) => q.section !== "listening");
+    const current = questions[index];
+    if (kept.length === 0) {
+      questionsRef.current = [];
+      setQuestions([]);
+      finish(false);
+      return;
+    }
+    let nextIndex = 0;
+    if (current && current.section !== "listening") {
+      const found = kept.findIndex((q) => q.id === current.id);
+      nextIndex = found >= 0 ? found : 0;
+    } else {
+      const after = questions.slice(index + 1).find((q) => q.section !== "listening");
+      const found = after ? kept.findIndex((q) => q.id === after.id) : 0;
+      nextIndex = found >= 0 ? found : 0;
+    }
+    setQuestions(kept);
+    setIndex(nextIndex);
+    setPlayed(false);
+  };
+
+  const current = questions[index];
+  const currentAnswer = current ? (answers[current.id] ?? "") : "";
+
+  const setCurrentAnswer = (value: string) => {
+    if (!current) return;
+    const next = { ...answers, [current.id]: value };
+    setAnswers(next);
+    answersRef.current = next;
+  };
+
+  const goNext = () => {
+    stopSpeech();
+    if (index >= questions.length - 1) {
+      finish(false);
+      return;
+    }
+    setIndex(index + 1);
+    setPlayed(false);
+    if (perQOn) {
+      const limit = Number(perQSec) || 45;
+      const overall = Math.max(1, Math.ceil((endAtRef.current - Date.now()) / 1000));
+      const use = Math.min(limit, overall);
+      qEndAtRef.current = Date.now() + use * 1000;
+      setQLeft(use);
+    }
+  };
+
+  const goPrev = () => {
+    if (index <= 0) return;
+    stopSpeech();
+    setIndex(index - 1);
+    setPlayed(false);
+    if (perQOn) {
+      const limit = Number(perQSec) || 45;
+      const overall = Math.max(1, Math.ceil((endAtRef.current - Date.now()) / 1000));
+      const use = Math.min(limit, overall);
+      qEndAtRef.current = Date.now() + use * 1000;
+      setQLeft(use);
+    }
+  };
+
+  const playCurrent = () => {
+    if (!current || !current.speak) return;
+    const ok = speakEnglish(current.speak, slow);
+    setPlayed(true);
+    setSoundMsg(ok ? "" : "無法播放語音。可以略過聽力，計時仍會繼續。");
+  };
+
+  const testSound = () => {
+    const ok = speakEnglish("This is a sound test. Welcome to the convenience store.", slow);
+    setSoundMsg(
+      ok
+        ? "若聽不到聲音，請改用 Chrome 開啟，並確認設備沒有靜音。"
+        : "這個瀏覽器無法播放語音。可以略過聽力，其他題目的 10 分鐘計時不受影響。",
+    );
+  };
+
+  const scoredIds = questions
+    .filter((q) => !(skippedListening && q.section === "listening"))
+    .map((q) => q.id);
+  const reviewQs = questions.filter((q) => scoredIds.indexOf(q.id) !== -1);
+  const wrong = reviewQs.filter((q) => !isCorrect(q, answers[q.id] ?? ""));
+  const correctCount = reviewQs.length - wrong.length;
+
+  const sectionRows = (Object.keys(SECTION_LABEL) as SectionId[])
+    .map((sec) => {
+      const qs = reviewQs.filter((q) => q.section === sec);
+      if (qs.length === 0) return null;
+      const ok = qs.filter((q) => isCorrect(q, answers[q.id] ?? "")).length;
+      return {
+        sec,
+        ok,
+        total: qs.length,
+      };
+    })
+    .filter((row): row is { sec: SectionId; ok: number; total: number } => row !== null);
+
+  const retryWrongQs = () => {
+    if (wrong.length === 0) return;
+    startWith(wrong.map(withShuffledOptions), true);
+  };
+
+  const restart = () => {
+    setSkippedListening(false);
+    skippedRef.current = false;
+    const includeListening = onListening && speechReady;
+    const list = buildFull(includeListening);
+    if (list.length === 0) {
+      setPhase("setup");
+      return;
+    }
+    startWith(list, false);
+  };
+
+  const optionStyle = (selected: boolean): CSSProperties => ({
+    display: "block",
+    width: "100%",
+    textAlign: "left",
+    minHeight: 52,
+    padding: "12px 14px",
+    fontFamily: theme.font.family,
+    fontSize: theme.font.heading3.fontSize,
+    lineHeight: theme.font.heading3.lineHeight,
+    color: theme.text.primary,
+    background: selected ? theme.fill.accentSubtle : theme.bg.elevated,
+    border: "1px solid " + (selected ? theme.border.focus : theme.border.default),
+    borderRadius: theme.radius.md,
+    cursor: "pointer",
+  });
+
+  const renderOptions = (q: Question) => {
+    const opts = q.options ?? [];
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 16 }}>
+        {opts.map((opt) => (
+          <button
+            key={opt.id}
+            type="button"
+            onClick={() => setCurrentAnswer(opt.id)}
+            style={optionStyle(currentAnswer === opt.id)}
+          >
+            {opt.text}
+          </button>
+        ))}
+      </div>
+    );
+  };
+
+  const lowTime = remaining <= 60;
+
+  return (
+    <Page
+      title="高中英文 第八課 限時測驗 (L8 Convenience Stores: Where Our Wallets Are Always Open)"
+      summary="課文〈Convenience Stores: Where Our Wallets Are Always Open〉。固定 10 分鐘，含聽力、單字、片語、文法與課文理解；可先選單元再開始。時間到會自動交卷。"
+      lang="zh-Hant"
+      width="column"
+    >
+      {phase === "setup" ? (
+        <Section heading="開始測驗">
+          <Callout tone="info" lead="聽力題請用 Chrome 開啟">
+            內建預覽可能沒有聲音；請用 Chrome 開啟本頁，並先按「測試聲音」確認聽得到。計時固定 10 分鐘，時間到會自動交卷。
+          </Callout>
+          <Text>
+            全選單元時，每次約 24 題：聽力 6、單字 6、片語 4、文法 4、課文理解 4；題目從題庫抽出並打亂。本課文法為 the...the...（愈……愈……）與 so that（表目的）。
+          </Text>
+          <Button label="測試聲音" icon="play" onClick={testSound} />
+          {soundMsg ? <Text>{soundMsg}</Text> : null}
+          <Toggle label="較慢語速" value={slow} onChange={setSlow} />
+          <Text>選擇要考的單元：</Text>
+          <Toggle
+            label={
+              speechReady
+                ? "聽力（6 題）"
+                : "聽力（這個瀏覽器無法播放，將自動略過）"
+            }
+            value={onListening && speechReady}
+            onChange={(v) => {
+              setOnListening(v);
+              if (v) setSkippedListening(false);
+            }}
+            disabled={!speechReady}
+          />
+          <Toggle label="單字（6 題）" value={onVocab} onChange={setOnVocab} />
+          <Toggle label="片語（4 題）" value={onPhrase} onChange={setOnPhrase} />
+          <Toggle label="文法（4 題）" value={onGrammar} onChange={setOnGrammar} />
+          <Toggle label="課文理解（4 題）" value={onReading} onChange={setOnReading} />
+          <Toggle label="每題限時（可選）" value={perQOn} onChange={setPerQOn} />
+          {perQOn ? (
+            <Select
+              label="每題秒數"
+              options={[
+                { value: "30", label: "30 秒" },
+                { value: "45", label: "45 秒" },
+                { value: "60", label: "60 秒" },
+              ]}
+              value={perQSec}
+              onChange={setPerQSec}
+            />
+          ) : null}
+          <Button
+            label="開始測驗"
+            variant="primary"
+            icon="play"
+            onClick={startQuiz}
+            disabled={!
+              ((onListening && speechReady) || onVocab || onPhrase || onGrammar || onReading)
+            }
+          />
+        </Section>
+      ) : null}
+
+      {phase === "quiz" && current ? (
+        <Section heading={SECTION_LABEL[current.section] + "　第 " + (index + 1) + " 題，共 " + questions.length + " 題"}>
+          {current.section === "listening" ? (
+            <Callout tone="info" lead="聽力題請用 Chrome 開啟">
+              作答中不會顯示聽力原文，交卷後才會看到。若沒有聲音，可以略過整個聽力單元，計時不會中斷。
+            </Callout>
+          ) : null}
+          <Text>{current.prompt}</Text>
+          {current.speak ? (
+            <>
+              <Toggle label="較慢語速" value={slow} onChange={setSlow} />
+              <Button label={played ? "再聽一次" : "播放"} icon="play" onClick={playCurrent} />
+              {soundMsg ? <Text>{soundMsg}</Text> : null}
+              {current.section === "listening" ? (
+                <Button label="略過聽力，繼續作答" onClick={skipListeningNow} />
+              ) : null}
+            </>
+          ) : null}
+          {current.kind === "mc" ? (
+            renderOptions(current)
+          ) : (
+            <div style={{ marginTop: 16 }}>
+              <Input
+                label="你的答案"
+                value={currentAnswer}
+                onChange={setCurrentAnswer}
+                placeholder="請輸入英文單字或片語"
+              />
+              <div
+                onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
+                  if (e.key === "Enter") goNext();
+                }}
+              />
+            </div>
+          )}
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 10,
+              marginTop: 20,
+            }}
+          >
+            <Button label="上一題" onClick={goPrev} disabled={index <= 0} />
+            {index >= questions.length - 1 ? (
+              <Button label="交卷" variant="primary" onClick={() => finish(false)} />
+            ) : (
+              <Button label="下一題" variant="primary" onClick={goNext} />
+            )}
+            {index < questions.length - 1 ? (
+              <Button label="交卷" onClick={() => finish(false)} />
+            ) : null}
+          </div>
+        </Section>
+      ) : null}
+
+      {phase === "result" ? (
+        <>
+          <Section heading="成績">
+            {timedOut ? <Callout tone="warning" lead="時間到">已自動交卷。</Callout> : null}
+            {skippedListening ? <Text>本次已略過聽力，計分不包含聽力題。</Text> : null}
+            {retryWrong ? <Text>這是錯題重考的成績。</Text> : null}
+            <Text>
+              總分：{correctCount} / {reviewQs.length}
+              {reviewQs.length > 0
+                ? "（" + Math.round((correctCount / reviewQs.length) * 100) + "%）"
+                : ""}
+              。作答時間 {fmtUsed(usedSec)}，剩餘 {fmtTime(remaining)}。
+            </Text>
+            {sectionRows.length > 0 ? (
+              <Table
+                columns={["單元", "答對", "題數"]}
+                rows={sectionRows.map((row) => [
+                  SECTION_LABEL[row.sec],
+                  String(row.ok),
+                  String(row.total),
+                ])}
+                align={["start", "end", "end"]}
+              />
+            ) : (
+              <Text>這次沒有計分的題目。</Text>
+            )}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
+              <Button label="再考一次" variant="primary" icon="refresh" onClick={restart} />
+              <Button
+                label="只重考錯的"
+                icon="refresh"
+                onClick={retryWrongQs}
+                disabled={wrong.length === 0}
+              />
+              <Button
+                label="回到設定"
+                onClick={() => {
+                  stopSpeech();
+                  setPhase("setup");
+                }}
+              />
+            </div>
+          </Section>
+          <Section heading="錯題檢討">
+            {wrong.length === 0 ? (
+              <Text>全部答對了，太棒了！</Text>
+            ) : (
+              wrong.map((q, i) => {
+                const given = (answers[q.id] ?? "").trim();
+                const givenLabel =
+                  q.kind === "mc"
+                    ? (q.options ?? []).find((o) => o.id === given)?.text ?? (
+                        given ? given : "（未作答）"
+                      )
+                    : given ? given : "（未作答）";
+                const correctLabel =
+                  q.kind === "mc"
+                    ? (q.options ?? []).find((o) => o.id === q.answer)?.text ?? q.answer
+                    : q.answer + (q.accept && q.accept.length ? "（也可以算：" + q.accept.join("、") + "）" : "");
+                return (
+                  <div
+                    key={q.id}
+                    style={{
+                      marginTop: i === 0 ? 0 : 20,
+                      paddingTop: i === 0 ? 0 : 16,
+                      borderTop: i === 0 ? "none" : "1px solid " + theme.border.subtle,
+                    }}
+                  >
+                    <Text>
+                      {SECTION_LABEL[q.section]} · {q.prompt}
+                    </Text>
+                    {q.speak ? <Text>朗讀內容：{q.speak}</Text> : null}
+                    <Text>你的答案：{givenLabel}</Text>
+                    <Text>正確答案：{correctLabel}</Text>
+                    <Text>{q.explain}</Text>
+                  </div>
+                );
+              })
+            )}
+          </Section>
+        </>
+      ) : null}
+
+      {phase === "quiz" ? (
+        <Floating edge="top" bar>
+          <div style={{ width: "100%" }}>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "space-between",
+                gap: 8,
+                fontFamily: theme.font.family,
+                fontSize: theme.font.heading3.fontSize,
+                lineHeight: theme.font.heading3.lineHeight,
+                color: lowTime ? theme.text.danger : theme.text.primary,
+              }}
+            >
+              <span>剩餘 {fmtTime(remaining)}</span>
+              <span>
+                第 {index + 1} / {questions.length} 題
+                {perQOn ? " · 本題 " + fmtTime(qLeft) : ""}
+              </span>
+            </div>
+            <div
+              style={{
+                height: 8,
+                borderRadius: theme.radius.full,
+                background: theme.bg.subtle,
+                overflow: "hidden",
+                marginTop: 8,
+              }}
+            >
+              <div
+                style={{
+                  width: (remaining / TOTAL_SECONDS) * 100 + "%",
+                  height: "100%",
+                  background: lowTime ? theme.text.danger : theme.fill.primary,
+                  borderRadius: theme.radius.full,
+                }}
+              />
+            </div>
+          </div>
+        </Floating>
+      ) : null}
+    </Page>
+  );
+}

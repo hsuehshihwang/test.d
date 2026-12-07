@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L5 單字故事記憶法</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="quiz-top">
+    <div class="wrap">
+      <div>
+        <strong>L5 單字故事記憶法</strong>
+        <div>The Life of a Plastic Bag</div>
+      </div>
+      <a href="../index.html">回學習站</a>
+    </div>
+  </header>
+  <main class="wrap" style="padding:22px 0 48px">
+    <p class="lead">用一個塑膠袋的旅程，把基本測試第 1–37 個單字串起來。點故事裡的粗體字看中文，再點心智圖把場景、單字和字根展開。</p>
+
+    <section>
+      <h2>使用方法</h2>
+      <ol class="steps">
+        <li><strong>大聲朗讀故事兩遍。</strong>遇到粗體字就點一下，看中文與詞性，邊讀邊想像畫面。</li>
+        <li><strong>蓋住故事，畫出心智圖。</strong>在紙上寫出 7 個場景，再把每個場景的單字填回去，對照下方心智圖檢查。</li>
+        <li><strong>看聯想表補弱點。</strong>記不住的字，看字根拆解與聯想畫面。</li>
+        <li><strong>去做單字測驗。</strong>用<a href="l5_vocab_quiz.html">單字聽寫</a>的「基本測試 #1–37」，錯的再按「只重考錯的」。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>故事：一個塑膠袋的旅程</h2>
+      <label class="toggle"><input type="checkbox" id="show-zh"> 顯示中文翻譯</label>
+      <div id="story"></div>
+      <p>37 個目標字全部出現在故事中（pack...up 以 packed everything up 呈現；on one's own 以 on my own 呈現）。</p>
+    </section>
+
+    <section>
+      <h2>心智圖：7 個場景</h2>
+      <div class="btnrow">
+        <button type="button" class="btn" id="open-all">全部展開</button>
+        <button type="button" class="btn quiet" id="close-all">全部收合</button>
+      </div>
+      <p>點場景展開單字，點單字展開字根與同家族單字。場景標題底下的小字是串起這個畫面的句子。★ 表示本課 37 字之一。</p>
+      <div id="mind"></div>
+    </section>
+
+    <section>
+      <h2>聯想記憶表</h2>
+      <div class="scroll">
+        <table class="sheet">
+          <thead>
+            <tr><th>#</th><th>英文</th><th>詞性</th><th>中文</th><th>字根拆解</th><th>聯想畫面</th></tr>
+          </thead>
+          <tbody id="mem-body"></tbody>
+        </table>
+      </div>
+      <p>字根只列真實字源。surround 的 round 只是記憶聯想，並非真正字源。「—」表示片語不拆字根。題號與測驗頁 1–37 相同。</p>
+    </section>
+  </main>
+  <script src="l5_story_data.js"></script>
+  <script src="l5_story.js"></script>
+</body>
+</html>
