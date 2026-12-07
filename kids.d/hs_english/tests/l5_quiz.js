@@ -8,8 +8,6 @@
   var wrong = [];
   var right = 0;
   var done = false;
-  var audioRows = null;
-  var audioTest = null;
   var player = new Audio();
   var playToken = 0;
   var lastStatus = "";
@@ -60,118 +58,65 @@
     return true;
   }
 
-  function fileUrl(file) {
-    if (!file || typeof file !== "string") return null;
-    var name = file.split("?")[0].split("/").pop();
-    if (!name) return null;
-    return "../audio/l5-tts/" + name;
-  }
-
-  function take(obj, keys) {
-    if (!obj || typeof obj !== "object") return null;
-    for (var i = 0; i < keys.length; i++) {
-      if (typeof obj[keys[i]] === "string" && obj[keys[i]]) return obj[keys[i]];
-    }
-    return null;
-  }
-
-  function putClip(rows, i, zh, en) {
-    var n = Number(i);
-    if (!isFinite(n)) return;
-    var idx = n >= 1 && n <= WORDS.length ? n - 1 : n;
-    if (idx < 0 || idx >= WORDS.length) return;
-    if (!rows[idx]) rows[idx] = { zh: null, en: null };
-    if (zh) rows[idx].zh = zh;
-    if (en) rows[idx].en = en;
-  }
-
-  function classifyFile(item) {
-    var lang = String(item.lang || item.language || "");
-    var file = item.file || item.src || item.mp3 || item.path || null;
-    var zh = take(item, ["zh", "z", "zhFile", "zh_file", "prompt", "cn", "chinese", "zhMp3"]);
-    var en = take(item, ["en", "e", "enFile", "en_file", "word", "english", "enMp3"]);
-    if (file && !zh && !en) {
-      var base = String(file).split("/").pop();
-      if (lang.indexOf("zh") === 0 || /^z/i.test(base)) zh = file;
-      else if (lang.indexOf("en") === 0 || /^e/i.test(base)) en = file;
-    }
-    return { zh: zh, en: en };
-  }
-
-  function buildAudioIndex(json) {
-    var rows = new Array(WORDS.length);
-    var test = null;
-    if (json && typeof json === "object" && !Array.isArray(json)) {
-      if (typeof json.test === "string") test = json.test;
-      else if (json.test && typeof json.test === "object") test = take(json.test, ["zh", "z", "file", "src"]);
-      if (!test) test = take(json, ["soundTest", "demo", "sample", "test_zh", "testZh"]);
-      if (Array.isArray(json.zh) || Array.isArray(json.en)) {
-        for (var a = 0; a < WORDS.length; a++) {
-          putClip(rows, a + 1, Array.isArray(json.zh) ? json.zh[a] : null, Array.isArray(json.en) ? json.en[a] : null);
-        }
-      }
-      var zArr = json.z || json.zhFiles || json.zh_files;
-      var eArr = json.e || json.enFiles || json.en_files;
-      if (Array.isArray(zArr) || Array.isArray(eArr)) {
-        for (var b = 0; b < WORDS.length; b++) {
-          putClip(rows, b + 1, Array.isArray(zArr) ? zArr[b] : null, Array.isArray(eArr) ? eArr[b] : null);
-        }
-      } else if (zArr && typeof zArr === "object") {
-        Object.keys(zArr).forEach(function (key) {
-          putClip(rows, key, zArr[key], eArr ? eArr[key] : null);
-        });
-      }
-      Object.keys(json).forEach(function (key) {
-        if (!/^\d+$/.test(key) || !json[key] || typeof json[key] !== "object") return;
-        var pair = classifyFile(json[key]);
-        putClip(rows, key, pair.zh || take(json[key], ["zh", "z", "zhFile", "prompt"]), pair.en || take(json[key], ["en", "e", "enFile", "word"]));
-      });
-    }
-    var list = Array.isArray(json) ? json : null;
-    if (!list && json && typeof json === "object") {
-      ["items", "clips", "words", "files", "prompts", "list", "entries"].forEach(function (key) {
-        if (!list && Array.isArray(json[key])) list = json[key];
-      });
-    }
-    if (list) {
-      var looksIndexed = list.some(function (item) {
-        return item && (item.index != null || item.i != null || item.n != null || item.no != null || (item.id != null && /^\d+$/.test(String(item.id))));
-      });
-      list.forEach(function (item, i) {
-        if (!item || typeof item !== "object") return;
-        var pair = classifyFile(item);
-        var idxKey = item.index != null ? item.index : (item.i != null ? item.i : (item.n != null ? item.n : (item.no != null ? item.no : null)));
-        if (idxKey == null && item.id != null && /^\d+$/.test(String(item.id))) idxKey = item.id;
-        if (idxKey == null && !looksIndexed) idxKey = i + 1;
-        if (idxKey != null) putClip(rows, idxKey, pair.zh, pair.en);
-      });
-    }
-    var any = rows.some(function (row) { return row && (row.zh || row.en); });
-    audioRows = any ? rows : null;
-    audioTest = fileUrl(test);
-  }
+  // audio.json stores the same clips as files: zh[i] is z{i}.mp3 (0-based),
+  // and the en object key order is e0.mp3, e1.mp3, ... Duplicate spellings share one file.
+  var EN_FILE = {
+    "plastic": "e0.mp3",
+    "convenience": "e1.mp3",
+    "eagerly": "e2.mp3",
+    "surround": "e3.mp3",
+    "drift": "e4.mp3",
+    "envy": "e5.mp3",
+    "crowded": "e6.mp3",
+    "obviously": "e7.mp3",
+    "product": "e8.mp3",
+    "consume": "e9.mp3",
+    "poisonous": "e10.mp3",
+    "substance": "e11.mp3",
+    "recycling": "e12.mp3",
+    "harm": "e13.mp3",
+    "environment": "e14.mp3",
+    "properly": "e15.mp3",
+    "eager": "e16.mp3",
+    "surroundings": "e17.mp3",
+    "crowd": "e18.mp3",
+    "obvious": "e19.mp3",
+    "produce": "e20.mp3",
+    "production": "e21.mp3",
+    "consumer": "e22.mp3",
+    "poison": "e23.mp3",
+    "recycle": "e24.mp3",
+    "harmful": "e25.mp3",
+    "environmental": "e26.mp3",
+    "proper": "e27.mp3",
+    "come along": "e28.mp3",
+    "pack up": "e29.mp3",
+    "on one's own": "e30.mp3",
+    "for a while": "e31.mp3",
+    "end up": "e32.mp3",
+    "howl": "e33.mp3",
+    "current": "e34.mp3",
+    "tunnel": "e35.mp3",
+    "chamber": "e36.mp3",
+    "swallow": "e37.mp3",
+    "nutritious": "e38.mp3",
+    "decompose": "e39.mp3",
+    "tongs": "e40.mp3",
+    "pinch": "e41.mp3",
+    "littering": "e42.mp3",
+    "recycling plant": "e43.mp3",
+    "misuse": "e44.mp3",
+    "credit card": "e45.mp3",
+    "photographer": "e46.mp3",
+    "documentary": "e47.mp3",
+    "premiere": "e48.mp3"
+  };
 
   function clipFor(zeroIndex, which) {
-    if (!audioRows || !audioRows[zeroIndex]) return null;
-    return fileUrl(which === "en" ? audioRows[zeroIndex].en : audioRows[zeroIndex].zh);
+    if (which === "zh") return "../audio/l5-tts/z" + zeroIndex + ".mp3";
+    var file = EN_FILE[WORDS[zeroIndex].en];
+    return file ? "../audio/l5-tts/" + file : null;
   }
-
-  function firstClip(which) {
-    if (!audioRows) return null;
-    for (var i = 0; i < audioRows.length; i++) {
-      var url = clipFor(i, which);
-      if (url) return url;
-    }
-    return null;
-  }
-
-  fetch("../audio/l5-tts/audio.json").then(function (res) {
-    if (!res.ok) throw new Error("missing");
-    return res.json();
-  }).then(buildAudioIndex).catch(function () {
-    audioRows = null;
-    audioTest = null;
-  });
 
   function playUrl(url, onFail, onOk) {
     var token = ++playToken;
@@ -488,7 +433,7 @@
     paintIdle();
   });
   document.getElementById("test-sound").addEventListener("click", function () {
-    var url = audioTest || firstClip("zh");
+    var url = "../audio/l5-tts/test.mp3";
     var diag = document.getElementById("diag");
     if (url) {
       playUrl(url, function () {
