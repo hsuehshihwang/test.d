@@ -1,0 +1,46 @@
+{
+  "playlist_suggestion": "高中英文",
+  "lesson": "Lesson 9 Fighting for or against Graffiti",
+  "lesson_zh": "贊成或反對塗鴉（標題中文為補充）",
+  "videos": [
+    {
+      "file": "/workspace/hs-english-l9/L9-01-preview-text-vocab.mp4",
+      "srt": "/workspace/hs-english-l9/L9-01-preview-text-vocab.srt",
+      "title": "高中英文 第九課｜預習（一）課文與單字 Preview 1",
+      "description": "高中英文第九課預習（一）：課文與單字。課名 Fighting for or against Graffiti（贊成或反對塗鴉＊）。\n\n內容：課文標題與暖身問題、各段大意與課文關鍵句、Words for Production 16 個主要單字（含衍生字、課本音標與課文例句），以及 9 個認識字彙預覽。\n\n講解以中英夾雜、基礎程度為主；英文單字與句子由英文語音朗讀。\n\n標有＊的中文翻譯為補充，課本未提供。\n\n課本：高中英文 第九課 Lesson 9 Fighting for or against Graffiti\n#高中英文 #英文學習 #EnglishLearning #預習",
+      "duration_sec": 664.9,
+      "playlist": "高中英文",
+      "language": "zh-TW",
+      "uploaded": false
+    },
+    {
+      "file": "/workspace/hs-english-l9/L9-02-preview-phrases-grammar.mp4",
+      "srt": "/workspace/hs-english-l9/L9-02-preview-phrases-grammar.srt",
+      "title": "高中英文 第九課｜預習（二）片語、文法與總複習 Preview 2",
+      "description": "高中英文第九課預習（二）：片語、文法與全英文總複習。課名 Fighting for or against Graffiti（贊成或反對塗鴉＊）。\n\n內容：5 個片語（come in、stand for、nothing but、get rid of、when it comes to...）、文法預習（分詞構句 S+V..., V-ing/p.p....，以及 while/whereas 表達差異）、全英文總複習，與 3 道上課前思考題。\n\n講解以中英夾雜、基礎程度為主；英文單字與句子由英文語音朗讀。最後為全英文複習。\n\n標有＊的中文翻譯為補充，課本未提供。\n\n課本：高中英文 第九課 Lesson 9 Fighting for or against Graffiti\n#高中英文 #英文學習 #EnglishLearning #預習",
+      "duration_sec": 392.2,
+      "playlist": "高中英文",
+      "language": "zh-TW",
+      "uploaded": false
+    }
+  ],
+  "combined_file": {
+    "file": "/workspace/hs-english-l9/L9-preview.mp4",
+    "srt": "/workspace/hs-english-l9/L9-preview.srt",
+    "title": "高中英文 第九課｜預習 Preview",
+    "duration_sec": 1057.0,
+    "note": "Same content as parts 1–2 joined; not the recommended upload because it is longer than 15 minutes.",
+    "uploaded": false
+  },
+  "notes": [
+    "Did not upload.",
+    "Content ran to 17 minutes 37 seconds, so it was split into two parts at the natural break after recognition vocabulary.",
+    "IPA is taken from the textbook pages as extracted by pdftotext; primary stress appears as ` (U+0060) or ˋ (U+02CB), secondary as ˏ (U+02CF).",
+    "spray-paint IPA is shown as [spre pent], as extracted from the PDF (a secondary-stress mark may not have extracted clearly).",
+    "Chinese translations of example sentences and of the lesson title are supplied and marked ＊.",
+    "Recognition vocabulary is included as a short preview section in addition to the 16 production words.",
+    "Derived forms of production words are shown on the same slide and mentioned briefly.",
+    "Listening and speaking units at the end of the lesson were not included.",
+    "The original L4 engine.py was not on disk; this video reuses the L4 visual style and a rebuilt pipeline in /workspace/hs-english-l9/build/engine.py."
+  ]
+}

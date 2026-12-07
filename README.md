@@ -1,8 +1,9 @@
 # test.d
 
-靜態學習頁。目前有一份給台灣五年級、準備劍橋 **A1 Movers**（考試日 2026-12-20）的練習站。
+靜態學習頁。有兩份練習站，畫面都是繁體中文，影片、考題和答案裡的英文是給孩子用的。
 
-開啟 [kids.d/a1_movers/](kids.d/a1_movers/)。畫面是繁體中文，影片、考題和答案裡的英文是給孩子用的。
+- [kids.d/a1_movers/](kids.d/a1_movers/)：台灣五年級，劍橋 **A1 Movers**（考試日 2026-12-20）。
+- [kids.d/hs_english/](kids.d/hs_english/)：泰山高中高一英文，第 4、5、8、9 課。
 
 ## 裡面有什麼
 
@@ -19,6 +20,17 @@
 
 這些是自編的 Movers 風格練習，不是劍橋官方試題。
 
+## 高中英文
+
+開啟 [kids.d/hs_english/](kids.d/hs_english/)。
+
+- 第 4 課 Sniffing Out More Than Just Bones：六支影片（概覽＋單字、片語、課文上下、文法、全英文複習），每支有字幕，並附 YouTube 連結。播放清單：https://www.youtube.com/playlist?list=PLR9y0IjFrr2Y
+- 第 5 課 The Life of a Plastic Bag：單字聽寫（基本測試 #1–37、認識字彙 #38–53）和可展開的故事心智圖。聽寫先播 `audio/l5-tts/` 的 MP3，播不了才用 `speechSynthesis`。
+- 第 8 課 Convenience Stores：10 分鐘限時測驗（約 24 題，含 6 題聽力）、A1 英英解釋單字問答（含純音檔）和文法影片。聽力用 `speechSynthesis`、語言 `en-US`。時間到會自動交卷。
+- 第 9 課 Fighting for or against Graffiti：兩支預習影片。
+
+每部影片播完會用這台瀏覽器的 `localStorage`（鍵 `hsenglish.watch.v1`）記下觀看次數，也可以勾「已看完」。
+
 ## 檔案
 
 ```
@@ -32,6 +44,14 @@ kids.d/a1_movers/
   pdf/             口說模擬考
   tests/           mock_test.html、ch1_vocab_quiz.html
   scripts/         逐字稿與問答清單
+kids.d/hs_english/
+  index.html
+  assets/          樣式與觀看紀錄
+  videos/          第 4、8、9 課影片與 .vtt
+  audio/           第 8 課純音檔、第 5 課預錄 MP3
+  tests/           第 5 課聽寫與心智圖、第 8 課限時測驗
+  scripts/         影片清單與逐字稿
+  sources/         測驗與心智圖的原始稿
 ```
 
 連結都是相對路徑，不需要建置。
@@ -42,6 +62,7 @@ kids.d/a1_movers/
 
 啟用後的網址：
 
-https://hsuehshihwang.github.io/test.d/kids.d/a1_movers/
+- https://hsuehshihwang.github.io/test.d/kids.d/a1_movers/
+- https://hsuehshihwang.github.io/test.d/kids.d/hs_english/
 
 若 Pages 還沒打開，上面的網址還不會通。影片檔較大，手機請用 Wi‑Fi。
