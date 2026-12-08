@@ -1,0 +1,32 @@
+{
+  "id": "/test.d/abplayer/",
+  "name": "Movers AB Player",
+  "short_name": "Movers AB",
+  "description": "A1 Movers 聽力的 AB 複讀練習器",
+  "lang": "zh-Hant",
+  "start_url": "/test.d/abplayer/",
+  "scope": "/test.d/abplayer/",
+  "display": "standalone",
+  "background_color": "#0e2a22",
+  "theme_color": "#1f7a4d",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

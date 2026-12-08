@@ -1,0 +1,60 @@
+# Refresh abplayer/media/manifest.json when media files change on master.
+# test.d already publishes GitHub Pages from the master branch root, which
+# includes kids.d/ and .nojekyll. This workflow does not switch Pages over to
+# a GitHub Actions deploy. A commit made with GITHUB_TOKEN does not start a
+# branch-based Pages build, so after that commit we ask Pages to build it.
+# The manifest commit is marked [abplayer manifest] and this workflow skips
+# that commit, which stops a loop if the push retriggers the workflow.
+name: AB player media manifest
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: abplayer-manifest
+  cancel-in-progress: false
+
+jobs:
+  manifest:
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[abplayer manifest]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Rebuild media manifest
+        run: python3 abplayer/media/build_manifest.py
+
+      - name: Commit manifest when media changed
+        id: commit
+        run: |
+          if git diff --quiet -- abplayer/media/manifest.json; then
+            echo "manifest unchanged"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add abplayer/media/manifest.json
+          git commit -m "Update abplayer media manifest [abplayer manifest]"
+          git push origin HEAD:master
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Request a Pages build of the manifest commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          # Branch Pages does not build a GITHUB_TOKEN push. Ask it to build
+          # the commit we just pushed. kids.d and .nojekyll stay in the tree.
+          gh api --method POST "repos/${{ github.repository }}/pages/builds"
+          echo "pages build request exit:$?"

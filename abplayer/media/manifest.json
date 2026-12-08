@@ -1,0 +1,16 @@
+{
+  "groups": [
+    {
+      "dir": "a1-movers",
+      "items": [
+        {
+          "path": "a1-movers/my_favourite_toy_shop.mp3",
+          "name": "my_favourite_toy_shop.mp3",
+          "kind": "audio",
+          "subtitle": "a1-movers/my_favourite_toy_shop.vtt",
+          "zh": "a1-movers/my_favourite_toy_shop.zh.vtt"
+        }
+      ]
+    }
+  ]
+}
