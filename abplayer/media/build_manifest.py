@@ -13,6 +13,22 @@ ROOT = Path(__file__).resolve().parent
 AUDIO = {".mp3", ".m4a", ".wav", ".ogg"}
 VIDEO = {".mp4", ".webm"}
 SKIP = {"manifest.json", "build_manifest.py"}
+# Book order. Filenames stay unchanged so existing ?m= deep links keep working.
+# Anything not listed sorts after these, then by path.
+CHAPTER_ORDER = (
+    "my_favourite_toy_shop",
+    "the_party",
+    "at_the_doctors",
+)
+
+
+def sort_key(path: str) -> tuple:
+    stem = path.split("/")[-1].rsplit(".", 1)[0]
+    try:
+        rank = CHAPTER_ORDER.index(stem)
+    except ValueError:
+        rank = len(CHAPTER_ORDER)
+    return (rank, path)
 
 
 def pick(existing: set[str], candidates: list[str]) -> str | None:
@@ -49,7 +65,7 @@ def build(paths: list[str]) -> dict:
         groups.setdefault(dir_name, []).append(item)
     return {
         "groups": [
-            {"dir": directory, "items": sorted(groups[directory], key=lambda it: it["path"])}
+            {"dir": directory, "items": sorted(groups[directory], key=lambda it: sort_key(it["path"]))}
             for directory in sorted(groups)
         ]
     }
