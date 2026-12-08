@@ -13,6 +13,7 @@
 - 第 1 章全英文「解釋單字」問答（23 題，有英文字幕）。
 - 兩份網頁測驗：10 分鐘 22 題迷你模擬考、第 1 章 22 題聽力＋寫作單字測驗。
 - 口說模擬考 PDF（第 1–5 頁給孩子，第 6–10 頁是家長用的主考講稿）。
+- [abplayer/](abplayer/)：可安裝的 AB 複讀播放器（Movers AB Player）。和第 1 章玩具店音檔、中英字幕在一起。它和 eng.d 的播放器分開安裝，`localStorage` 前綴是 `moversab:`。
 
 每部影片播完會用這台瀏覽器的 `localStorage` 記下觀看次數，也可以勾「已看完」。答案預設收起來，按「顯示答案」才看得到。
 
@@ -36,6 +37,13 @@
 ```
 index.html
 .nojekyll
+abplayer/
+  index.html
+  sw.js
+  manifest.webmanifest
+  icons/
+  media/           manifest.json、build_manifest.py、a1-movers/
+.github/workflows/abplayer-media.yml
 kids.d/a1_movers/
   index.html
   assets/          樣式與觀看紀錄
@@ -64,5 +72,8 @@ kids.d/hs_english/
 
 - https://hsuehshihwang.github.io/test.d/kids.d/a1_movers/
 - https://hsuehshihwang.github.io/test.d/kids.d/hs_english/
+- https://hsuehshihwang.github.io/test.d/abplayer/
+
+Pages 目前是從 `master` 分支的根目錄發布，不是用 GitHub Actions 部署。`.github/workflows/abplayer-media.yml` 只在媒體檔變更時重寫 `abplayer/media/manifest.json` 並請 Pages 再建一次，不會改掉這個發布方式，`kids.d/` 和 `.nojekyll` 仍會一起上去。
 
 若 Pages 還沒打開，上面的網址還不會通。影片檔較大，手機請用 Wi‑Fi。
