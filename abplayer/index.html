@@ -369,7 +369,9 @@ function buildRepoManifest(paths){
     groups[dir].push(item);
   });
   var dirs=Object.keys(groups).sort(function(a,b){return a<b?-1:a>b?1:0;});
-  return {groups:dirs.map(function(d){groups[d].sort(function(a,b){return a.path<b.path?-1:a.path>b.path?1:0;});return {dir:d,items:groups[d]};})};
+  var chapter=["my_favourite_toy_shop","the_party","at_the_doctors"];
+  function rank(p){var stem=String(p).split("/").pop().replace(/\.[^.]+$/,"");var i=chapter.indexOf(stem);return i<0?chapter.length:i;}
+  return {groups:dirs.map(function(d){groups[d].sort(function(a,b){var dlt=rank(a.path)-rank(b.path);if(dlt)return dlt;return a.path<b.path?-1:a.path>b.path?1:0;});return {dir:d,items:groups[d]};})};
 }
 if(typeof module!=="undefined")module.exports={fmt:fmt,ytId:ytId,parseTs:parseTs,parseTranscript:parseTranscript,detectSilence:detectSilence,equalSplit:equalSplit,normImport:normImport,classifyLines:classifyLines,alignByTime:alignByTime,hasCjk:hasCjk,buildRepoManifest:buildRepoManifest};
 </script>
@@ -755,9 +757,9 @@ function sdel(k){try{if(LS)LS.removeItem(k);}catch(e){}if(S.mem)delete S.mem[k];
 function markRepoOverride(){if(S._applyingRepo)return;if(S.src&&S.src.repoPath){sset("moversab:override:"+S.src.key,1);updateRepoHint();}}
 function dirLabel(dir){return dir?dir:"（根目錄）";}
 function prettyTitle(filename){
-  var base=String(filename).replace(/\.(mp3|m4a|wav|ogg|mp4|webm)$/i,"");
+  var base=String(filename).replace(/\.(mp3|m4a|wav|ogg|mp4|webm)$/i,"").replace(/_/g," ");
   var small={the:1,a:1,an:1,and:1,of:1,at:1,in:1,on:1,by:1,before:1,for:1,to:1,or:1};
-  var parts=base.split("-").filter(Boolean);
+  var parts=base.split(/[-\s]+/).filter(Boolean);
   if(parts.length<2)return base.charAt(0).toUpperCase()+base.slice(1);
   return parts.map(function(w,i){
     var low=w.toLowerCase();

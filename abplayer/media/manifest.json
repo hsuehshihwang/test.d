@@ -9,6 +9,20 @@
           "kind": "audio",
           "subtitle": "a1-movers/my_favourite_toy_shop.vtt",
           "zh": "a1-movers/my_favourite_toy_shop.zh.vtt"
+        },
+        {
+          "path": "a1-movers/the_party.mp3",
+          "name": "the_party.mp3",
+          "kind": "audio",
+          "subtitle": "a1-movers/the_party.vtt",
+          "zh": "a1-movers/the_party.zh.vtt"
+        },
+        {
+          "path": "a1-movers/at_the_doctors.mp3",
+          "name": "at_the_doctors.mp3",
+          "kind": "audio",
+          "subtitle": "a1-movers/at_the_doctors.vtt",
+          "zh": "a1-movers/at_the_doctors.zh.vtt"
         }
       ]
     }
