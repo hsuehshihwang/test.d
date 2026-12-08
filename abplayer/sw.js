@@ -3,7 +3,7 @@
    Cache names are unique on the shared hsuehshihwang.github.io origin so they
    do not clash with eng.d's abplayer-shell-v1 / abplayer-media-v1.
    Cleanup only deletes older movers-ab-* caches, never another app's cache. */
-var SHELL = "movers-ab-v1";
+var SHELL = "movers-ab-v2";
 var MEDIA = "movers-ab-media-v1";
 var MEDIA_EXT = { mp3: 1, m4a: 1, wav: 1, ogg: 1, mp4: 1, webm: 1, vtt: 1, srt: 1 };
 var PRECACHE = [
