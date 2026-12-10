@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A1 Movers 聽力測驗：第 1–3 章</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .quiz-top .wrap { align-items: flex-start; }
+    .picker { display: flex; flex-direction: column; gap: 8px; }
+    .picker button {
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .picker button[aria-pressed="true"] {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .qmeta { color: var(--muted); margin: 0 0 8px; }
+    .playrow, .nextrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .big {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 56px;
+      padding: 12px 22px;
+      font: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: 14px;
+      border: 2px solid var(--navy);
+      background: var(--navy);
+      color: #fff;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .big.quiet { background: #fff; color: var(--navy); }
+    .opts { display: flex; flex-direction: column; gap: 12px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 64px;
+      padding: 12px 16px;
+      text-align: left;
+      font: inherit;
+      font-size: 1.2rem;
+      line-height: 1.35;
+      border-radius: 14px;
+      border: 2.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .opt:disabled { cursor: default; }
+    .opt.right { border-color: var(--green); background: var(--green-bg); }
+    .opt.wrong { border-color: var(--red); background: var(--red-bg); }
+    .letter {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      background: #eef3f8;
+    }
+    .mark { margin-left: auto; font-size: 1.3rem; }
+    .qtext { font-size: 1.35rem; font-weight: 700; line-height: 1.35; margin: 4px 0; }
+    .fb {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #f3f7fb;
+    }
+    .line-en { font-size: 1.02rem; }
+    .line-zh { font-size: 0.98rem; color: var(--muted); margin-bottom: 6px; }
+    .score-num { font-size: 2.1rem; font-weight: 800; color: var(--navy); margin: 0; }
+    .review {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      margin-bottom: 14px;
+    }
+    .audio-note { color: var(--muted); min-height: 1.2em; }
+    audio { width: 100%; margin-top: 8px; }
+    h2 { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header class="quiz-top">
+    <div class="wrap">
+      <div>
+        <strong>A1 Movers 聽力測驗：第 1–3 章</strong>
+        <div>選一個章節，按「播放片段」聽一小段，再選 A、B 或 C。每題答完會馬上看到正確答案和單字的中文意思，最後會顯示這一章的分數。</div>
+      </div>
+      <a href="../index.html#tests">回學習站</a>
+    </div>
+  </header>
+  <main class="wrap" style="padding:22px 0 48px">
+    <section>
+      <h2>選擇章節</h2>
+      <p>每一章 10 題，分數分開計算。換章節時，已經答過的題目會保留。</p>
+      <div class="picker" id="picker" role="group" aria-label="選擇章節"></div>
+    </section>
+    <section id="quiz">
+      <h2 id="quiz-heading">聽力題</h2>
+      <div id="quiz-body"></div>
+    </section>
+    <section>
+      <h2>完整音檔</h2>
+      <div id="audio-host"></div>
+    </section>
+  </main>
+  <script type="application/json" id="quiz-data">[{"id":"ch1","title":"第 1 章 My Favourite Toy Shop","alt":"My Favourite Toy Shop 聽力音檔","questions":[{"cues":"2","start":4.721,"end":9.879,"q":"What colour is the roof of the shop?","opts":["red","green","blue"],"ans":0,"word":"roof","zh":"屋頂","en":["It is a pretty little shop in our town, and it has a red roof and a green door."],"zhl":["那是我們鎮上的一間漂亮小店，有紅色的屋頂和綠色的門。"]},{"cues":"6","start":23.911,"end":29.413,"q":"Who has a big red nose?","opts":["a parrot","a tall clown","a pirate"],"ans":1,"word":"clown","zh":"小丑","en":["There is a tall clown with a big red nose, and a pirate with a long black beard."],"zhl":["有一個鼻子又大又紅的高個子小丑，還有一個留著長長黑鬍子的海盜。"]},{"cues":"6","start":23.911,"end":29.413,"q":"What does the pirate have?","opts":["a big red nose","a big hat","a long black beard"],"ans":2,"word":"pirate","zh":"海盜","en":["There is a tall clown with a big red nose, and a pirate with a long black beard."],"zhl":["有一個鼻子又大又紅的高個子小丑，還有一個留著長長黑鬍子的海盜。"]},{"cues":"7–8","start":29.793,"end":38.482,"q":"Where does Pretty Polly, the naughty parrot, live?","opts":["in a cage near the door","on the big table","on the floor"],"ans":0,"word":"cage / naughty parrot","zh":"籠子／調皮的鸚鵡","en":["And look, this is Pretty Polly, the naughty parrot.","She lives in a cage near the door, but she can talk like a person."],"zhl":["還有你看，這是漂亮的波莉，一隻調皮的鸚鵡。","牠住在門邊的籠子裡，但是牠會像人一樣說話。"]},{"cues":"9","start":38.862,"end":41.592,"q":"What does Polly want?","opts":["a toy farmer","a comic book","a teddy bear"],"ans":1,"word":"comic book","zh":"漫畫書","en":["Hello, Polly wants a comic book!"],"zhl":["哈囉，波莉想要一本漫畫書！"]},{"cues":"13","start":56.233,"end":62.92,"q":"Which animal is from Australia?","opts":["a panda","a lion","a kangaroo"],"ans":2,"word":"kangaroo","zh":"袋鼠","en":["Look, Ben, there is a black and white panda, a big lion and a kangaroo from Australia."],"zhl":["班，你看，有一隻黑白相間的熊貓、一隻大獅子，還有一隻從澳洲來的袋鼠。"]},{"cues":"14","start":63.3,"end":69.806,"q":"Which sea animal has sharp teeth?","opts":["a shark","a dolphin","a whale"],"ans":0,"word":"shark","zh":"鯊魚","en":["And here are the sea animals, a big blue whale, a friendly dolphin and a shark with sharp teeth."],"zhl":["這裡是海洋動物，有一隻藍色的大鯨魚、一隻友善的海豚，還有一隻牙齒很尖的鯊魚。"]},{"cues":"16","start":75.977,"end":80.696,"q":"Which animal is white and has long ears?","opts":["a puppy","a rabbit","a bat"],"ans":1,"word":"rabbit","zh":"兔子","en":["I like the white rabbit with long ears and the little black bat, too."],"zhl":["我也喜歡長耳朵的白兔和小小的黑蝙蝠。"]},{"cues":"18–19","start":84.295,"end":94.054,"q":"Besides the red roller skates, what does the child want?","opts":["a soft teddy bear","a comic book","a toy farmer with a big hat"],"ans":2,"word":"roller skates / farmer","zh":"溜冰鞋／農夫","en":["Of course, and do you like these red roller skates?","Yes, I want the roller skates, and I want a toy farmer with a big hat, too."],"zhl":["當然可以，你喜歡這雙紅色的溜冰鞋嗎？","喜歡，我要這雙溜冰鞋，我還要一個戴大帽子的玩具農夫。"]},{"cues":"21–22","start":98.6,"end":109.941,"q":"What is inside the small box?","opts":["a new comic book","a red ribbon","a teddy bear"],"ans":0,"word":"inside / surprised","zh":"在裡面／驚訝的","en":["Mum pays for the toys, and she gives me a small box with a red ribbon.","I open the box, and there is a new comic book inside, so I am so surprised!"],"zhl":["媽媽付了玩具的錢，還給我一個綁著紅緞帶的小盒子。","我打開盒子，裡面有一本新的漫畫書，我好驚喜喔！"]}],"src":"../../../abplayer/media/a1-movers/my_favourite_toy_shop.mp3"},{"id":"ch2","title":"第 2 章 The party","alt":"The party 聽力音檔","questions":[{"cues":"4–5","start":17.549,"end":25.837,"q":"What is on the big plate?","opts":["cheese","soup","orange juice"],"ans":0,"word":"cheese / plate","zh":"起司／盤子","en":["Lily, can you see the cheese on that big plate?","Yes, Mum, and there are some bowls of soup next to the cheese."],"zhl":["莉莉，你看得到那個大盤子上的起司嗎？","看得到，媽媽，起司旁邊還有幾碗湯。"]},{"cues":"6","start":26.217,"end":30.308,"q":"What is in Ben's soup?","opts":["a message","a fly","a bottle"],"ans":1,"word":"fly in soup","zh":"湯裡的蒼蠅","en":["Oh no, look at my soup, there is a fly in the soup!"],"zhl":["噢，糟了，你看我的湯，湯裡有一隻蒼蠅！"]},{"cues":"7","start":30.688,"end":34.494,"q":"What can Mum get for Ben?","opts":["a cup of milk","a glass of orange juice","a new bowl of soup"],"ans":2,"word":"bowl","zh":"碗","en":["Don't worry, Ben, I can get you a new bowl of soup."],"zhl":["別擔心，班，我可以幫你再拿一碗新的湯。"]},{"cues":"8–9","start":34.874,"end":44.809,"q":"What does Ben want to drink?","opts":["a glass of orange juice and a bottle of water","a cup of milk","a bowl of soup"],"ans":0,"word":"glass / bottle","zh":"玻璃杯／瓶子","en":["Would you like a glass of orange juice or a cup of milk, Ben?","A glass of orange juice, please, and can I have that bottle of water, too?"],"zhl":["班，你要一杯柳橙汁還是一杯牛奶？","請給我一杯柳橙汁，我也可以拿那瓶水嗎？"]},{"cues":"11–12","start":49.304,"end":57.573,"q":"Why is the girl with blonde hair crying?","opts":["She can't find her parents.","She lost a message from her grandmother.","She lost her teddy bear."],"ans":1,"word":"blonde hair / cry / message","zh":"金髮／哭／留言","en":["Mum, why is that girl with blonde hair crying?","I think she lost a message from her grandmother, and she can't find it."],"zhl":["媽媽，為什麼那個金髮的女孩在哭？","我想她弄丟了她奶奶給她的一張留言，她找不到。"]},{"cues":"16","start":70.556,"end":75.208,"q":"Who wrote the message for the girl's birthday?","opts":["her little sister","her parents","her grandmother"],"ans":2,"word":"grandparent","zh":"祖父母","en":["My grandparent, my grandmother, wrote this message for my birthday."],"zhl":["我的祖父母，也就是我奶奶，為了我的生日寫了這張留言。"]},{"cues":"18","start":80.982,"end":86.236,"q":"The girl says: \"I am my grandmother's _______.\"","opts":["granddaughter","grandson","son"],"ans":0,"word":"daughter / granddaughter","zh":"女兒／孫女","en":["My mum is a parent, and I am her daughter, and I am my grandmother's granddaughter."],"zhl":["我媽媽是家長，我是她的女兒，我也是我奶奶的孫女。"]},{"cues":"19","start":86.616,"end":90.898,"q":"Ben says: \"I am my grandfather's _______.\"","opts":["daughter","grandson","granddaughter"],"ans":1,"word":"son / grandson","zh":"兒子／孫子","en":["And I am my dad's son, and I am my grandfather's grandson."],"zhl":["而我是我爸爸的兒子，也是我爺爺的孫子。"]},{"cues":"20","start":91.278,"end":96.543,"q":"How are some grown-ups sitting?","opts":["loudly","upstairs","quietly"],"ans":2,"word":"grown-up / quiet","zh":"大人／安靜的","en":["Some grown-ups are sitting quietly and doing nothing, but we want to play a game."],"zhl":["有些大人安靜地坐著什麼都沒做，但是我們想玩遊戲。"]},{"cues":"21","start":96.923,"end":101.707,"q":"What game do the children want to play?","opts":["hide and seek","the first dance","a card game"],"ans":0,"word":"hide","zh":"躲藏","en":["Let's play hide and seek, and you can hide upstairs or downstairs!"],"zhl":["我們來玩捉迷藏吧，你們可以躲在樓上或樓下！"]}],"src":"../../../abplayer/media/a1-movers/the_party.mp3"},{"id":"ch3","title":"第 3 章 At the doctor's","alt":"At the doctor's 聽力音檔","questions":[{"cues":"3","start":12.013,"end":16.927,"q":"What has the doctor got?","opts":["a curly moustache","blonde hair","a long black beard"],"ans":0,"word":"curly moustache","zh":"捲捲的八字鬍","en":["The doctor has got a curly moustache, and he is smiling at a little boy."],"zhl":["醫生留著捲捲的八字鬍，他正對著一個小男孩微笑。"]},{"cues":"5","start":20.754,"end":24.936,"q":"What does Ben have?","opts":["a hurt shoulder","a bad cough and a cold","a stomach-ache"],"ans":1,"word":"cough / cold","zh":"咳嗽／感冒","en":["I don't feel well, Doctor, I have a bad cough and a cold."],"zhl":["我覺得不舒服，醫生，我咳得很厲害，還感冒了。"]},{"cues":"6–7","start":25.316,"end":33.698,"q":"What does Ben say he has, too?","opts":["a stomach-ache","a hurt shoulder","a headache and an earache"],"ans":2,"word":"headache / earache","zh":"頭痛／耳朵痛","en":["Oh dear, do you have a headache or a stomach-ache, too?","I have a headache, and my ear hurts, so I have an earache."],"zhl":["哎呀，你也頭痛或肚子痛嗎？","我頭痛，我的耳朵也痛，所以我耳朵痛。"]},{"cues":"8–9","start":34.078,"end":43.112,"q":"What does Ben say hurts a little?","opts":["this tooth","his neck","his shoulder"],"ans":0,"word":"tooth / teeth","zh":"牙齒","en":["Let me look in your ears, and please open your mouth and show me your teeth.","This tooth hurts a little, but my other teeth are fine."],"zhl":["讓我看看你的耳朵，請張開嘴巴，讓我看看你的牙齒。","這顆牙齒有點痛，但是我其他的牙齒都很好。"]},{"cues":"11","start":47.476,"end":51.889,"q":"What is wrong with Mum?","opts":["She has a bad cough.","Her back hurts and she has a hurt shoulder.","She has an earache."],"ans":1,"word":"back / hurt shoulder","zh":"背／受傷的肩膀","en":["Doctor, my back hurts, and I have a hurt shoulder, too."],"zhl":["醫生，我的背痛，我的肩膀也受傷了。"]},{"cues":"13","start":57.629,"end":60.636,"q":"When does it hurt?","opts":["when she drinks tea","when she sits down","when she moves her neck"],"ans":2,"word":"neck","zh":"脖子","en":["Yes, but it hurts when I move my neck."],"zhl":["可以，但是我動脖子的時候會痛。"]},{"cues":"17","start":75.978,"end":80.409,"q":"What does the nurse offer?","opts":["a cup of tea","some medicine","a plant"],"ans":0,"word":"nurse / cup of tea","zh":"護理師／一杯茶","en":["Hello, I am the nurse, would you like a cup of tea while you wait?"],"zhl":["您好，我是護理師，等待的時候要不要來一杯茶？"]},{"cues":"18","start":80.789,"end":85.18,"q":"Where is the big green plant?","opts":["under the table","next to the window","on the wall"],"ans":1,"word":"plant","zh":"植物","en":["Look, Mum, there is a big green plant next to the window."],"zhl":["媽媽你看，窗戶旁邊有一盆綠色的大植物。"]},{"cues":"19–20","start":85.56,"end":97.227,"q":"In the picture, what is the fat cat doing?","opts":["running","crying","sleeping"],"ans":2,"word":"fat / thin","zh":"胖的／瘦的","en":["Yes, and look at the picture on the wall, there is a fat cat and a thin dog.","Ha ha, the fat cat is sleeping in the picture, and the thin dog is running!"],"zhl":["對啊，你看牆上的圖畫，有一隻胖貓和一隻瘦狗。","哈哈，圖畫裡的胖貓在睡覺，瘦狗在跑！"]},{"cues":"22","start":102.861,"end":105.882,"q":"How does Ben feel now?","opts":["better","terrible","surprised"],"ans":0,"word":"better","zh":"好多了","en":["Thank you, Doctor, I feel better now."],"zhl":["謝謝你，醫生，我現在覺得好多了。"]}],"src":"../../../abplayer/media/a1-movers/at_the_doctors.mp3"}]</script>
+  <script>
+(function () {
+  var CHAPTERS = JSON.parse(document.getElementById("quiz-data").textContent);
+  var LETTERS = ["A", "B", "C"];
+  var chapterId = "ch1";
+  var prog = {};
+  var playing = false;
+  var audioMsg = "";
+  var stopAt = 0;
+  var raf = 0;
+  var activeAudio = null;
+
+  function chapter() {
+    for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === chapterId) return CHAPTERS[i];
+    return CHAPTERS[0];
+  }
+  function state() {
+    var p = prog[chapterId];
+    if (!p) p = prog[chapterId] = { idx: 0, answers: [], done: false };
+    return p;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function clearWatch() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+  function stopClip() {
+    clearWatch();
+    var nodes = document.querySelectorAll("audio");
+    for (var i = 0; i < nodes.length; i++) if (!nodes[i].paused) nodes[i].pause();
+    activeAudio = null;
+    playing = false;
+  }
+  function playClip(start, end) {
+    var a = document.getElementById("audio-" + chapterId);
+    if (!a) {
+      audioMsg = "音檔還在載入，請等一下再按一次。";
+      render();
+      return;
+    }
+    audioMsg = "";
+    clearWatch();
+    var nodes = document.querySelectorAll("audio");
+    for (var i = 0; i < nodes.length; i++) if (nodes[i] !== a && !nodes[i].paused) nodes[i].pause();
+    stopAt = end;
+    activeAudio = a;
+    var armed = false;
+    var begin = function () {
+      a.removeEventListener("loadedmetadata", begin);
+      var started = false;
+      var startPlayback = function () {
+        if (started || activeAudio !== a) return;
+        started = true;
+        armed = true;
+        var r = a.play();
+        if (r && typeof r.catch === "function") {
+          r.catch(function () {
+            audioMsg = "無法播放，請再按一次「播放片段」。";
+            playing = false;
+            clearWatch();
+            render();
+          });
+        }
+        playing = true;
+        render();
+        var tick = function () {
+          if (activeAudio !== a) return;
+          if (a.currentTime >= stopAt) {
+            a.pause();
+            clearWatch();
+            activeAudio = null;
+            playing = false;
+            render();
+            return;
+          }
+          raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      };
+      var onSeeked = function () {
+        a.removeEventListener("seeked", onSeeked);
+        requestAnimationFrame(function () {
+          if (activeAudio !== a) return;
+          if (Math.abs(a.currentTime - start) <= 0.3) {
+            startPlayback();
+            return;
+          }
+          a.addEventListener("seeked", function again() {
+            a.removeEventListener("seeked", again);
+            requestAnimationFrame(function () { if (activeAudio === a) startPlayback(); });
+          });
+          try { a.currentTime = start; } catch (e) {}
+        });
+      };
+      a.addEventListener("seeked", onSeeked);
+      try { a.currentTime = start; } catch (e2) {}
+      if (Math.abs(a.currentTime - start) < 0.08) {
+        a.removeEventListener("seeked", onSeeked);
+        startPlayback();
+      }
+    };
+    if (a.readyState >= 1) begin();
+    else {
+      a.addEventListener("loadedmetadata", begin);
+      audioMsg = "音檔載入中…";
+      render();
+    }
+  }
+  function lines(q) {
+    var html = "";
+    for (var i = 0; i < q.en.length; i++) {
+      html += '<div class="line-en">' + esc(q.en[i]) + '</div><div class="line-zh">' + esc(q.zhl[i] || "") + "</div>";
+    }
+    return html;
+  }
+  function scoreOf(ch, p) {
+    var s = 0;
+    for (var k = 0; k < ch.questions.length; k++) if ((p.answers[k] == null ? null : p.answers[k]) === ch.questions[k].ans) s++;
+    return s;
+  }
+  function renderPicker() {
+    var host = document.getElementById("picker");
+    host.innerHTML = "";
+    CHAPTERS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = c.title;
+      b.setAttribute("aria-pressed", c.id === chapterId ? "true" : "false");
+      b.addEventListener("click", function () {
+        stopClip();
+        chapterId = c.id;
+        audioMsg = "";
+        render();
+      });
+      host.appendChild(b);
+    });
+  }
+  function renderAudio() {
+    var host = document.getElementById("audio-host");
+    if (host.childElementCount) {
+      CHAPTERS.forEach(function (c) {
+        var block = document.getElementById("block-" + c.id);
+        if (block) block.hidden = c.id !== chapterId;
+      });
+      return;
+    }
+    CHAPTERS.forEach(function (c) {
+      var block = document.createElement("div");
+      block.id = "block-" + c.id;
+      block.hidden = c.id !== chapterId;
+      var cap = document.createElement("p");
+      cap.textContent = c.title + "（完整 2 分鐘音檔）";
+      var audio = document.createElement("audio");
+      audio.id = "audio-" + c.id;
+      audio.controls = true;
+      audio.preload = "metadata";
+      audio.src = c.src;
+      audio.setAttribute("aria-label", c.alt);
+      block.appendChild(cap);
+      block.appendChild(audio);
+      host.appendChild(block);
+    });
+  }
+  function render() {
+    renderPicker();
+    renderAudio();
+    var ch = chapter();
+    var p = state();
+    var qs = ch.questions;
+    var total = qs.length;
+    document.getElementById("quiz-heading").textContent = p.done ? "測驗結果" : "聽力題";
+    var body = document.getElementById("quiz-body");
+    if (p.done) {
+      var score = scoreOf(ch, p);
+      var note = score === total ? "全部答對，太棒了！" : score >= total * 0.7 ? "很不錯！再聽一次錯的題目，把單字記起來。" : "再聽一次這些片段，看看下面的正確答案和單字。";
+      var html = '<p class="qmeta">' + esc(ch.title) + "　·　成績</p>";
+      html += '<p class="score-num">' + score + " / " + total + "</p><p>" + esc(note) + "</p>";
+      qs.forEach(function (q, k) {
+        var chosen = p.answers[k] == null ? null : p.answers[k];
+        var ok = chosen === q.ans;
+        html += '<article class="review">';
+        html += '<div>' + (ok ? '<span class="pill ok">✓ 正確</span>' : '<span class="pill bad">✗ 錯誤</span>');
+        html += " <strong>第 " + (k + 1) + " 題　" + esc(q.q) + "</strong></div>";
+        html += "<div>你的答案：" + (chosen === null ? "（沒有作答）" : esc(LETTERS[chosen] + ". " + q.opts[chosen])) + "</div>";
+        html += "<div>正確答案：" + esc(LETTERS[q.ans] + ". " + q.opts[q.ans]) + "</div>";
+        html += "<div><b>" + esc(q.word) + "</b>　" + esc(q.zh) + "</div>";
+        html += lines(q);
+        html += '<div><button type="button" class="big quiet" data-replay="' + k + '">▶ 再聽這個片段</button></div>';
+        html += "</article>";
+      });
+      html += '<p class="playrow"><button type="button" class="big" id="retry">↻ 重新作答</button></p>';
+      body.innerHTML = html;
+      body.querySelectorAll("[data-replay]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var q = qs[Number(btn.getAttribute("data-replay"))];
+          playClip(q.start, q.end);
+        });
+      });
+      document.getElementById("retry").addEventListener("click", function () {
+        stopClip();
+        prog[chapterId] = { idx: 0, answers: [], done: false };
+        render();
+      });
+      return;
+    }
+    var q = qs[p.idx];
+    var chosen = p.answers[p.idx] == null ? null : p.answers[p.idx];
+    var answered = chosen !== null;
+    var ok = chosen === q.ans;
+    var html = '<p class="qmeta">' + esc(ch.title) + "　·　第 " + (p.idx + 1) + " 題／共 " + total + " 題　·　沒有時間限制</p>";
+    html += '<div class="playrow"><button type="button" class="big" id="play-clip">▶ ' + (playing ? "再聽一次" : "播放片段") + "</button>";
+    if (playing) html += '<button type="button" class="big quiet" id="stop-clip">■ 停止</button>';
+    html += '<span class="audio-note">可以重複聽好幾次</span></div>';
+    if (audioMsg) html += '<p class="audio-note">' + esc(audioMsg) + "</p>";
+    html += '<p class="qtext">' + esc(q.q) + '</p><div class="opts">';
+    q.opts.forEach(function (o, k) {
+      var cls = "opt";
+      if (answered && k === q.ans) cls += " right";
+      else if (answered && k === chosen) cls += " wrong";
+      html += '<button type="button" class="' + cls + '" data-choice="' + k + '"' + (answered ? " disabled" : "") + ">";
+      html += '<span class="letter">' + LETTERS[k] + "</span><span>" + esc(o) + "</span>";
+      if (answered && k === q.ans) html += '<span class="mark">✓</span>';
+      if (answered && k === chosen && k !== q.ans) html += '<span class="mark">✗</span>';
+      html += "</button>";
+    });
+    html += "</div>";
+    if (answered) {
+      html += '<div class="fb"><div class="playrow">';
+      html += ok ? '<span class="pill ok">答對了！</span>' : '<span class="pill bad">答錯了</span>';
+      html += "<span>正確答案：" + esc(LETTERS[q.ans] + ". " + q.opts[q.ans]) + "</span></div>";
+      html += "<div><b>" + esc(q.word) + "</b>　" + esc(q.zh) + "</div>";
+      html += '<div class="qmeta">聽到的句子（第 ' + esc(q.cues) + " 句）：</div>";
+      html += lines(q);
+      html += '<div class="nextrow"><button type="button" class="big" id="next">' + (p.idx + 1 >= total ? "看成績 →" : "下一題 →") + "</button></div></div>";
+    }
+    body.innerHTML = html;
+    document.getElementById("play-clip").addEventListener("click", function () { playClip(q.start, q.end); });
+    var stopBtn = document.getElementById("stop-clip");
+    if (stopBtn) stopBtn.addEventListener("click", function () { stopClip(); render(); });
+    body.querySelectorAll("[data-choice]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var pNow = state();
+        var answers = qs.map(function (_, k) { return pNow.answers[k] == null ? null : pNow.answers[k]; });
+        if (answers[pNow.idx] !== null) return;
+        answers[pNow.idx] = Number(btn.getAttribute("data-choice"));
+        pNow.answers = answers;
+        render();
+      });
+    });
+    var nextBtn = document.getElementById("next");
+    if (nextBtn) nextBtn.addEventListener("click", function () {
+      stopClip();
+      var pNow = state();
+      if (pNow.idx + 1 >= total) pNow.done = true;
+      else pNow.idx += 1;
+      render();
+    });
+  }
+  render();
+})();
+  </script>
+</body>
+</html>
