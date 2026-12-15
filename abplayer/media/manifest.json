@@ -23,6 +23,13 @@
           "kind": "audio",
           "subtitle": "a1-movers/at_the_doctors.vtt",
           "zh": "a1-movers/at_the_doctors.zh.vtt"
+        },
+        {
+          "path": "a1-movers/uncle_charlies_hotel.mp3",
+          "name": "uncle_charlies_hotel.mp3",
+          "kind": "audio",
+          "subtitle": "a1-movers/uncle_charlies_hotel.vtt",
+          "zh": "a1-movers/uncle_charlies_hotel.zh.vtt"
         }
       ]
     }
