@@ -19,6 +19,7 @@ CHAPTER_ORDER = (
     "my_favourite_toy_shop",
     "the_party",
     "at_the_doctors",
+    "uncle_charlies_hotel",
 )
 
 
