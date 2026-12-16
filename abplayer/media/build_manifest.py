@@ -21,6 +21,9 @@ CHAPTER_ORDER = (
     "at_the_doctors",
     "uncle_charlies_hotel",
     "from_the_countryside_to_the_jungle",
+    "the_weather",
+    "our_town",
+    "dreaming_of_holidays",
 )
 
 

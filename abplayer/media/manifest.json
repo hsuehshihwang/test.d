@@ -37,6 +37,27 @@
           "kind": "audio",
           "subtitle": "a1-movers/from_the_countryside_to_the_jungle.vtt",
           "zh": "a1-movers/from_the_countryside_to_the_jungle.zh.vtt"
+        },
+        {
+          "path": "a1-movers/the_weather.mp3",
+          "name": "the_weather.mp3",
+          "kind": "audio",
+          "subtitle": "a1-movers/the_weather.vtt",
+          "zh": "a1-movers/the_weather.zh.vtt"
+        },
+        {
+          "path": "a1-movers/our_town.mp3",
+          "name": "our_town.mp3",
+          "kind": "audio",
+          "subtitle": "a1-movers/our_town.vtt",
+          "zh": "a1-movers/our_town.zh.vtt"
+        },
+        {
+          "path": "a1-movers/dreaming_of_holidays.mp3",
+          "name": "dreaming_of_holidays.mp3",
+          "kind": "audio",
+          "subtitle": "a1-movers/dreaming_of_holidays.vtt",
+          "zh": "a1-movers/dreaming_of_holidays.zh.vtt"
         }
       ]
     }
