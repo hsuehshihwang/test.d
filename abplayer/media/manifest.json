@@ -30,6 +30,13 @@
           "kind": "audio",
           "subtitle": "a1-movers/uncle_charlies_hotel.vtt",
           "zh": "a1-movers/uncle_charlies_hotel.zh.vtt"
+        },
+        {
+          "path": "a1-movers/from_the_countryside_to_the_jungle.mp3",
+          "name": "from_the_countryside_to_the_jungle.mp3",
+          "kind": "audio",
+          "subtitle": "a1-movers/from_the_countryside_to_the_jungle.vtt",
+          "zh": "a1-movers/from_the_countryside_to_the_jungle.zh.vtt"
         }
       ]
     }
