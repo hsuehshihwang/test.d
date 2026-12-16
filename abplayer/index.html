@@ -369,7 +369,7 @@ function buildRepoManifest(paths){
     groups[dir].push(item);
   });
   var dirs=Object.keys(groups).sort(function(a,b){return a<b?-1:a>b?1:0;});
-  var chapter=["my_favourite_toy_shop","the_party","at_the_doctors","uncle_charlies_hotel"];
+  var chapter=["my_favourite_toy_shop","the_party","at_the_doctors","uncle_charlies_hotel","from_the_countryside_to_the_jungle"];
   function rank(p){var stem=String(p).split("/").pop().replace(/\.[^.]+$/,"");var i=chapter.indexOf(stem);return i<0?chapter.length:i;}
   return {groups:dirs.map(function(d){groups[d].sort(function(a,b){var dlt=rank(a.path)-rank(b.path);if(dlt)return dlt;return a.path<b.path?-1:a.path>b.path?1:0;});return {dir:d,items:groups[d]};})};
 }

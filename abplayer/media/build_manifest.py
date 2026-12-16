@@ -20,6 +20,7 @@ CHAPTER_ORDER = (
     "the_party",
     "at_the_doctors",
     "uncle_charlies_hotel",
+    "from_the_countryside_to_the_jungle",
 )
 
 

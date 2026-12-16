@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A1 Movers 聽力測驗：第 4 章 Uncle Charlie's hotel</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .quiz-top .wrap { align-items: flex-start; }
+    .picker { display: flex; flex-direction: column; gap: 8px; }
+    .picker button {
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .picker button[aria-pressed="true"] {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .qmeta { color: var(--muted); margin: 0 0 8px; }
+    .playrow, .nextrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .big {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 56px;
+      padding: 12px 22px;
+      font: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: 14px;
+      border: 2px solid var(--navy);
+      background: var(--navy);
+      color: #fff;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .big.quiet { background: #fff; color: var(--navy); }
+    .opts { display: flex; flex-direction: column; gap: 12px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 64px;
+      padding: 12px 16px;
+      text-align: left;
+      font: inherit;
+      font-size: 1.2rem;
+      line-height: 1.35;
+      border-radius: 14px;
+      border: 2.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .opt:disabled { cursor: default; }
+    .opt.right { border-color: var(--green); background: var(--green-bg); }
+    .opt.wrong { border-color: var(--red); background: var(--red-bg); }
+    .letter {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      background: #eef3f8;
+    }
+    .mark { margin-left: auto; font-size: 1.3rem; }
+    .qtext { font-size: 1.35rem; font-weight: 700; line-height: 1.35; margin: 4px 0; }
+    .fb {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #f3f7fb;
+    }
+    .line-en { font-size: 1.02rem; }
+    .line-zh { font-size: 0.98rem; color: var(--muted); margin-bottom: 6px; }
+    .score-num { font-size: 2.1rem; font-weight: 800; color: var(--navy); margin: 0; }
+    .review {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      margin-bottom: 14px;
+    }
+    .audio-note { color: var(--muted); min-height: 1.2em; }
+    audio { width: 100%; margin-top: 8px; }
+    h2 { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header class="quiz-top">
+    <div class="wrap">
+      <div>
+        <strong>A1 Movers 聽力測驗：第 4 章 Uncle Charlie's hotel</strong>
+        <div>選一個章節，按「播放片段」聽一小段，再選 A、B 或 C。每題答完會馬上看到正確答案和單字的中文意思，最後會顯示這一章的分數。</div>
+      </div>
+      <a href="../index.html#tests">回學習站</a>
+    </div>
+  </header>
+  <main class="wrap" style="padding:22px 0 48px">
+    <section>
+      <h2>第 4 章 Uncle Charlie's hotel</h2>
+      <p>這一章 10 題。用的是 AB 複讀裡第 4 章的音檔。</p>
+      <div class="picker" id="picker" role="group" aria-label="選擇章節"></div>
+    </section>
+    <section id="quiz">
+      <h2 id="quiz-heading">聽力題</h2>
+      <div id="quiz-body"></div>
+    </section>
+    <section>
+      <h2>完整音檔</h2>
+      <div id="audio-host"></div>
+    </section>
+  </main>
+  <script type="application/json" id="quiz-data">[{"id": "ch4", "title": "第 4 章 Uncle Charlie's hotel", "alt": "Uncle Charlie's hotel 聽力音檔", "src": "../../../abplayer/media/a1-movers/uncle_charlies_hotel.mp3", "questions": [{"cues": "2", "start": 4.866, "end": 12.042, "q": "Why does everyone call him friendly Uncle Charlie?", "opts": ["Because he laughs loudly and is kind to the people at the hotel.", "Because he is a famous doctor.", "Because he has a big swimming pool."], "ans": 0, "word": "friendly / laugh loudly", "zh": "友善的／大聲笑", "en": ["Everyone calls him friendly Uncle Charlie, because he laughs loudly and is kind to the people at the hotel."], "zhl": ["大家都叫他親切的查理叔叔，因為他笑聲很大，而且對住飯店的人都很親切。"]}, {"cues": "3", "start": 12.422, "end": 19.37, "q": "What kind of hotel is Charlie's hotel?", "opts": ["a small hotel in the mountains", "a famous five star hotel", "a hotel next to the jungle"], "ans": 1, "word": "five star hotel", "zh": "五星級飯店", "en": ["People from all over the world choose a holiday at Charlie's hotel, which is a famous five star hotel."], "zhl": ["世界各地的人都選擇來查理的飯店度假，這是一間有名的五星級飯店。"]}, {"cues": "6–7", "start": 29.972, "end": 38.64, "q": "What is the address of Charlie's hotel?", "opts": ["one Park Road, London", "five Hills Road, Cambridge", "one Hills Road, Cambridge"], "ans": 2, "word": "address / road", "zh": "地址／路", "en": ["What is the address of Charlie's hotel, please?", "The address is one Hills Road, Cambridge, and the sign is on the door."], "zhl": ["請問，查理的飯店地址是什麼？", "地址是劍橋山丘路一號，門上有招牌。"]}, {"cues": "8–9", "start": 39.02, "end": 47.146, "q": "Which floor is Ben's room on?", "opts": ["the first floor", "the third floor", "the ground floor"], "ans": 0, "word": "floor / first floor", "zh": "樓層／二樓（英式 first floor）", "en": ["How many floors does your hotel have, Uncle Charlie?", "It has three floors, and your room is on the first floor."], "zhl": ["查理叔叔，你的飯店有幾層樓？", "有三層樓，你們的房間在二樓。"]}, {"cues": "10–11", "start": 47.526, "end": 56.741, "q": "What do people in America call the lift?", "opts": ["stairs", "an elevator", "a towel"], "ans": 1, "word": "lift / elevator", "zh": "電梯（美式 elevator）", "en": ["Can we use the lift to go upstairs, or do we walk up the stairs?", "You can take the lift, and in America people call it an elevator."], "zhl": ["我們可以搭電梯上樓，還是要走樓梯上去？", "你們可以搭電梯，在美國大家叫它 elevator。"]}, {"cues": "12", "start": 57.121, "end": 63.937, "q": "What is the woman carrying upstairs?", "opts": ["blankets", "maps", "towels"], "ans": 2, "word": "carry / upstairs / towel", "zh": "搬、拿／往樓上／毛巾", "en": ["Look, Mum, there are some children on the stairs, and a woman is carrying towels upstairs."], "zhl": ["媽媽你看，樓梯上有幾個小孩，還有一位女士正拿著毛巾上樓。"]}, {"cues": "14–15", "start": 68.482, "end": 77.901, "q": "Which country would Uncle Charlie like to go to?", "opts": ["Australia", "America", "England"], "ans": 0, "word": "map of the world / country", "zh": "世界地圖／國家", "en": ["Uncle Charlie, which country would you like to go to on your map of the world?", "I would like to go to Australia, because it is a beautiful country."], "zhl": ["查理叔叔，在你的世界地圖上，你想去哪一個國家？", "我想去澳洲，因為那是一個很漂亮的國家。"]}, {"cues": "17–18", "start": 84.26, "end": 93.053, "q": "Where is the swimming pool?", "opts": ["upstairs, on the first floor", "downstairs, in the basement", "outside, next to the road"], "ans": 1, "word": "pool / downstairs / basement", "zh": "游泳池／往樓下／地下室", "en": ["Excuse me, Uncle Charlie, where is the swimming pool?", "The pool is downstairs, in the basement, and it is open now."], "zhl": ["不好意思，查理叔叔，游泳池在哪裡？", "游泳池在樓下的地下室，現在開放中。"]}, {"cues": "19–20", "start": 93.433, "end": 103.829, "q": "What is on Ben's bed upstairs?", "opts": ["a clean towel", "a map", "a blanket"], "ans": 2, "word": "blanket / warm", "zh": "毯子／溫暖的", "en": ["Great, can I have a clean towel for the swimming pool, please?", "Of course, and there is a blanket on your bed upstairs, so you can be warm at night."], "zhl": ["太棒了，請問可以給我一條游泳用的乾淨毛巾嗎？", "當然可以，樓上你們的床上有一條毯子，晚上就不會冷。"]}, {"cues": "21", "start": 104.209, "end": 108.747, "q": "What does Mum tell Ben to do after the pool?", "opts": ["have a shower and wash his hair", "call Uncle Charlie", "go to the basement"], "ans": 0, "word": "shower / wash", "zh": "淋浴／洗", "en": ["Ben, after the pool, please have a shower and wash your hair."], "zhl": ["班，游完泳之後，請去沖澡，把頭髮洗一洗。"]}]}]</script>
+  <script>
+(function () {
+  var CHAPTERS = JSON.parse(document.getElementById("quiz-data").textContent);
+  var LETTERS = ["A", "B", "C"];
+  var chapterId = "ch4";
+  var prog = {};
+  var playing = false;
+  var audioMsg = "";
+  var stopAt = 0;
+  var raf = 0;
+  var activeAudio = null;
+
+  function chapter() {
+    for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === chapterId) return CHAPTERS[i];
+    return CHAPTERS[0];
+  }
+  function state() {
+    var p = prog[chapterId];
+    if (!p) p = prog[chapterId] = { idx: 0, answers: [], done: false };
+    return p;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function clearWatch() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+  function stopClip() {
+    clearWatch();
+    var nodes = document.querySelectorAll("audio");
+    for (var i = 0; i < nodes.length; i++) if (!nodes[i].paused) nodes[i].pause();
+    activeAudio = null;
+    playing = false;
+  }
+  function playClip(start, end) {
+    var a = document.getElementById("audio-" + chapterId);
+    if (!a) {
+      audioMsg = "音檔還在載入，請等一下再按一次。";
+      render();
+      return;
+    }
+    audioMsg = "";
+    clearWatch();
+    var nodes = document.querySelectorAll("audio");
+    for (var i = 0; i < nodes.length; i++) if (nodes[i] !== a && !nodes[i].paused) nodes[i].pause();
+    stopAt = end;
+    activeAudio = a;
+    var armed = false;
+    var begin = function () {
+      a.removeEventListener("loadedmetadata", begin);
+      var started = false;
+      var startPlayback = function () {
+        if (started || activeAudio !== a) return;
+        started = true;
+        armed = true;
+        var r = a.play();
+        if (r && typeof r.catch === "function") {
+          r.catch(function () {
+            audioMsg = "無法播放，請再按一次「播放片段」。";
+            playing = false;
+            clearWatch();
+            render();
+          });
+        }
+        playing = true;
+        render();
+        var tick = function () {
+          if (activeAudio !== a) return;
+          if (a.currentTime >= stopAt) {
+            a.pause();
+            clearWatch();
+            activeAudio = null;
+            playing = false;
+            render();
+            return;
+          }
+          raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      };
+      var onSeeked = function () {
+        a.removeEventListener("seeked", onSeeked);
+        requestAnimationFrame(function () {
+          if (activeAudio !== a) return;
+          if (Math.abs(a.currentTime - start) <= 0.3) {
+            startPlayback();
+            return;
+          }
+          a.addEventListener("seeked", function again() {
+            a.removeEventListener("seeked", again);
+            requestAnimationFrame(function () { if (activeAudio === a) startPlayback(); });
+          });
+          try { a.currentTime = start; } catch (e) {}
+        });
+      };
+      a.addEventListener("seeked", onSeeked);
+      try { a.currentTime = start; } catch (e2) {}
+      if (Math.abs(a.currentTime - start) < 0.08) {
+        a.removeEventListener("seeked", onSeeked);
+        startPlayback();
+      }
+    };
+    if (a.readyState >= 1) begin();
+    else {
+      a.addEventListener("loadedmetadata", begin);
+      audioMsg = "音檔載入中…";
+      render();
+    }
+  }
+  function lines(q) {
+    var html = "";
+    for (var i = 0; i < q.en.length; i++) {
+      html += '<div class="line-en">' + esc(q.en[i]) + '</div><div class="line-zh">' + esc(q.zhl[i] || "") + "</div>";
+    }
+    return html;
+  }
+  function scoreOf(ch, p) {
+    var s = 0;
+    for (var k = 0; k < ch.questions.length; k++) if ((p.answers[k] == null ? null : p.answers[k]) === ch.questions[k].ans) s++;
+    return s;
+  }
+  function renderPicker() {
+    var host = document.getElementById("picker");
+    host.innerHTML = "";
+    CHAPTERS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = c.title;
+      b.setAttribute("aria-pressed", c.id === chapterId ? "true" : "false");
+      b.addEventListener("click", function () {
+        stopClip();
+        chapterId = c.id;
+        audioMsg = "";
+        render();
+      });
+      host.appendChild(b);
+    });
+  }
+  function renderAudio() {
+    var host = document.getElementById("audio-host");
+    if (host.childElementCount) {
+      CHAPTERS.forEach(function (c) {
+        var block = document.getElementById("block-" + c.id);
+        if (block) block.hidden = c.id !== chapterId;
+      });
+      return;
+    }
+    CHAPTERS.forEach(function (c) {
+      var block = document.createElement("div");
+      block.id = "block-" + c.id;
+      block.hidden = c.id !== chapterId;
+      var cap = document.createElement("p");
+      cap.textContent = c.title + "（完整音檔）";
+      var audio = document.createElement("audio");
+      audio.id = "audio-" + c.id;
+      audio.controls = true;
+      audio.preload = "metadata";
+      audio.src = c.src;
+      audio.setAttribute("aria-label", c.alt);
+      block.appendChild(cap);
+      block.appendChild(audio);
+      host.appendChild(block);
+    });
+  }
+  function render() {
+    renderPicker();
+    renderAudio();
+    var ch = chapter();
+    var p = state();
+    var qs = ch.questions;
+    var total = qs.length;
+    document.getElementById("quiz-heading").textContent = p.done ? "測驗結果" : "聽力題";
+    var body = document.getElementById("quiz-body");
+    if (p.done) {
+      var score = scoreOf(ch, p);
+      var note = score === total ? "全部答對，太棒了！" : score >= total * 0.7 ? "很不錯！再聽一次錯的題目，把單字記起來。" : "再聽一次這些片段，看看下面的正確答案和單字。";
+      var html = '<p class="qmeta">' + esc(ch.title) + "　·　成績</p>";
+      html += '<p class="score-num">' + score + " / " + total + "</p><p>" + esc(note) + "</p>";
+      qs.forEach(function (q, k) {
+        var chosen = p.answers[k] == null ? null : p.answers[k];
+        var ok = chosen === q.ans;
+        html += '<article class="review">';
+        html += '<div>' + (ok ? '<span class="pill ok">✓ 正確</span>' : '<span class="pill bad">✗ 錯誤</span>');
+        html += " <strong>第 " + (k + 1) + " 題　" + esc(q.q) + "</strong></div>";
+        html += "<div>你的答案：" + (chosen === null ? "（沒有作答）" : esc(LETTERS[chosen] + ". " + q.opts[chosen])) + "</div>";
+        html += "<div>正確答案：" + esc(LETTERS[q.ans] + ". " + q.opts[q.ans]) + "</div>";
+        html += "<div><b>" + esc(q.word) + "</b>　" + esc(q.zh) + "</div>";
+        html += lines(q);
+        html += '<div><button type="button" class="big quiet" data-replay="' + k + '">▶ 再聽這個片段</button></div>';
+        html += "</article>";
+      });
+      html += '<p class="playrow"><button type="button" class="big" id="retry">↻ 重新作答</button></p>';
+      body.innerHTML = html;
+      body.querySelectorAll("[data-replay]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var q = qs[Number(btn.getAttribute("data-replay"))];
+          playClip(q.start, q.end);
+        });
+      });
+      document.getElementById("retry").addEventListener("click", function () {
+        stopClip();
+        prog[chapterId] = { idx: 0, answers: [], done: false };
+        render();
+      });
+      return;
+    }
+    var q = qs[p.idx];
+    var chosen = p.answers[p.idx] == null ? null : p.answers[p.idx];
+    var answered = chosen !== null;
+    var ok = chosen === q.ans;
+    var html = '<p class="qmeta">' + esc(ch.title) + "　·　第 " + (p.idx + 1) + " 題／共 " + total + " 題　·　沒有時間限制</p>";
+    html += '<div class="playrow"><button type="button" class="big" id="play-clip">▶ ' + (playing ? "再聽一次" : "播放片段") + "</button>";
+    if (playing) html += '<button type="button" class="big quiet" id="stop-clip">■ 停止</button>';
+    html += '<span class="audio-note">可以重複聽好幾次</span></div>';
+    if (audioMsg) html += '<p class="audio-note">' + esc(audioMsg) + "</p>";
+    html += '<p class="qtext">' + esc(q.q) + '</p><div class="opts">';
+    q.opts.forEach(function (o, k) {
+      var cls = "opt";
+      if (answered && k === q.ans) cls += " right";
+      else if (answered && k === chosen) cls += " wrong";
+      html += '<button type="button" class="' + cls + '" data-choice="' + k + '"' + (answered ? " disabled" : "") + ">";
+      html += '<span class="letter">' + LETTERS[k] + "</span><span>" + esc(o) + "</span>";
+      if (answered && k === q.ans) html += '<span class="mark">✓</span>';
+      if (answered && k === chosen && k !== q.ans) html += '<span class="mark">✗</span>';
+      html += "</button>";
+    });
+    html += "</div>";
+    if (answered) {
+      html += '<div class="fb"><div class="playrow">';
+      html += ok ? '<span class="pill ok">答對了！</span>' : '<span class="pill bad">答錯了</span>';
+      html += "<span>正確答案：" + esc(LETTERS[q.ans] + ". " + q.opts[q.ans]) + "</span></div>";
+      html += "<div><b>" + esc(q.word) + "</b>　" + esc(q.zh) + "</div>";
+      html += '<div class="qmeta">聽到的句子（第 ' + esc(q.cues) + " 句）：</div>";
+      html += lines(q);
+      html += '<div class="nextrow"><button type="button" class="big" id="next">' + (p.idx + 1 >= total ? "看成績 →" : "下一題 →") + "</button></div></div>";
+    }
+    body.innerHTML = html;
+    document.getElementById("play-clip").addEventListener("click", function () { playClip(q.start, q.end); });
+    var stopBtn = document.getElementById("stop-clip");
+    if (stopBtn) stopBtn.addEventListener("click", function () { stopClip(); render(); });
+    body.querySelectorAll("[data-choice]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var pNow = state();
+        var answers = qs.map(function (_, k) { return pNow.answers[k] == null ? null : pNow.answers[k]; });
+        if (answers[pNow.idx] !== null) return;
+        answers[pNow.idx] = Number(btn.getAttribute("data-choice"));
+        pNow.answers = answers;
+        render();
+      });
+    });
+    var nextBtn = document.getElementById("next");
+    if (nextBtn) nextBtn.addEventListener("click", function () {
+      stopClip();
+      var pNow = state();
+      if (pNow.idx + 1 >= total) pNow.done = true;
+      else pNow.idx += 1;
+      render();
+    });
+  }
+  render();
+})();
+  </script>
+</body>
+</html>
