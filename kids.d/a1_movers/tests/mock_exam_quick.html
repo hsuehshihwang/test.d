@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>劍橋 A1 Movers 精簡版模擬考（20 題・約 15 分鐘）</title>
+  <meta name="description" content="劍橋 A1 Movers 精簡版模擬考：聽力 10 題（沿用正式模擬考音檔）＋閱讀與寫作 10 題，約 15 分鐘，附自動計分、盾牌評級、中文詳解與聽力逐字稿。">
+  <style>
+
+    :root {
+      --navy: #1a3654;
+      --navy-2: #24507a;
+      --cream: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --line: #e4dccf;
+      --orange: #e07a1f;
+      --orange-ink: #8a4b08;
+      --orange-bg: #fff4e5;
+      --green: #1f7a4d;
+      --green-bg: #e7f5ee;
+      --red: #9d2c2c;
+      --red-bg: #fdecec;
+      --warn: #8a5a00;
+      --warn-bg: #fff6d8;
+      --shadow: 0 10px 28px rgba(26, 54, 84, 0.08);
+      --radius: 16px;
+      --max: 980px;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.65;
+    }
+    .wrap { width: min(var(--max), calc(100% - 28px)); margin: 0 auto; }
+
+    /* Sticky Exam Header */
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(15, 30, 48, 0.18);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 12px 0 10px;
+    }
+    .brand-title { font-size: 1.18rem; font-weight: 800; letter-spacing: 0.01em; }
+    .brand-sub { font-size: 0.85rem; color: #d7e4f2; display: block; }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .timer-box.low { background: #9d2c2c; border-color: #f3b5b5; }
+    .hbtn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hbtn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+    .hbtn.accent { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .hbtn.accent:hover { background: #c96814; }
+
+    /* Tabs bar */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding: 8px 0 10px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: transparent;
+      color: #e6eff8;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
+    }
+    .progress-pill {
+      font-size: 0.88rem;
+      color: #d7e4f2;
+      font-weight: 600;
+    }
+
+    main { padding: 20px 0 64px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Sections */
+    .intro-banner {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .intro-banner h2 { margin: 0 0 6px; color: var(--navy); font-size: 1.25rem; }
+    .intro-banner p { margin: 4px 0; color: var(--muted); font-size: 0.96rem; }
+
+    .part-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .part-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid var(--cream);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .part-kicker {
+      display: inline-block;
+      background: var(--orange-bg);
+      color: var(--orange-ink);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+    .part-head h3 { margin: 0; color: var(--navy); font-size: 1.22rem; }
+    .part-pts { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+    .inst-zh {
+      background: #f3f7fb;
+      border: 1px solid #d9e6f2;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    /* Audio box */
+    .audio-box {
+      background: #eef4fa;
+      border: 1px solid #c9dcef;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .audio-label {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+    .audio-label span.hint { font-weight: 500; color: var(--muted); font-size: 0.86rem; }
+    audio { width: 100%; height: 42px; }
+
+    /* SVG stage */
+    .svg-frame {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .svg-frame svg { display: block; width: 100%; max-width: 820px; margin: 0 auto; height: auto; }
+
+    /* Legend & Word banks */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .legend-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+    }
+    .legend-item b {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      border-radius: 6px;
+      margin-right: 6px;
+      font-size: 0.85rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #faf6ee;
+      border: 1.5px dashed #d3c5ae;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .word-chip {
+      background: #fff;
+      border: 1px solid #d9cbb5;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.96rem;
+    }
+
+    /* Questions */
+    .example-row {
+      background: var(--green-bg);
+      border: 1px solid #b8dfc9;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: #165536;
+    }
+    .q-row {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+    .q-row.is-correct { border-color: var(--green); background: #f4fbf7; }
+    .q-row.is-wrong { border-color: var(--red); background: #fff6f6; }
+    .q-num {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .q-prompt { font-weight: 600; color: var(--ink); }
+    .q-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    select.q-select, input.q-input {
+      font-family: inherit;
+      font-size: 0.98rem;
+      padding: 8px 12px;
+      border: 1.5px solid #c9beac;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      min-width: 180px;
+    }
+    select.q-select:focus, input.q-input:focus {
+      outline: 2px solid var(--navy-2);
+      border-color: var(--navy-2);
+    }
+    input.q-input.wide { width: 100%; margin-top: 8px; }
+    input.q-input.inline-gap {
+      min-width: 140px;
+      max-width: 220px;
+      padding: 4px 10px;
+      margin: 0 4px;
+      font-weight: 700;
+    }
+    select.inline-gap {
+      min-width: 130px;
+      padding: 4px 8px;
+      margin: 0 4px;
+      font-weight: 700;
+    }
+
+    /* Radio choices */
+    .radio-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .radio-list.cols {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+    .radio-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      background: #fffdf9;
+      transition: all 0.12s;
+    }
+    .radio-opt:hover { border-color: var(--navy-2); background: #f3f8fc; }
+    .radio-opt input { transform: scale(1.15); accent-color: var(--navy); cursor: pointer; }
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.22);
+      flex-shrink: 0;
+    }
+
+    /* Story & Reading boxes */
+    .story-box {
+      background: #fffefb;
+      border: 1.5px solid #dfd3bf;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      line-height: 2.05;
+      font-size: 1.02rem;
+    }
+    .story-box h4 { margin: 0 0 8px; color: var(--navy); font-size: 1.12rem; }
+    .dialogue-speaker {
+      font-weight: 800;
+      color: var(--navy-2);
+      margin-right: 6px;
+    }
+
+    /* Notes card for Listening Part 2 */
+    .notes-card {
+      background: #fffef5;
+      border: 2px solid #e3d3a8;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .notes-card h4 { margin: 0 0 12px; color: var(--navy); text-align: center; font-size: 1.15rem; }
+
+    /* Bottom Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px solid var(--line);
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--navy-2); }
+    .btn.orange { background: var(--orange); }
+    .btn.orange:hover { background: #c96814; }
+    .btn.ghost { background: #fff; color: var(--navy); border: 1.5px solid var(--line); }
+    .btn.ghost:hover { border-color: var(--navy); }
+
+    /* Score & Report */
+    .score-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .score-hero h2 { margin: 0 0 6px; font-size: 1.5rem; }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .score-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .score-card .sc-label { font-size: 0.9rem; color: #d7e4f2; }
+    .score-card .sc-big { font-size: 2rem; font-weight: 900; line-height: 1.2; margin: 4px 0; }
+    .shields { font-size: 1.35rem; letter-spacing: 2px; }
+    .encourage {
+      margin-top: 16px;
+      background: rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 1rem;
+    }
+
+    .review-item {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .review-item.ok { border-left: 5px solid var(--green); }
+    .review-item.no { border-left: 5px solid var(--red); }
+    .review-item.self { border-left: 5px solid var(--orange); }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .badge.ok { background: var(--green-bg); color: var(--green); }
+    .badge.no { background: var(--red-bg); color: var(--red); }
+    .badge.self { background: var(--orange-bg); color: var(--orange-ink); }
+    .rev-meta { font-size: 0.92rem; margin: 6px 0; }
+    .rev-exp {
+      background: #f8f5ee;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    details.script-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+    details.script-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+    .script-line {
+      padding: 6px 0;
+      border-bottom: 1px dashed #ebe3d5;
+      font-size: 0.94rem;
+    }
+    .script-line:last-child { border-bottom: none; }
+    .script-zh { color: var(--muted); font-size: 0.88rem; display: block; }
+
+    .empty-report {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 640px) {
+      .q-inline { flex-direction: column; align-items: stretch; }
+      select.q-select, input.q-input { width: 100%; }
+      .header-top { padding: 10px 0 8px; }
+    }
+  
+    .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .exam-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; font-size: 0.92rem; }
+    .exam-switch a { font-weight: 700; }
+    .notes-card .q-row:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <header class="exam-header">
+    <div class="wrap">
+      <div class="header-top">
+        <div>
+          <span class="brand-title">⚡ 劍橋 A1 Movers 精簡版模擬考</span>
+          <span class="brand-sub">聽力 10 題（2 Parts）＋ 閱讀與寫作 10 題（3 Parts）· 共 20 題 · 約 15 分鐘</span>
+        </div>
+        <div class="header-controls">
+          <span class="timer-box" id="timer-display" aria-live="polite">⏱️ 15:00</span>
+          <button type="button" class="hbtn" id="btn-timer-toggle">開始計時</button>
+          <button type="button" class="hbtn" id="btn-timer-reset">重設計時</button>
+          <button type="button" class="hbtn" id="btn-reset-all">重新作答</button>
+          <button type="button" class="hbtn accent" id="btn-submit-top">交卷並計分</button>
+          <a class="hbtn" href="../index.html#tests">回學習站</a>
+        </div>
+      </div>
+      <div class="tabs-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="listening" role="tab" aria-selected="true">聽力測驗 (10題)</button>
+          <button type="button" class="tab-btn" data-tab="reading" role="tab" aria-selected="false">閱讀與寫作 (10題)</button>
+          <button type="button" class="tab-btn" data-tab="report" role="tab" aria-selected="false">成績單與詳解</button>
+        </div>
+        <span class="progress-pill" id="progress-pill">已作答 0 / 20 題</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ==================== LISTENING ==================== -->
+    <section id="tab-listening" class="tab-panel active">
+      <div class="intro-banner">
+        <h2>🎧 聽力測驗（10 題 · 約 8 分鐘）</h2>
+        <p>這是 60 題正式模擬考的精簡版，適合考前快速確認程度。請播放各 Part 的英式英語音檔作答；作答進度會自動儲存在瀏覽器中。聽力逐字稿會在<strong>交卷後</strong>顯示在「成績單與詳解」頁籤。</p>
+        <p class="exam-switch">時間充裕想做完整版？<a href="mock_exam_full.html">🏆 前往 60 題正式模擬考</a></p>
+      </div>
+
+      <!-- LISTENING PART 1 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">Listening Part 1</span>Uncle Charlie's Hotel 筆記填空</h3>
+          <span class="part-pts">第 1–5 題 · 共 5 分</span>
+        </div>
+        <div class="inst-zh">聽 Ben 和媽媽討論校外教學的對話，每格填入 <strong>1 個英文字或 1 個數字</strong>（大小寫皆可，第 5 題請仔細聽拼字）。</div>
+        <div class="audio-box">
+          <div class="audio-label"><span>🔊 Part 1 音檔（Ben's Class Trip）</span><span class="hint">建議聽 1–2 遍</span></div>
+          <audio controls preload="metadata" src="audio/mock_exam_full/part2.mp3"></audio>
+        </div>
+        <div class="notes-card">
+          <h4>📋 Ben's Class Trip</h4>
+          <div class="example-row"><strong>範例 Example：</strong> Name of hotel: <strong>Uncle Charlie's</strong></div>
+          <div id="mount-l1"></div>
+        </div>
+      </article>
+
+      <!-- LISTENING PART 2 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">Listening Part 2</span>五段短對話選擇題</h3>
+          <span class="part-pts">第 6–10 題 · 共 5 分</span>
+        </div>
+        <div class="inst-zh">聽五段日常生活對話（看醫生、天氣、派對禮物、城鎮問路、動物），每題選出正確的答案 A、B 或 C。</div>
+        <div class="audio-box">
+          <div class="audio-label"><span>🔊 Part 2 音檔（5 Short Dialogues）</span><span class="hint">建議聽 1–2 遍</span></div>
+          <audio controls preload="metadata" src="audio/mock_exam_full/part4.mp3"></audio>
+        </div>
+        <div id="mount-l2"></div>
+      </article>
+
+      <div class="action-bar">
+        <span style="color:var(--muted);font-size:0.94rem;">完成聽力 10 題後，點擊右側進入閱讀與寫作。</span>
+        <button type="button" class="btn" id="btn-to-reading">前往閱讀與寫作 (10題) →</button>
+      </div>
+    </section>
+
+    <!-- ==================== READING & WRITING ==================== -->
+    <section id="tab-reading" class="tab-panel">
+      <div class="intro-banner">
+        <h2>📖 閱讀與寫作（10 題 · 約 7 分鐘）</h2>
+        <p>共 3 個 Part：單字定義配對、對話回應、文法克漏字，全部自動計分。完成後點擊下方「交卷並計分」即可看成績、盾牌數與中文詳解。</p>
+      </div>
+
+      <!-- R&W PART 1 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">R&amp;W Part 1</span>單字定義配對</h3>
+          <span class="part-pts">第 11–13 題 · 共 3 分</span>
+        </div>
+        <div class="inst-zh">閱讀英文描述，從下方 6 個單字中選出正確的對應單字。</div>
+        <div class="word-bank">
+          <span class="word-chip">🌊 a waterfall</span>
+          <span class="word-chip">🏢 a balcony</span>
+          <span class="word-chip">👩‍⚕️ a nurse</span>
+          <span class="word-chip">🐋 a whale</span>
+          <span class="word-chip">📚 a library</span>
+          <span class="word-chip">🧣 a scarf</span>
+        </div>
+        <div id="mount-r1"></div>
+      </article>
+
+      <!-- R&W PART 2 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">R&amp;W Part 2</span>對話閱讀：Sam 與 May 聊週末旅行</h3>
+          <span class="part-pts">第 14–16 題 · 共 3 分</span>
+        </div>
+        <div class="inst-zh">閱讀 Sam 說的話，選出 May 最合適的回答（A、B 或 C）。</div>
+        <div id="mount-r2"></div>
+      </article>
+
+      <!-- R&W PART 3 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">R&amp;W Part 3</span>文法克漏字：Dolphins</h3>
+          <span class="part-pts">第 17–20 題 · 共 4 分</span>
+        </div>
+        <div class="inst-zh">閱讀關於海豚的短文，為每個空格選出文法最正確的字（過去式、比較級、關係代名詞、動詞 + -ing）。</div>
+        <div id="mount-r3"></div>
+      </article>
+
+      <div class="action-bar">
+        <button type="button" class="btn ghost" id="btn-back-listening">← 回到聽力測驗</button>
+        <button type="button" class="btn orange" id="btn-submit-bottom">✅ 交卷並計分（查看成績與詳解）</button>
+      </div>
+    </section>
+
+    <!-- ==================== REPORT ==================== -->
+    <section id="tab-report" class="tab-panel">
+      <div id="report-mount"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "movers_mock_exam_quick_v1";
+      const DEFAULT_SECONDS = 15 * 60;
+      const TOTAL = 20;
+
+      // ==================== EXAM DATA ====================
+      // Listening Part 1 = audio/mock_exam_full/part2.mp3 (Ben's class trip)
+      const L1 = [
+        { id: "q1", num: 1, label: "Day of the trip:", placeholder: "輸入星期幾", accept: ["saturday", "sat"], display: "Saturday", zh: "Ben 說不是星期日，而是星期六（Saturday）早上九點從學校出發。" },
+        { id: "q2", num: 2, label: "Number of children going:", placeholder: "輸入數字", accept: ["24", "twenty-four", "twenty four"], display: "24", zh: "班上共 26 人，但有 2 個同學感冒請假，所以總共是 24 位小朋友。" },
+        { id: "q3", num: 3, label: "Ben's favourite room at the hotel: the", placeholder: "輸入房間名稱", accept: ["cinema", "the cinema"], display: "cinema", zh: "Ben 說旅館有咖啡廳和大陽台，但他最喜歡地下室的電影院（cinema）。" },
+        { id: "q4", num: 4, label: "What Ben must bring: a", placeholder: "輸入物品", accept: ["towel", "a towel", "towels"], display: "towel", zh: "老師說要去旅館泳池游泳，所以一定要帶一條毛巾（towel）。" },
+        { id: "q5", num: 5, label: "Name of the village:", placeholder: "聽拼字輸入地名", accept: ["greenrock", "green rock"], display: "Greenrock", zh: "音檔中 Ben 清楚拼出村莊名稱：G-R-E-E-N-R-O-C-K（Greenrock）。" }
+      ];
+
+      // Listening Part 2 = audio/mock_exam_full/part4.mp3 (5 short dialogues)
+      const L2 = [
+        {
+          id: "q6", num: 6, q: "What is the matter with Paul today?",
+          opts: [["A", "He has a toothache."], ["B", "He has an earache and a temperature."], ["C", "He has a stomach-ache."]],
+          ans: "B", zh: "昨天才是肚子痛（stomach-ache），牙齒也沒事；今天是耳朵痛又發燒（earache and a high temperature）。"
+        },
+        {
+          id: "q7", num: 7, q: "What was the weather like on Jane's holiday on the island?",
+          opts: [["A", "It was windy and raining every day."], ["B", "It snowed on the mountain."], ["C", "It was sunny in the morning, with a rainbow after a short rain."]],
+          ans: "C", zh: "Jane 說沒有每天刮風下雨也沒下雪，每天早上都是晴天，下午短暫下雨後還看到一道大彩虹（rainbow）。"
+        },
+        {
+          id: "q8", num: 8, q: "What present did Jim give his sister for her birthday party?",
+          opts: [["A", "A board game."], ["B", "A comic book."], ["C", "A panda teddy bear."]],
+          ans: "A", zh: "熊貓泰迪熊太貴、漫畫書媽媽已經買了，所以 Jim 最後選了桌遊（board game）。"
+        },
+        {
+          id: "q9", num: 9, q: "Where is the new sports centre?",
+          opts: [["A", "Opposite the bus station."], ["B", "Next to the library."], ["C", "Behind the market."]],
+          ans: "A", zh: "圖書館旁邊是舊咖啡廳、市場後面是停車場，新的運動中心在公車站對面（opposite the bus station）。"
+        },
+        {
+          id: "q10", num: 10, q: "Which animal did Lily see near the waterfall?",
+          opts: [["A", "A kangaroo."], ["B", "A bear."], ["C", "A parrot."]],
+          ans: "C", zh: "Lily 原本希望看到熊，哥哥以為看到蝙蝠，最後真正飛到瀑布旁的是亮綠色的鸚鵡（parrot）。"
+        }
+      ];
+
+      const R1_WORDS = ["a waterfall", "a balcony", "a nurse", "a whale", "a library", "a scarf"];
+      const R1 = [
+        { id: "q11", num: 11, def: "This is the biggest animal in the sea. It is much larger than a dolphin or a shark.", ans: "a whale", zh: "海裡最大的動物，比海豚和鯊魚都大得多 → a whale（鯨魚）。" },
+        { id: "q12", num: 12, def: "You wear this around your neck when the weather is cold and windy.", ans: "a scarf", zh: "天氣又冷又刮風時圍在脖子上的配件 → a scarf（圍巾）。" },
+        { id: "q13", num: 13, def: "This person works in a hospital and helps doctors look after people who are ill.", ans: "a nurse", zh: "在醫院工作、協助醫生照顧病人的人 → a nurse（護理師／護士）。" }
+      ];
+
+      const R2 = [
+        {
+          id: "q14", num: 14, sam: "Hi May! Did you enjoy your weekend in the countryside?",
+          opts: [["A", "Yes, it was brilliant!"], ["B", "Yes, I am going tomorrow."], ["C", "Yes, I have two brothers."]],
+          ans: "A", zh: "問句用過去式 Did you enjoy...? 問週末玩得開心嗎，答句用過去式 Yes, it was brilliant! 最自然。"
+        },
+        {
+          id: "q15", num: 15, sam: "Where did you stay?",
+          opts: [["A", "We went by bus."], ["B", "At Uncle Charlie's hotel near the lake."], ["C", "On Saturday morning."]],
+          ans: "B", zh: "Where 問「住在哪裡」，只有 B 回答地點（湖邊的查理叔叔旅館）。"
+        },
+        {
+          id: "q16", num: 16, sam: "Shall we look at your photos after school today?",
+          opts: [["A", "I took them with my dad's camera."], ["B", "That's a great idea! Let's meet at the café."], ["C", "No, I didn't see the film."]],
+          ans: "B", zh: "Shall we...? 是提議「我們……好嗎？」，回應 That's a great idea! 最合適。"
+        }
+      ];
+
+      const R3 = [
+        { id: "q17", num: 17, opts: ["look", "looked", "looking"], ans: "looked", zh: "句首有 Yesterday（昨天），要用過去式 → looked。" },
+        { id: "q18", num: 18, opts: ["who", "which", "where"], ans: "which", zh: "關係代名詞指稱動物（animals）時用 which（人用 who、地點用 where）。" },
+        { id: "q19", num: 19, opts: ["fast", "faster", "fastest"], ans: "faster", zh: "後面有 than（比較），形容詞要用比較級 faster。" },
+        { id: "q20", num: 20, opts: ["play", "played", "playing"], ans: "playing", zh: "love / like / enjoy 後面要接動名詞 V-ing → love playing。" }
+      ];
+
+      const TRANSCRIPTS = [
+        {
+          title: "聽力 Part 1 逐字稿（Uncle Charlie's Hotel）",
+          lines: [
+            ["Mum: Ben, tell me about your class trip this weekend. Where are you going? — Ben: We are going to Uncle Charlie's Hotel! (Example)", "媽媽：Ben，跟我說說這週末的校外教學，你們要去哪裡？— Ben：要去查理叔叔的旅館！（範例）"],
+            ["1. Mum: Which day are you going? Is it Sunday? — Ben: No, Mum. We are going on Saturday.", "1. 媽媽：你們哪一天去？星期日嗎？— Ben：不是，是星期六（Saturday）。"],
+            ["2. Mum: How many children are going on the trip? — Ben: There are 26 students in my class, but two are sick with a cold. So 24 children are going.", "2. 媽媽：有幾個小朋友去？— Ben：班上有 26 人，但 2 個感冒了，所以是 24 位。"],
+            ["3. Mum: What is your favourite room at Uncle Charlie's Hotel? — Ben: They have a café and a big balcony, but my favourite room is the cinema in the basement!", "3. 媽媽：你最喜歡旅館哪個房間？— Ben：有咖啡廳和大陽台，但我最喜歡地下室的電影院（cinema）！"],
+            ["4. Mum: What do you have to bring in your bag? — Ben: Our teacher said we must bring a towel because we are going to swim in the hotel pool.", "4. 媽媽：書包要帶什麼？— Ben：老師說一定要帶一條毛巾（towel），因為要在旅館泳池游泳。"],
+            ["5. Mum: And what is the name of the village where the hotel is? — Ben: It's called Greenrock Village. G-R-E-E-N-R-O-C-K.", "5. 媽媽：旅館所在的村莊叫什麼名字？— Ben：叫 Greenrock 村，拼作 G-R-E-E-N-R-O-C-K。"]
+          ]
+        },
+        {
+          title: "聽力 Part 2 逐字稿（5 Short Dialogues）",
+          lines: [
+            ["6. Mum: Paul isn't feeling well today. — Doctor: Yesterday he had a stomach-ache. Still his stomach or toothache? — Mum: No, today he has a bad earache and a high temperature. (B)", "6. 媽媽說 Paul 昨天肚子痛、牙齒也沒事，今天是耳朵痛加發高燒。（B）"],
+            ["7. Boy: Was it windy and raining every day on the island? — Jane: No, and it didn't snow. It was sunny every morning, and after a short rain we saw a huge rainbow! (C)", "7. Jane 說沒下雪也沒整天下雨，每天早上晴天，午後短暫下雨後出現大彩虹。（C）"],
+            ["8. Girl: Did you buy that panda teddy bear? — Jim: Too expensive. Mum bought a comic book, so I chose a fun board game instead. (A)", "8. 泰迪熊太貴、媽媽買了漫畫，所以 Jim 選了桌遊。（A）"],
+            ["9. Girl: Is the new sports centre next to the library? — Man: No, the old café is next to the library, the car park is behind the market. The new sports centre is opposite the bus station. (A)", "9. 新運動中心在公車站對面（opposite the bus station）。（A）"],
+            ["10. Boy: Did you see a bear or a kangaroo? — Lily: I hoped to see a bear, my brother thought he saw a bat. Then a bright green parrot flew down near the waterfall! (C)", "10. 最後在瀑布附近看到的是亮綠色鸚鵡（parrot）。（C）"]
+          ]
+        }
+      ];
+
+      // ==================== STATE ====================
+      let state = { answers: {}, submitted: false, secondsLeft: DEFAULT_SECONDS };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+              state.answers = p.answers || {};
+              state.submitted = !!p.submitted;
+              if (typeof p.secondsLeft === "number" && p.secondsLeft >= 0) state.secondsLeft = p.secondsLeft;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        updateProgress();
+      }
+
+      function setAnswer(id, val) {
+        state.answers[id] = val;
+        saveState();
+      }
+
+      function normalize(str) {
+        return String(str || "").trim().toLowerCase().replace(/[.!?,]+$/g, "").replace(/\s+/g, " ");
+      }
+
+      function updateProgress() {
+        let count = 0;
+        for (let i = 1; i <= TOTAL; i++) {
+          const v = state.answers["q" + i];
+          if (v && String(v).trim().length > 0) count++;
+        }
+        document.getElementById("progress-pill").textContent = "已作答 " + count + " / " + TOTAL + " 題";
+      }
+
+      // ==================== RENDERING HELPERS ====================
+      function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === "className") node.className = v;
+            else if (k.startsWith("on")) node.addEventListener(k.slice(2).toLowerCase(), v);
+            else node.setAttribute(k, v);
+          }
+        }
+        if (children) {
+          for (const c of (Array.isArray(children) ? children : [children])) {
+            if (typeof c === "string") node.appendChild(document.createTextNode(c));
+            else if (c) node.appendChild(c);
+          }
+        }
+        return node;
+      }
+
+      function makeSelect(id, options, placeholder, extraClass) {
+        const sel = el("select", { className: "q-select" + (extraClass ? " " + extraClass : ""), "data-qid": id });
+        sel.appendChild(el("option", { value: "" }, placeholder || "-- 請選擇 --"));
+        for (const [val, label] of options) {
+          const opt = el("option", { value: val }, label);
+          if (state.answers[id] === val) opt.selected = true;
+          sel.appendChild(opt);
+        }
+        sel.addEventListener("change", () => setAnswer(id, sel.value));
+        return sel;
+      }
+
+      function makeInput(id, placeholder) {
+        const inp = el("input", {
+          type: "text", className: "q-input", placeholder: placeholder || "",
+          value: state.answers[id] || "", autocomplete: "off", spellcheck: "false", "data-qid": id
+        });
+        inp.addEventListener("input", () => setAnswer(id, inp.value));
+        return inp;
+      }
+
+      function makeRadios(id, options) {
+        const wrap = el("div", { className: "radio-list" });
+        for (const item of options) {
+          const val = item[0];
+          const lab = el("label", { className: "radio-opt" });
+          const rad = el("input", { type: "radio", name: id, value: val });
+          if (state.answers[id] === val) rad.checked = true;
+          rad.addEventListener("change", () => setAnswer(id, val));
+          lab.appendChild(rad);
+          lab.appendChild(el("span", null, val + ". " + item[1]));
+          wrap.appendChild(lab);
+        }
+        return wrap;
+      }
+
+      // ==================== RENDER ====================
+      function renderAll() {
+        const m1 = document.getElementById("mount-l1");
+        m1.innerHTML = "";
+        for (const q of L1) {
+          m1.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+            el("div", { className: "q-inline" }, [
+              el("div", null, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.label)]),
+              makeInput(q.id, q.placeholder)
+            ])
+          ]));
+        }
+
+        const m2 = document.getElementById("mount-l2");
+        m2.innerHTML = "";
+        for (const q of L2) {
+          m2.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+            el("div", null, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.q)]),
+            makeRadios(q.id, q.opts)
+          ]));
+        }
+
+        const r1 = document.getElementById("mount-r1");
+        r1.innerHTML = "";
+        const r1Opts = R1_WORDS.map(w => [w, w]);
+        for (const q of R1) {
+          r1.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+            el("div", { className: "q-inline" }, [
+              el("div", { style: "flex:1;min-width:240px" }, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.def)]),
+              makeSelect(q.id, r1Opts, "-- 選擇單字 --")
+            ])
+          ]));
+        }
+
+        const r2 = document.getElementById("mount-r2");
+        r2.innerHTML = "";
+        for (const q of R2) {
+          r2.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+            el("div", null, [
+              el("span", { className: "q-num" }, "Q" + q.num),
+              el("span", { className: "dialogue-speaker" }, "Sam:"),
+              el("span", { className: "q-prompt" }, "“" + q.sam + "”")
+            ]),
+            makeRadios(q.id, q.opts)
+          ]));
+        }
+
+        const r3 = document.getElementById("mount-r3");
+        r3.innerHTML = "";
+        const story = el("div", { className: "story-box" });
+        story.appendChild(el("h4", null, "🐬 Dolphins"));
+        story.append("Last Saturday, my class ");
+        story.append(el("strong", null, "(17) "));
+        story.append(makeSelect("q17", R3[0].opts.map(x => [x, x]), "-- Q17 --", "inline-gap"));
+        story.append(" at a film about dolphins. Dolphins are very clever animals ");
+        story.append(el("strong", null, "(18) "));
+        story.append(makeSelect("q18", R3[1].opts.map(x => [x, x]), "-- Q18 --", "inline-gap"));
+        story.append(" live in the sea. A dolphin is ");
+        story.append(el("strong", null, "(19) "));
+        story.append(makeSelect("q19", R3[2].opts.map(x => [x, x]), "-- Q19 --", "inline-gap"));
+        story.append(" than most sharks, and it can swim very fast. Dolphins usually live in big families, and they love ");
+        story.append(el("strong", null, "(20) "));
+        story.append(makeSelect("q20", R3[3].opts.map(x => [x, x]), "-- Q20 --", "inline-gap"));
+        story.append(" together in the waves. They make funny clicking sounds to talk to each other.");
+        r3.appendChild(story);
+        const key = el("p", { className: "inst-zh", style: "margin-bottom:0" }, "提醒：第 17 題注意句首的時間字 Last Saturday；第 18 題注意先行詞是人、動物還是地點；第 19 題注意後面有沒有 than。");
+        r3.appendChild(key);
+
+        updateProgress();
+      }
+
+      // ==================== GRADING ====================
+      function shieldsFor(score, max) {
+        const pct = score / max;
+        if (pct >= 0.88) return 5;
+        if (pct >= 0.72) return 4;
+        if (pct >= 0.56) return 3;
+        if (pct >= 0.36) return 2;
+        return 1;
+      }
+
+      function renderShields(n) {
+        return "🛡️".repeat(n) + "◽".repeat(5 - n) + " (" + n + " / 5 盾牌)";
+      }
+
+      function evaluateAll() {
+        const results = [];
+        let lScore = 0;
+        let rScore = 0;
+        for (const q of L1) {
+          const u = state.answers[q.id] || "";
+          const ok = q.accept.includes(normalize(u));
+          if (ok) lScore++;
+          results.push({ num: q.num, part: "Listening Part 1", prompt: q.label, user: u || "（未作答）", correct: q.display, ok: ok, zh: q.zh });
+        }
+        for (const q of L2) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) lScore++;
+          results.push({ num: q.num, part: "Listening Part 2", prompt: q.q, user: u || "（未作答）", correct: q.ans, ok: ok, zh: q.zh });
+        }
+        for (const q of R1) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) rScore++;
+          results.push({ num: q.num, part: "R&W Part 1", prompt: q.def, user: u || "（未作答）", correct: q.ans, ok: ok, zh: q.zh });
+        }
+        for (const q of R2) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) rScore++;
+          results.push({ num: q.num, part: "R&W Part 2", prompt: "Sam: " + q.sam, user: u || "（未作答）", correct: q.ans, ok: ok, zh: q.zh });
+        }
+        for (const q of R3) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) rScore++;
+          results.push({ num: q.num, part: "R&W Part 3", prompt: "Dolphins cloze (" + q.num + ")", user: u || "（未作答）", correct: q.ans, ok: ok, zh: q.zh });
+        }
+        return { lScore: lScore, rScore: rScore, total: lScore + rScore, results: results };
+      }
+
+      function renderReport() {
+        const mount = document.getElementById("report-mount");
+        mount.innerHTML = "";
+        if (!state.submitted) {
+          mount.appendChild(el("div", { className: "empty-report" }, [
+            el("h2", { style: "margin-top:0;color:var(--navy)" }, "尚未交卷"),
+            el("p", { style: "color:var(--muted)" }, "完成聽力與閱讀寫作題目後，按下「交卷並計分」，這裡會顯示成績單、劍橋盾牌評級、每題中文詳解與聽力逐字稿。"),
+            el("button", { type: "button", className: "btn orange", onClick: () => submitExam(false) }, "✅ 立即交卷並計分")
+          ]));
+          return;
+        }
+
+        const ev = evaluateAll();
+        const lShields = shieldsFor(ev.lScore, 10);
+        const rShields = shieldsFor(ev.rScore, 10);
+
+        let msg = "";
+        if (ev.total >= 18) msg = "太棒了！你的程度非常穩定，明天考試保持平常心、仔細聽就好，早點休息！";
+        else if (ev.total >= 14) msg = "很不錯喔！把下面標紅色的幾題詳解看過一遍，明天一定能更上一層樓！";
+        else if (ev.total >= 10) msg = "表現有在軌道上！建議把錯題和聽力逐字稿對照再聽一次，熟悉題型後分數會進步很快！";
+        else msg = "完成這份精簡模擬考已經很棒了！先看錯題的中文詳解，把常考單字抓出來，明天一定會更順手！";
+
+        mount.appendChild(el("div", { className: "score-hero" }, [
+          el("h2", null, "⚡ A1 Movers 精簡版模擬考成績單"),
+          el("div", { className: "score-grid" }, [
+            el("div", { className: "score-card" }, [
+              el("div", { className: "sc-label" }, "總分 Total Score"),
+              el("div", { className: "sc-big" }, ev.total + " / 20"),
+              el("div", null, "正確率 " + Math.round((ev.total / 20) * 100) + "%")
+            ]),
+            el("div", { className: "score-card" }, [
+              el("div", { className: "sc-label" }, "聽力 Listening"),
+              el("div", { className: "sc-big" }, ev.lScore + " / 10"),
+              el("div", { className: "shields" }, renderShields(lShields))
+            ]),
+            el("div", { className: "score-card" }, [
+              el("div", { className: "sc-label" }, "閱讀與寫作 Reading & Writing"),
+              el("div", { className: "sc-big" }, ev.rScore + " / 10"),
+              el("div", { className: "shields" }, renderShields(rShields))
+            ])
+          ]),
+          el("div", { className: "encourage" }, "💬 " + msg),
+          el("p", { className: "exam-switch" }, [el("a", { href: "mock_exam_full.html", style: "color:#fff" }, "🏆 還有時間？可以挑戰 60 題正式模擬考")])
+        ]));
+
+        const scriptSec = el("div", { className: "part-card" }, [
+          el("div", { className: "part-head" }, [
+            el("h3", null, "📜 聽力完整逐字稿（英中對照）"),
+            el("span", { className: "part-pts" }, "點擊各 Part 展開複習")
+          ])
+        ]);
+        for (const tr of TRANSCRIPTS) {
+          const det = el("details", { className: "script-box" }, [el("summary", null, tr.title)]);
+          for (const line of tr.lines) {
+            det.appendChild(el("div", { className: "script-line" }, [
+              el("div", null, line[0]),
+              el("span", { className: "script-zh" }, line[1])
+            ]));
+          }
+          scriptSec.appendChild(det);
+        }
+        mount.appendChild(scriptSec);
+
+        const wrong = ev.results.filter(r => !r.ok).length;
+        const revCard = el("div", { className: "part-card" }, [
+          el("div", { className: "part-head" }, [
+            el("h3", null, "📝 20 題逐題檢討與中文詳解"),
+            el("span", { className: "part-pts" }, "共 " + wrong + " 題待加強")
+          ])
+        ]);
+        for (const r of ev.results) {
+          const st = r.ok ? "ok" : "no";
+          revCard.appendChild(el("div", { className: "review-item " + st }, [
+            el("div", null, [
+              el("span", { className: "badge " + st }, r.ok ? "✓ 答對" : "✗ 答錯"),
+              el("strong", null, "Q" + r.num + " [" + r.part + "] "),
+              el("span", null, r.prompt)
+            ]),
+            el("div", { className: "rev-meta" }, [
+              el("span", null, "你的答案："),
+              el("strong", { style: r.ok ? "color:var(--green)" : "color:var(--red)" }, r.user),
+              el("span", null, "　｜　標準答案："),
+              el("strong", { style: "color:var(--navy)" }, r.correct)
+            ]),
+            el("div", { className: "rev-exp" }, "💡 " + r.zh)
+          ]));
+        }
+        mount.appendChild(revCard);
+
+        for (const r of ev.results) {
+          const row = document.getElementById("row-q" + r.num);
+          if (row) {
+            row.classList.remove("is-correct", "is-wrong");
+            row.classList.add(r.ok ? "is-correct" : "is-wrong");
+          }
+        }
+      }
+
+      // ==================== TABS & ACTIONS ====================
+      function switchTab(name) {
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          const active = btn.getAttribute("data-tab") === name;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach(p => {
+          p.classList.toggle("active", p.id === "tab-" + name);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function submitExam(force) {
+        let answered = 0;
+        for (let i = 1; i <= TOTAL; i++) {
+          if (state.answers["q" + i] && String(state.answers["q" + i]).trim()) answered++;
+        }
+        if (!force && answered < TOTAL) {
+          const ok = window.confirm("你目前作答了 " + answered + " / " + TOTAL + " 題，還有 " + (TOTAL - answered) + " 題未填寫。確定要現在交卷並計分嗎？");
+          if (!ok) return;
+        }
+        stopTimer();
+        state.submitted = true;
+        saveState();
+        renderReport();
+        switchTab("report");
+      }
+
+      // ==================== TIMER ====================
+      let timerId = null;
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return "⏱️ " + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+      function updateTimerUi() {
+        const t = document.getElementById("timer-display");
+        t.textContent = formatTime(state.secondsLeft);
+        t.classList.toggle("low", state.secondsLeft <= 120);
+        document.getElementById("btn-timer-toggle").textContent = timerId ? "暫停計時" : "開始計時";
+      }
+      function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        updateTimerUi();
+      }
+      function toggleTimer() {
+        if (timerId) { stopTimer(); return; }
+        timerId = setInterval(() => {
+          if (state.secondsLeft > 0) {
+            state.secondsLeft--;
+            if (state.secondsLeft % 5 === 0) saveState();
+            updateTimerUi();
+          } else {
+            stopTimer();
+            window.alert("時間到！系統將自動幫你交卷並計分。");
+            submitExam(true);
+          }
+        }, 1000);
+        updateTimerUi();
+      }
+
+      // ==================== WIRE UP ====================
+      loadState();
+      renderAll();
+      renderReport();
+      updateTimerUi();
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+      document.getElementById("btn-to-reading").addEventListener("click", () => switchTab("reading"));
+      document.getElementById("btn-back-listening").addEventListener("click", () => switchTab("listening"));
+      document.getElementById("btn-submit-top").addEventListener("click", () => submitExam(false));
+      document.getElementById("btn-submit-bottom").addEventListener("click", () => submitExam(false));
+      document.getElementById("btn-timer-toggle").addEventListener("click", toggleTimer);
+      document.getElementById("btn-timer-reset").addEventListener("click", () => {
+        stopTimer();
+        state.secondsLeft = DEFAULT_SECONDS;
+        saveState();
+        updateTimerUi();
+      });
+      document.getElementById("btn-reset-all").addEventListener("click", () => {
+        if (!window.confirm("確定要清除所有作答紀錄並重新開始嗎？")) return;
+        stopTimer();
+        state = { answers: {}, submitted: false, secondsLeft: DEFAULT_SECONDS };
+        saveState();
+        renderAll();
+        renderReport();
+        updateTimerUi();
+        switchTab("listening");
+      });
+    })();
+  </script>
+</body>
+</html>
