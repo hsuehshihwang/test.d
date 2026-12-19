@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>劍橋 A1 Movers 正式模擬考（60 題完整版）</title>
+  <meta name="description" content="劍橋 A1 Movers 正式模擬考：聽力 25 題（含 5 段英式英語音檔）＋閱讀與寫作 35 題，附自動計分、盾牌評級、中文詳解與聽力逐字稿。">
+  <style>
+    :root {
+      --navy: #1a3654;
+      --navy-2: #24507a;
+      --cream: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --line: #e4dccf;
+      --orange: #e07a1f;
+      --orange-ink: #8a4b08;
+      --orange-bg: #fff4e5;
+      --green: #1f7a4d;
+      --green-bg: #e7f5ee;
+      --red: #9d2c2c;
+      --red-bg: #fdecec;
+      --warn: #8a5a00;
+      --warn-bg: #fff6d8;
+      --shadow: 0 10px 28px rgba(26, 54, 84, 0.08);
+      --radius: 16px;
+      --max: 980px;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.65;
+    }
+    .wrap { width: min(var(--max), calc(100% - 28px)); margin: 0 auto; }
+
+    /* Sticky Exam Header */
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(15, 30, 48, 0.18);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 12px 0 10px;
+    }
+    .brand-title { font-size: 1.18rem; font-weight: 800; letter-spacing: 0.01em; }
+    .brand-sub { font-size: 0.85rem; color: #d7e4f2; display: block; }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .timer-box.low { background: #9d2c2c; border-color: #f3b5b5; }
+    .hbtn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hbtn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+    .hbtn.accent { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .hbtn.accent:hover { background: #c96814; }
+
+    /* Tabs bar */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding: 8px 0 10px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: transparent;
+      color: #e6eff8;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
+    }
+    .progress-pill {
+      font-size: 0.88rem;
+      color: #d7e4f2;
+      font-weight: 600;
+    }
+
+    main { padding: 20px 0 64px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Sections */
+    .intro-banner {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .intro-banner h2 { margin: 0 0 6px; color: var(--navy); font-size: 1.25rem; }
+    .intro-banner p { margin: 4px 0; color: var(--muted); font-size: 0.96rem; }
+
+    .part-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .part-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid var(--cream);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .part-kicker {
+      display: inline-block;
+      background: var(--orange-bg);
+      color: var(--orange-ink);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+    .part-head h3 { margin: 0; color: var(--navy); font-size: 1.22rem; }
+    .part-pts { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+    .inst-zh {
+      background: #f3f7fb;
+      border: 1px solid #d9e6f2;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    /* Audio box */
+    .audio-box {
+      background: #eef4fa;
+      border: 1px solid #c9dcef;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .audio-label {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+    .audio-label span.hint { font-weight: 500; color: var(--muted); font-size: 0.86rem; }
+    audio { width: 100%; height: 42px; }
+
+    /* SVG stage */
+    .svg-frame {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .svg-frame svg { display: block; width: 100%; max-width: 820px; margin: 0 auto; height: auto; }
+
+    /* Legend & Word banks */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .legend-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+    }
+    .legend-item b {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      border-radius: 6px;
+      margin-right: 6px;
+      font-size: 0.85rem;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #faf6ee;
+      border: 1.5px dashed #d3c5ae;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .word-chip {
+      background: #fff;
+      border: 1px solid #d9cbb5;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.96rem;
+    }
+
+    /* Questions */
+    .example-row {
+      background: var(--green-bg);
+      border: 1px solid #b8dfc9;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: #165536;
+    }
+    .q-row {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+    .q-row.is-correct { border-color: var(--green); background: #f4fbf7; }
+    .q-row.is-wrong { border-color: var(--red); background: #fff6f6; }
+    .q-num {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .q-prompt { font-weight: 600; color: var(--ink); }
+    .q-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    select.q-select, input.q-input {
+      font-family: inherit;
+      font-size: 0.98rem;
+      padding: 8px 12px;
+      border: 1.5px solid #c9beac;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      min-width: 180px;
+    }
+    select.q-select:focus, input.q-input:focus {
+      outline: 2px solid var(--navy-2);
+      border-color: var(--navy-2);
+    }
+    input.q-input.wide { width: 100%; margin-top: 8px; }
+    input.q-input.inline-gap {
+      min-width: 140px;
+      max-width: 220px;
+      padding: 4px 10px;
+      margin: 0 4px;
+      font-weight: 700;
+    }
+    select.inline-gap {
+      min-width: 130px;
+      padding: 4px 8px;
+      margin: 0 4px;
+      font-weight: 700;
+    }
+
+    /* Radio choices */
+    .radio-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .radio-list.cols {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+    .radio-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      cursor: pointer;
+      background: #fffdf9;
+      transition: all 0.12s;
+    }
+    .radio-opt:hover { border-color: var(--navy-2); background: #f3f8fc; }
+    .radio-opt input { transform: scale(1.15); accent-color: var(--navy); cursor: pointer; }
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.22);
+      flex-shrink: 0;
+    }
+
+    /* Story & Reading boxes */
+    .story-box {
+      background: #fffefb;
+      border: 1.5px solid #dfd3bf;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      line-height: 2.05;
+      font-size: 1.02rem;
+    }
+    .story-box h4 { margin: 0 0 8px; color: var(--navy); font-size: 1.12rem; }
+    .dialogue-speaker {
+      font-weight: 800;
+      color: var(--navy-2);
+      margin-right: 6px;
+    }
+
+    /* Notes card for Listening Part 2 */
+    .notes-card {
+      background: #fffef5;
+      border: 2px solid #e3d3a8;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .notes-card h4 { margin: 0 0 12px; color: var(--navy); text-align: center; font-size: 1.15rem; }
+
+    /* Bottom Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px solid var(--line);
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--navy-2); }
+    .btn.orange { background: var(--orange); }
+    .btn.orange:hover { background: #c96814; }
+    .btn.ghost { background: #fff; color: var(--navy); border: 1.5px solid var(--line); }
+    .btn.ghost:hover { border-color: var(--navy); }
+
+    /* Score & Report */
+    .score-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .score-hero h2 { margin: 0 0 6px; font-size: 1.5rem; }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .score-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .score-card .sc-label { font-size: 0.9rem; color: #d7e4f2; }
+    .score-card .sc-big { font-size: 2rem; font-weight: 900; line-height: 1.2; margin: 4px 0; }
+    .shields { font-size: 1.35rem; letter-spacing: 2px; }
+    .encourage {
+      margin-top: 16px;
+      background: rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 1rem;
+    }
+
+    .review-item {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .review-item.ok { border-left: 5px solid var(--green); }
+    .review-item.no { border-left: 5px solid var(--red); }
+    .review-item.self { border-left: 5px solid var(--orange); }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .badge.ok { background: var(--green-bg); color: var(--green); }
+    .badge.no { background: var(--red-bg); color: var(--red); }
+    .badge.self { background: var(--orange-bg); color: var(--orange-ink); }
+    .rev-meta { font-size: 0.92rem; margin: 6px 0; }
+    .rev-exp {
+      background: #f8f5ee;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    details.script-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+    details.script-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+    .script-line {
+      padding: 6px 0;
+      border-bottom: 1px dashed #ebe3d5;
+      font-size: 0.94rem;
+    }
+    .script-line:last-child { border-bottom: none; }
+    .script-zh { color: var(--muted); font-size: 0.88rem; display: block; }
+
+    .empty-report {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 640px) {
+      .q-inline { flex-direction: column; align-items: stretch; }
+      select.q-select, input.q-input { width: 100%; }
+      .header-top { padding: 10px 0 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="exam-header">
+    <div class="wrap">
+      <div class="header-top">
+        <div>
+          <span class="brand-title">🏆 劍橋 A1 Movers 正式模擬考</span>
+          <span class="brand-sub">聽力 25 題（5 Parts）＋ 閱讀與寫作 35 題（6 Parts）· 共 60 題</span>
+        </div>
+        <div class="header-controls">
+          <span class="timer-box" id="timer-display" aria-live="polite">⏱️ 55:00</span>
+          <button type="button" class="hbtn" id="btn-timer-toggle">開始計時</button>
+          <button type="button" class="hbtn" id="btn-timer-reset">重設計時</button>
+          <button type="button" class="hbtn" id="btn-reset-all">重新作答</button>
+          <button type="button" class="hbtn accent" id="btn-submit-top">交卷並計分</button>
+          <a class="hbtn" href="../index.html#tests">回學習站</a>
+        </div>
+      </div>
+      <div class="tabs-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="listening" role="tab" aria-selected="true">Part A：聽力測驗 (25題)</button>
+          <button type="button" class="tab-btn" data-tab="reading" role="tab" aria-selected="false">Part B：閱讀與寫作 (35題)</button>
+          <button type="button" class="tab-btn" data-tab="report" role="tab" aria-selected="false">成績單與詳解</button>
+        </div>
+        <span class="progress-pill" id="progress-pill">已作答 0 / 60 題</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ==================== TAB 1: LISTENING ==================== -->
+    <section id="tab-listening" class="tab-panel active">
+      <div class="intro-banner">
+        <h2>🎧 Paper 1：Listening 聽力測驗（25 題 · 建議時間約 25 分鐘）</h2>
+        <p>請依序播放各 Part 的英式英語音檔作答。作答進度會自動儲存在瀏覽器中；聽力逐字稿會在<strong>交卷後</strong>顯示在「成績單與詳解」頁籤，方便對照複習。</p>
+      </div>
+
+      <!-- LISTENING PART 1 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">Listening Part 1</span>Holiday Park 人物配對</h3>
+          <span class="part-pts">第 1–5 題 · 共 5 分</span>
+        </div>
+        <div class="inst-zh">看下方的假日公園（Holiday Park）圖片與人物代號 A–G，聽音檔後選出每個名字對應哪一位人物。</div>
+        <div class="audio-box">
+          <div class="audio-label"><span>🔊 Part 1 音檔（Holiday Park）</span><span class="hint">建議聽 1–2 遍</span></div>
+          <audio controls preload="metadata" src="audio/mock_exam_full/part1.mp3"></audio>
+        </div>
+
+        <!-- Inline SVG: Holiday Park Scene (People A-G) -->
+        <div class="svg-frame">
+          <svg viewBox="0 0 800 340" role="img" aria-label="Holiday Park scene with seven people labelled A to G">
+            <!-- Sky & Sun -->
+            <rect width="800" height="340" fill="#dff3ff"/>
+            <circle cx="725" cy="52" r="28" fill="#ffd447" stroke="#e8a900" stroke-width="2"/>
+            <!-- Hills & Grass -->
+            <path d="M0 165 Q200 110 420 155 T800 145 L800 340 L0 340 Z" fill="#a9dc83"/>
+            <!-- Waterfall (C) -->
+            <path d="M350 95 L410 95 L425 185 L340 185 Z" fill="#9fb0bd"/>
+            <path d="M368 95 L395 95 L402 185 L360 185 Z" fill="#70c8f5"/>
+            <!-- Lake (A) -->
+            <ellipse cx="170" cy="245" rx="145" ry="62" fill="#5dbcf0" stroke="#3c9fd6" stroke-width="2"/>
+            <!-- Boat A -->
+            <g transform="translate(115,222)">
+              <path d="M0 20 L65 20 L54 34 L12 34 Z" fill="#e0433e"/>
+              <line x1="32" y1="20" x2="32" y2="-10" stroke="#5b3a1d" stroke-width="3"/>
+              <polygon points="32,-8 58,15 32,15" fill="#fffdf5" stroke="#d4c7b0"/>
+              <circle cx="20" cy="10" r="7" fill="#f7c9a6"/>
+              <rect x="4" y="-14" width="22" height="20" rx="5" fill="#1a3654"/>
+              <text x="15" y="0" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">A</text>
+            </g>
+            <!-- Tree & Parrot (B) -->
+            <g transform="translate(46,72)">
+              <rect x="26" y="65" width="16" height="55" fill="#8d5a34"/>
+              <circle cx="34" cy="48" r="36" fill="#469e50"/>
+              <circle cx="48" cy="42" r="7" fill="#23c95b"/>
+              <polygon points="55,40 62,43 55,46" fill="#f5a623"/>
+              <!-- Girl B with camera -->
+              <circle cx="88" cy="96" r="9" fill="#f7c9a6"/>
+              <rect x="81" y="105" width="14" height="22" rx="4" fill="#e07a1f"/>
+              <rect x="70" y="96" width="12" height="9" rx="2" fill="#333"/>
+              <rect x="77" y="60" width="22" height="20" rx="5" fill="#1a3654"/>
+              <text x="88" y="74" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">B</text>
+            </g>
+            <!-- Man C with yellow scarf & picnic basket near waterfall -->
+            <g transform="translate(300,152)">
+              <circle cx="20" cy="14" r="9" fill="#f7c9a6"/>
+              <rect x="12" y="23" width="16" height="24" rx="4" fill="#35689c"/>
+              <rect x="11" y="22" width="18" height="6" rx="2" fill="#ffd447"/>
+              <rect x="30" y="34" width="18" height="13" rx="3" fill="#c78b46"/>
+              <rect x="9" y="-18" width="22" height="20" rx="5" fill="#1a3654"/>
+              <text x="20" y="-4" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">C</text>
+            </g>
+            <!-- Flower field & Girl D on bike -->
+            <g transform="translate(450,150)">
+              <circle cx="15" cy="40" r="4" fill="#ff6b8b"/><circle cx="30" cy="46" r="4" fill="#ffd447"/>
+              <circle cx="48" cy="38" r="4" fill="#ff6b8b"/><circle cx="65" cy="47" r="4" fill="#fff"/>
+              <circle cx="80" cy="36" r="4" fill="#ffd447"/>
+              <!-- Bike -->
+              <circle cx="32" cy="78" r="12" fill="none" stroke="#333" stroke-width="3"/>
+              <circle cx="72" cy="78" r="12" fill="none" stroke="#333" stroke-width="3"/>
+              <line x1="32" y1="78" x2="52" y2="62" stroke="#e0433e" stroke-width="3"/>
+              <line x1="52" y1="62" x2="72" y2="78" stroke="#e0433e" stroke-width="3"/>
+              <circle cx="52" cy="44" r="9" fill="#f7c9a6"/>
+              <rect x="45" y="53" width="14" height="16" rx="3" fill="#8e44ad"/>
+              <rect x="41" y="10" width="22" height="20" rx="5" fill="#1a3654"/>
+              <text x="52" y="24" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">D</text>
+            </g>
+            <!-- Big rock & Boy E eating sandwich -->
+            <g transform="translate(360,248)">
+              <ellipse cx="42" cy="44" rx="44" ry="22" fill="#8f9aa3"/>
+              <circle cx="42" cy="14" r="9" fill="#f7c9a6"/>
+              <rect x="34" y="23" width="16" height="18" rx="4" fill="#2e8b57"/>
+              <polygon points="52,20 64,25 52,30" fill="#f5d061" stroke="#b58622"/>
+              <rect x="31" y="-18" width="22" height="20" rx="5" fill="#1a3654"/>
+              <text x="42" y="-4" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">E</text>
+            </g>
+            <!-- Umbrella, green blanket & Woman F reading comic -->
+            <g transform="translate(555,232)">
+              <ellipse cx="52" cy="64" rx="56" ry="18" fill="#3fa35b"/>
+              <line x1="82" y1="60" x2="82" y2="10" stroke="#7d532d" stroke-width="3"/>
+              <path d="M36 16 Q82 -14 128 16 Z" fill="#e07a1f"/>
+              <circle cx="46" cy="40" r="9" fill="#f7c9a6"/>
+              <rect x="39" y="49" width="15" height="15" rx="4" fill="#24507a"/>
+              <rect x="18" y="46" width="18" height="13" fill="#fff" stroke="#333"/>
+              <rect x="35" y="6" width="22" height="20" rx="5" fill="#1a3654"/>
+              <text x="46" y="20" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">F</text>
+            </g>
+            <!-- Boy G flying blue kite -->
+            <g transform="translate(650,95)">
+              <polygon points="55,0 72,18 55,36 38,18" fill="#2f80ed" stroke="#1a3654"/>
+              <line x1="55" y1="36" x2="26" y2="86" stroke="#555" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <circle cx="22" cy="76" r="9" fill="#f7c9a6"/>
+              <rect x="15" y="85" width="14" height="24" rx="4" fill="#e0433e"/>
+              <rect x="11" y="42" width="22" height="20" rx="5" fill="#1a3654"/>
+              <text x="22" y="56" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">G</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="legend-grid">
+          <div class="legend-item"><b>A</b> Sailing a small red boat on the lake</div>
+          <div class="legend-item"><b>B</b> Taking a photo of a parrot in a tree</div>
+          <div class="legend-item"><b>C</b> Wearing a yellow scarf &amp; carrying a picnic basket</div>
+          <div class="legend-item"><b>D</b> Riding a bike next to the flower field</div>
+          <div class="legend-item"><b>E</b> Sitting on a big rock and eating a sandwich</div>
+          <div class="legend-item"><b>F</b> Reading a comic on a green blanket under an umbrella</div>
+          <div class="legend-item"><b>G</b> Flying a blue kite on the grass</div>
+        </div>
+
+        <div class="example-row"><strong>範例 Example：</strong> Jack → <strong>G</strong>（Flying a blue kite on the grass）</div>
+        <div id="mount-l-part1"></div>
+      </article>
+
+      <!-- LISTENING PART 2 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">Listening Part 2</span>Uncle Charlie's Hotel 筆記填空</h3>
+          <span class="part-pts">第 6–10 題 · 共 5 分</span>
+        </div>
+        <div class="inst-zh">聽 Ben 和媽媽討論校外教學的對話，每格填入 <strong>1 個英文字或 1 個數字</strong>（大小寫皆可，第 10 題請仔細聽拼字）。</div>
+        <div class="audio-box">
+          <div class="audio-label"><span>🔊 Part 2 音檔（Ben's Class Trip）</span><span class="hint">建議聽 1–2 遍</span></div>
+          <audio controls preload="metadata" src="audio/mock_exam_full/part2.mp3"></audio>
+        </div>
+        <div class="notes-card">
+          <h4>📋 Ben's Class Trip</h4>
+          <div class="example-row"><strong>Example：</strong> Name of hotel: <strong>Uncle Charlie's</strong></div>
+          <div id="mount-l-part2"></div>
+        </div>
+      </article>
+
+      <!-- LISTENING PART 3 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">Listening Part 3</span>Vicky 這一週去了哪裡？</h3>
+          <span class="part-pts">第 11–15 題 · 共 5 分</span>
+        </div>
+        <div class="inst-zh">聽 Vicky 和爺爺的對話，選出她分別是在哪個地點（A–H）買到或找到這 5 樣東西。</div>
+        <div class="audio-box">
+          <div class="audio-label"><span>🔊 Part 3 音檔（Vicky's Busy Week）</span><span class="hint">建議聽 1–2 遍</span></div>
+          <audio controls preload="metadata" src="audio/mock_exam_full/part3.mp3"></audio>
+        </div>
+        <div class="legend-grid">
+          <div class="legend-item"><b>A</b> 🧸 Toy shop</div>
+          <div class="legend-item"><b>B</b> 📚 Library</div>
+          <div class="legend-item"><b>C</b> 🛒 Supermarket</div>
+          <div class="legend-item"><b>D</b> 🏖️ Beach</div>
+          <div class="legend-item"><b>E</b> 🏥 Hospital</div>
+          <div class="legend-item"><b>F</b> 🎪 Circus</div>
+          <div class="legend-item"><b>G</b> ☕ Café</div>
+          <div class="legend-item"><b>H</b> 🌳 Forest</div>
+        </div>
+        <div id="mount-l-part3"></div>
+      </article>
+
+      <!-- LISTENING PART 4 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">Listening Part 4</span>五段短對話選擇題</h3>
+          <span class="part-pts">第 16–20 題 · 共 5 分</span>
+        </div>
+        <div class="inst-zh">聽五段日常生活對話（看醫生、天氣、派對、城鎮問路、動物），每題選出正確的答案 A、B 或 C。</div>
+        <div class="audio-box">
+          <div class="audio-label"><span>🔊 Part 4 音檔（5 Short Dialogues）</span><span class="hint">建議聽 1–2 遍</span></div>
+          <audio controls preload="metadata" src="audio/mock_exam_full/part4.mp3"></audio>
+        </div>
+        <div id="mount-l-part4"></div>
+      </article>
+
+      <!-- LISTENING PART 5 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">Listening Part 5</span>Town Square 聽力塗色與寫字</h3>
+          <span class="part-pts">第 21–25 題 · 共 5 分</span>
+        </div>
+        <div class="inst-zh">看下方的城鎮廣場圖片，聽指令選出要塗上的顏色或填入要寫的英文字（作答時圖片會即時上色／顯示文字喔！）。</div>
+        <div class="audio-box">
+          <div class="audio-label"><span>🔊 Part 5 音檔（Town Square）</span><span class="hint">建議聽 1–2 遍</span></div>
+          <audio controls preload="metadata" src="audio/mock_exam_full/part5.mp3"></audio>
+        </div>
+
+        <!-- Inline SVG: Town Square Scene (interactive colouring/writing!) -->
+        <div class="svg-frame">
+          <svg viewBox="0 0 800 320" role="img" aria-label="Town square scene with bus, boy with balloon, shop sign, dog with scarf, and library flag">
+            <rect width="800" height="320" fill="#f7f9fc"/>
+            <rect y="235" width="800" height="85" fill="#e5e9ef"/>
+            <line x1="0" y1="235" x2="800" y2="235" stroke="#b9c3cf" stroke-width="2"/>
+
+            <!-- Library on left with Flag on roof (Q25) -->
+            <g transform="translate(36,90)">
+              <rect x="0" y="35" width="165" height="110" fill="#fff" stroke="#334" stroke-width="2.5"/>
+              <polygon points="-8,35 82,-5 173,35" fill="#d9e2ec" stroke="#334" stroke-width="2.5"/>
+              <text x="82" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="#1a3654">LIBRARY</text>
+              <rect x="64" y="88" width="36" height="57" fill="#eef3f8" stroke="#334" stroke-width="2"/>
+              <!-- Flag -->
+              <line x1="82" y1="-5" x2="82" y2="-65" stroke="#334" stroke-width="3"/>
+              <rect x="82" y="-65" width="76" height="30" fill="#fff" stroke="#334" stroke-width="2"/>
+              <text id="svg-flag-text" x="120" y="-45" text-anchor="middle" font-size="14" font-weight="800" fill="#1a3654">____</text>
+            </g>
+
+            <!-- Shop in middle with Signboard (Q23) -->
+            <g transform="translate(245,105)">
+              <rect x="0" y="30" width="190" height="100" fill="#fff" stroke="#334" stroke-width="2.5"/>
+              <rect x="12" y="0" width="166" height="32" rx="4" fill="#fffdf5" stroke="#334" stroke-width="2.5"/>
+              <text id="svg-shop-text" x="95" y="22" text-anchor="middle" font-size="15" font-weight="800" fill="#1a3654">____ SHOP</text>
+              <rect x="20" y="55" width="60" height="50" fill="#e8f3fc" stroke="#334" stroke-width="2"/>
+              <rect x="110" y="65" width="46" height="65" fill="#f3eee5" stroke="#334" stroke-width="2"/>
+            </g>
+
+            <!-- Fountain & Dog with Scarf (Q24) -->
+            <g transform="translate(465,165)">
+              <ellipse cx="42" cy="70" rx="42" ry="12" fill="#cfe8fa" stroke="#334" stroke-width="2"/>
+              <rect x="36" y="42" width="12" height="28" fill="#d9e2ec" stroke="#334" stroke-width="2"/>
+              <path d="M42 42 Q26 24 20 55 M42 42 Q58 24 64 55" fill="none" stroke="#5dbcf0" stroke-width="2.5"/>
+              <!-- Dog -->
+              <g transform="translate(88,36)">
+                <ellipse cx="22" cy="30" rx="18" ry="12" fill="#fff" stroke="#334" stroke-width="2"/>
+                <circle cx="10" cy="14" r="10" fill="#fff" stroke="#334" stroke-width="2"/>
+                <ellipse cx="4" cy="15" rx="3" ry="7" fill="#d9c6b0" stroke="#334" stroke-width="1.5"/>
+                <circle cx="11" cy="12" r="2" fill="#334"/>
+                <!-- Dog's scarf -->
+                <rect id="svg-dog-scarf" x="3" y="21" width="19" height="7" rx="3" fill="#fff" stroke="#334" stroke-width="2"/>
+                <rect id="svg-dog-scarf-tail" x="15" y="26" width="6" height="12" rx="2" fill="#fff" stroke="#334" stroke-width="1.8"/>
+              </g>
+            </g>
+
+            <!-- Little Boy with Balloon (Q22) -->
+            <g transform="translate(410,192)">
+              <circle cx="16" cy="24" r="9" fill="#f7c9a6" stroke="#334" stroke-width="1.8"/>
+              <rect x="9" y="33" width="14" height="24" rx="3" fill="#fff" stroke="#334" stroke-width="1.8"/>
+              <line x1="23" y1="38" x2="38" y2="-10" stroke="#334" stroke-width="1.5"/>
+              <ellipse id="svg-balloon" cx="40" cy="-28" rx="16" ry="20" fill="#fff" stroke="#334" stroke-width="2"/>
+            </g>
+
+            <!-- Bus parked on right (Q21) -->
+            <g transform="translate(612,165)">
+              <rect id="svg-bus-body" x="0" y="10" width="155" height="68" rx="10" fill="#fff" stroke="#334" stroke-width="2.5"/>
+              <rect x="12" y="22" width="28" height="22" rx="3" fill="#e8f3fc" stroke="#334" stroke-width="1.8"/>
+              <rect x="48" y="22" width="28" height="22" rx="3" fill="#e8f3fc" stroke="#334" stroke-width="1.8"/>
+              <rect x="84" y="22" width="28" height="22" rx="3" fill="#e8f3fc" stroke="#334" stroke-width="1.8"/>
+              <rect x="120" y="22" width="24" height="36" rx="3" fill="#e8f3fc" stroke="#334" stroke-width="1.8"/>
+              <circle cx="34" cy="78" r="13" fill="#444" stroke="#222" stroke-width="2"/>
+              <circle cx="122" cy="78" r="13" fill="#444" stroke="#222" stroke-width="2"/>
+              <text x="58" y="64" font-size="12" font-weight="800" fill="#1a3654">BUS</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="mount-l-part5"></div>
+      </article>
+
+      <div class="action-bar">
+        <span style="color:var(--muted);font-size:0.94rem;">完成聽力 25 題後，點擊右側進入閱讀與寫作。</span>
+        <button type="button" class="btn" id="btn-to-reading">前往 Part B：閱讀與寫作 (35題) →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: READING & WRITING ==================== -->
+    <section id="tab-reading" class="tab-panel">
+      <div class="intro-banner">
+        <h2>📖 Paper 2：Reading &amp; Writing 閱讀與寫作（35 題 · 建議時間約 30 分鐘）</h2>
+        <p>共 6 個 Part，涵蓋單字定義、對話回應、故事填空、文法克漏字、閱讀填空與看圖寫作。完成後點擊下方「交卷並計分」即可立刻看成績、盾牌數與中文詳解！</p>
+      </div>
+
+      <!-- R&W PART 1 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">R&amp;W Part 1</span>單字定義配對</h3>
+          <span class="part-pts">第 26–30 題 · 共 5 分</span>
+        </div>
+        <div class="inst-zh">閱讀英文描述，從下方 8 個單字中選出正確的對應單字。</div>
+        <div class="word-bank">
+          <span class="word-chip">🌊 a waterfall</span>
+          <span class="word-chip">🏢 a balcony</span>
+          <span class="word-chip">👩‍⚕️ a nurse</span>
+          <span class="word-chip">🐋 a whale</span>
+          <span class="word-chip">📚 a library</span>
+          <span class="word-chip">🧣 a scarf</span>
+          <span class="word-chip">🛗 a lift</span>
+          <span class="word-chip">🛏️ a blanket</span>
+        </div>
+        <div id="mount-rw-part1"></div>
+      </article>
+
+      <!-- R&W PART 2 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">R&amp;W Part 2</span>對話閱讀：Sam 與 May 聊週末旅行</h3>
+          <span class="part-pts">第 31–36 題 · 共 6 分</span>
+        </div>
+        <div class="inst-zh">閱讀 Sam 的問題，選出 May 最合適的回答（A、B 或 C）。</div>
+        <div id="mount-rw-part2"></div>
+      </article>
+
+      <!-- R&W PART 3 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">R&amp;W Part 3</span>故事選詞填空 ＋ 選出最佳標題</h3>
+          <span class="part-pts">第 37–42 題 · 共 6 分</span>
+        </div>
+        <div class="inst-zh">先看下方 9 個單字，從中選出最合適的字填入故事的 5 個空格（第 37–41 題），最後選出最適合這篇故事的標題（第 42 題）。</div>
+        <div class="word-bank">
+          <span class="word-chip">climbed</span>
+          <span class="word-chip">headache</span>
+          <span class="word-chip">laughed</span>
+          <span class="word-chip">umbrella</span>
+          <span class="word-chip">sandwich</span>
+          <span class="word-chip">hospital</span>
+          <span class="word-chip">rainbow</span>
+          <span class="word-chip">island</span>
+          <span class="word-chip">blanket</span>
+        </div>
+        <div id="mount-rw-part3"></div>
+      </article>
+
+      <!-- R&W PART 4 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">R&amp;W Part 4</span>科普短文克漏字：Dolphins</h3>
+          <span class="part-pts">第 43–47 題 · 共 5 分</span>
+        </div>
+        <div class="inst-zh">閱讀關於海豚的短文，為每個空格選出文法與語意最正確的字。</div>
+        <div id="mount-rw-part4"></div>
+      </article>
+
+      <!-- R&W PART 5 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">R&amp;W Part 5</span>三段式長篇故事填空</h3>
+          <span class="part-pts">第 48–54 題 · 共 7 分</span>
+        </div>
+        <div class="inst-zh">閱讀故事《A Surprise Birthday Party》，根據文章內容完成每個句子，每格請填 <strong>1、2 或 3 個英文字</strong>。</div>
+        <div id="mount-rw-part5"></div>
+      </article>
+
+      <!-- R&W PART 6 -->
+      <article class="part-card">
+        <div class="part-head">
+          <h3><span class="part-kicker">R&amp;W Part 6</span>看圖寫作：Sunny Park Picnic</h3>
+          <span class="part-pts">第 55–60 題 · 共 6 分</span>
+        </div>
+        <div class="inst-zh">仔細觀察下方公園野餐圖：第 55–56 題完成句子、第 57–58 題回答問題、第 59–60 題請用英文寫出兩個描述圖片的完整句子。</div>
+
+        <!-- Inline SVG: Sunny Park Picnic Scene -->
+        <div class="svg-frame">
+          <svg viewBox="0 0 800 330" role="img" aria-label="Sunny park picnic scene with two ducks on a pond, girl in red sweater on blanket with apples and cake, boy with camera, brown dog catching a ball, and a kite in a tree">
+            <!-- Sky -->
+            <rect width="800" height="330" fill="#cfefff"/>
+            <!-- Sun & Clouds -->
+            <circle cx="90" cy="58" r="32" fill="#ffd447" stroke="#f0a800" stroke-width="2.5"/>
+            <g fill="#fff">
+              <ellipse cx="265" cy="55" rx="38" ry="18"/><ellipse cx="290" cy="50" rx="28" ry="16"/>
+              <ellipse cx="520" cy="48" rx="42" ry="18"/><ellipse cx="548" cy="44" rx="28" ry="16"/>
+            </g>
+            <!-- Park Grass -->
+            <path d="M0 155 Q240 120 500 148 T800 140 L800 330 L0 330 Z" fill="#9cd877"/>
+
+            <!-- Pond & Two Ducks -->
+            <ellipse cx="155" cy="242" rx="125" ry="52" fill="#5cc0f2" stroke="#3c9fd6" stroke-width="2.5"/>
+            <!-- Duck 1 -->
+            <g transform="translate(95,222)">
+              <ellipse cx="16" cy="18" rx="15" ry="9" fill="#ffd447" stroke="#b88400"/>
+              <circle cx="28" cy="8" r="7" fill="#ffd447" stroke="#b88400"/>
+              <polygon points="34,7 41,9 34,11" fill="#e07a1f"/>
+              <circle cx="30" cy="7" r="1.5" fill="#222"/>
+            </g>
+            <!-- Duck 2 -->
+            <g transform="translate(175,235)">
+              <ellipse cx="16" cy="18" rx="15" ry="9" fill="#ffd447" stroke="#b88400"/>
+              <circle cx="28" cy="8" r="7" fill="#ffd447" stroke="#b88400"/>
+              <polygon points="34,7 41,9 34,11" fill="#e07a1f"/>
+              <circle cx="30" cy="7" r="1.5" fill="#222"/>
+            </g>
+
+            <!-- Green Tree with Kite stuck in it -->
+            <g transform="translate(625,38)">
+              <rect x="52" y="105" width="26" height="92" fill="#8b5a2b"/>
+              <circle cx="65" cy="82" r="56" fill="#469e50"/>
+              <circle cx="34" cy="95" r="34" fill="#3c8d45"/>
+              <circle cx="96" cy="95" r="34" fill="#3c8d45"/>
+              <!-- Kite in tree -->
+              <polygon points="88,40 108,58 88,76 68,58" fill="#ff5e78" stroke="#fff" stroke-width="2"/>
+              <path d="M88 76 Q98 95 82 112" fill="none" stroke="#ffd447" stroke-width="2.5"/>
+            </g>
+
+            <!-- Picnic Blanket with Girl in Red Sweater, 3 Apples, Cake, Juice -->
+            <g transform="translate(310,205)">
+              <polygon points="10,75 180,75 160,18 30,18" fill="#fff3c4" stroke="#e07a1f" stroke-width="2.5"/>
+              <!-- Girl in red sweater -->
+              <circle cx="62" cy="16" r="12" fill="#f7c9a6"/>
+              <path d="M50 14 Q62 -2 74 14" fill="#5b3a1d"/>
+              <rect x="48" y="28" width="28" height="28" rx="6" fill="#d93838"/>
+              <!-- Glass of juice with straw -->
+              <rect x="82" y="34" width="12" height="18" rx="2" fill="#ff9f43" stroke="#334"/>
+              <line x1="88" y1="34" x2="92" y2="23" stroke="#d93838" stroke-width="2"/>
+              <!-- Cake -->
+              <rect x="108" y="42" width="32" height="18" rx="3" fill="#fff" stroke="#8b5a2b" stroke-width="1.8"/>
+              <rect x="108" y="42" width="32" height="7" fill="#ff85a2"/>
+              <!-- 3 Red Apples -->
+              <circle cx="102" cy="66" r="6" fill="#e03131"/>
+              <circle cx="117" cy="68" r="6" fill="#e03131"/>
+              <circle cx="132" cy="66" r="6" fill="#e03131"/>
+            </g>
+
+            <!-- Boy holding a black camera -->
+            <g transform="translate(495,158)">
+              <circle cx="22" cy="18" r="11" fill="#f7c9a6"/>
+              <rect x="12" y="29" width="20" height="32" rx="5" fill="#24507a"/>
+              <line x1="17" y1="61" x2="15" y2="88" stroke="#334" stroke-width="5" stroke-linecap="round"/>
+              <line x1="27" y1="61" x2="29" y2="88" stroke="#334" stroke-width="5" stroke-linecap="round"/>
+              <!-- Camera -->
+              <rect x="30" y="26" width="22" height="15" rx="3" fill="#222"/>
+              <circle cx="41" cy="33" r="4.5" fill="#70c8f5" stroke="#fff" stroke-width="1.2"/>
+            </g>
+
+            <!-- Brown Dog catching a yellow ball -->
+            <g transform="translate(570,235)">
+              <ellipse cx="32" cy="28" rx="22" ry="13" fill="#a06435" stroke="#5c3618" stroke-width="1.8"/>
+              <circle cx="14" cy="14" r="10" fill="#a06435" stroke="#5c3618" stroke-width="1.8"/>
+              <ellipse cx="18" cy="16" rx="4" ry="8" fill="#6b3e1b"/>
+              <line x1="18" y1="38" x2="14" y2="52" stroke="#5c3618" stroke-width="4" stroke-linecap="round"/>
+              <line x1="44" y1="38" x2="50" y2="52" stroke="#5c3618" stroke-width="4" stroke-linecap="round"/>
+              <!-- Ball -->
+              <circle cx="-10" cy="8" r="9" fill="#ffd447" stroke="#e07a1f" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <div id="mount-rw-part6"></div>
+      </article>
+
+      <div class="action-bar">
+        <button type="button" class="btn ghost" id="btn-back-listening">← 回到 Part A：聽力測驗</button>
+        <button type="button" class="btn orange" id="btn-submit-bottom">✅ 交卷並計分（查看成績與詳解）</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SCORE REPORT & REVIEW ==================== -->
+    <section id="tab-report" class="tab-panel">
+      <div id="report-mount"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "movers_mock_exam_full_v1";
+      const DEFAULT_SECONDS = 55 * 60;
+
+      // ==================== EXAM DATA (60 QUESTIONS) ====================
+      const L_PART1 = [
+        { id: "q1", num: 1, name: "Daisy", ans: "B", zh: "Daisy 正在樹旁用相機拍一隻彩色的鸚鵡（parrot）。" },
+        { id: "q2", num: 2, name: "Fred", ans: "A", zh: "Fred 正在湖上駕駛紅色小帆船（sailing a little red boat）。" },
+        { id: "q3", num: 3, name: "Clare", ans: "D", zh: "Clare 正在花田旁邊騎腳踏車（riding a bike next to the flower field）。" },
+        { id: "q4", num: 4, name: "Peter", ans: "E", zh: "Peter 坐在大石頭上吃起司三明治（sitting on the big rock and eating a cheese sandwich）。" },
+        { id: "q5", num: 5, name: "Sally", ans: "F", zh: "Sally 坐在遮陽傘下的綠色野餐墊上看漫畫書（reading her favourite comic book）。" }
+      ];
+      const L_PART1_OPTS = [
+        ["A", "A — Sailing a small red boat on the lake"],
+        ["B", "B — Taking a photo of a parrot in a tree"],
+        ["C", "C — Wearing a yellow scarf & carrying a picnic basket"],
+        ["D", "D — Riding a bike next to the flower field"],
+        ["E", "E — Sitting on a big rock and eating a sandwich"],
+        ["F", "F — Reading a comic on a green blanket under an umbrella"],
+        ["G", "G — Flying a blue kite on the grass (Example)"]
+      ];
+
+      const L_PART2 = [
+        { id: "q6", num: 6, label: "Day of the trip:", placeholder: "輸入星期幾", accept: ["saturday", "sat"], display: "Saturday", zh: "Ben 說不是星期日，而是星期六（Saturday）早上九點從學校出發。" },
+        { id: "q7", num: 7, label: "Number of children going:", placeholder: "輸入數字", accept: ["24", "twenty-four", "twenty four"], display: "24", zh: "班上共 26 人，但有 2 個同學感冒請假，所以總共是 24 位小朋友。" },
+        { id: "q8", num: 8, label: "Ben's favourite room at the hotel: the", placeholder: "輸入房間名稱", accept: ["cinema", "the cinema"], display: "cinema", zh: "Ben 說旅館有咖啡廳和大陽台，但他最喜歡地下室的電影院（cinema）。" },
+        { id: "q9", num: 9, label: "What Ben must bring: a", placeholder: "輸入物品", accept: ["towel", "a towel", "towels"], display: "towel", zh: "老師說要去旅館泳池游泳，所以一定要帶一條毛巾（towel）。" },
+        { id: "q10", num: 10, label: "Name of the village:", placeholder: "聽拼字輸入地名", accept: ["greenrock", "green rock"], display: "Greenrock", zh: "音檔中 Ben 清楚拼出村莊名稱：G-R-E-E-N-R-O-C-K（Greenrock）。" }
+      ];
+
+      const L_PART3 = [
+        { id: "q11", num: 11, item: "🤖 a small robot", ans: "A", zh: "Vicky 在鎮上她最喜歡的玩具店（Toy shop）買了小機器人當表弟的生日禮物。" },
+        { id: "q12", num: 12, item: "🐚 a shiny white shell", ans: "D", zh: "星期四下午去海灘（Beach）時，在海邊沙灘上撿到亮晶晶的白色貝殼。" },
+        { id: "q13", num: 13, item: "📘 a book about dolphins", ans: "B", zh: "這本海豚書是在圖書館（Library）二樓借的。" },
+        { id: "q14", num: 14, item: "🥤 a strawberry milkshake", ans: "G", zh: "游泳課結束後，和媽媽去廣場上的小咖啡廳（Café）喝了草莓奶昔。" },
+        { id: "q15", num: 15, item: "🤡 a funny clown hat", ans: "F", zh: "星期五晚上爸爸帶她去看馬戲團（Circus），小丑在表演結束時送她這頂帽子。" }
+      ];
+      const L_PART3_OPTS = [
+        ["A", "A — 🧸 Toy shop"],
+        ["B", "B — 📚 Library"],
+        ["C", "C — 🛒 Supermarket"],
+        ["D", "D — 🏖️ Beach"],
+        ["E", "E — 🏥 Hospital"],
+        ["F", "F — 🎪 Circus"],
+        ["G", "G — ☕ Café"],
+        ["H", "H — 🌳 Forest"]
+      ];
+
+      const L_PART4 = [
+        {
+          id: "q16", num: 16,
+          q: "What is the matter with Paul today?",
+          opts: [["A", "He has a toothache."], ["B", "He has an earache and a temperature."], ["C", "He has a stomach-ache."]],
+          ans: "B",
+          zh: "昨天才是肚子痛（stomach-ache），牙齒也沒事；今天是耳朵痛又發燒（earache and a high temperature）。"
+        },
+        {
+          id: "q17", num: 17,
+          q: "What was the weather like on Jane's holiday on the island?",
+          opts: [["A", "It was windy and raining every day."], ["B", "It snowed on the mountain."], ["C", "It was sunny in the morning, with a rainbow after a short rain."]],
+          ans: "C",
+          zh: "Jane 說沒有每天刮風下雨也沒下雪，每天早上都是晴天，下午短暫下雨後還看到一道大彩虹（rainbow）。"
+        },
+        {
+          id: "q18", num: 18,
+          q: "What present did Jim give his sister for her birthday party?",
+          opts: [["A", "A board game."], ["B", "A comic book."], ["C", "A panda teddy bear."]],
+          ans: "A",
+          zh: "熊貓泰迪熊太貴、漫畫書媽媽已經買了，所以 Jim 最後選了桌遊（board game）。"
+        },
+        {
+          id: "q19", num: 19,
+          q: "Where is the new sports centre?",
+          opts: [["A", "Opposite the bus station."], ["B", "Next to the library."], ["C", "Behind the market."]],
+          ans: "A",
+          zh: "圖書館旁邊是舊咖啡廳、市場後面是停車場，新的運動中心在公車站對面（opposite the bus station）。"
+        },
+        {
+          id: "q20", num: 20,
+          q: "Which animal did Lily see near the waterfall?",
+          opts: [["A", "A kangaroo."], ["B", "A bear."], ["C", "A parrot."]],
+          ans: "C",
+          zh: "Lily 原本希望看到熊，哥哥以為看到蝙蝠，最後真正飛到瀑布旁的是亮綠色的鸚鵡（parrot）。"
+        }
+      ];
+
+      const L_PART5 = [
+        { id: "q21", num: 21, kind: "color", target: "bus", q: "What colour should you colour the bus?", opts: [["Red", "#e0433e"], ["Blue", "#2f80ed"], ["Yellow", "#ffd447"], ["Green", "#2e9e5b"]], ans: "Blue", zh: "指令說：Colour the bus blue, please.（把公車塗成藍色）。" },
+        { id: "q22", num: 22, kind: "color", target: "balloon", q: "What colour should you colour the boy's balloon?", opts: [["Purple", "#8e44ad"], ["Orange", "#f28c28"], ["Green", "#2e9e5b"], ["Pink", "#ff7aa2"]], ans: "Orange", zh: "指令說：Colour the boy's balloon orange.（把小男孩的氣球塗成橘色）。" },
+        { id: "q23", num: 23, kind: "text", target: "shop", q: "What word should you write on the shop sign (before SHOP)?", placeholder: "輸入 1 個英文字", accept: ["toy", "toy shop"], display: "TOY", zh: "指令清楚拼出 T-O-Y，讓招牌變成 TOY SHOP。" },
+        { id: "q24", num: 24, kind: "color", target: "scarf", q: "What colour should you colour the dog's scarf?", opts: [["Yellow", "#ffd447"], ["Red", "#e0433e"], ["Brown", "#9c6334"], ["Purple", "#8e44ad"]], ans: "Purple", zh: "指令說：Please colour the dog's scarf purple.（把小狗的圍巾塗成紫色）。" },
+        { id: "q25", num: 25, kind: "text", target: "flag", q: "What word should you write on the flag on top of the library roof?", placeholder: "輸入 1 個英文字", accept: ["book", "books"], display: "BOOK", zh: "指令請在圖書館屋頂的旗子上寫 BOOK（B-O-O-K）。" }
+      ];
+
+      const RW_PART1 = [
+        { id: "q26", num: 26, def: "This is the biggest animal in the sea. It is much larger than a dolphin or a shark.", ans: "a whale", zh: "海裡最大的動物，比海豚和鯊魚都大得多 → a whale（鯨魚）。" },
+        { id: "q27", num: 27, def: "You wear this around your neck when the weather is cold and windy.", ans: "a scarf", zh: "天氣又冷又刮風時圍在脖子上的配件 → a scarf（圍巾）。" },
+        { id: "q28", num: 28, def: "This person works in a hospital and helps doctors look after people who are ill.", ans: "a nurse", zh: "在醫院工作、協助醫生照顧病人的人 → a nurse（護理師／護士）。" },
+        { id: "q29", num: 29, def: "You can stand in this inside a tall hotel to go upstairs or downstairs without using the stairs.", ans: "a lift", zh: "在高的旅館裡不用走樓梯就能上下樓的設備 → a lift（電梯，英式用法）。" },
+        { id: "q30", num: 30, def: "People go to this quiet place in town to read or borrow books, and they must not shout here.", ans: "a library", zh: "鎮上可以安靜看書或借書、不能大叫的地方 → a library（圖書館）。" }
+      ];
+      const RW_PART1_WORDS = ["a waterfall", "a balcony", "a nurse", "a whale", "a library", "a scarf", "a lift", "a blanket"];
+
+      const RW_PART2 = [
+        {
+          id: "q31", num: 31, sam: "Hi May! Did you enjoy your weekend in the countryside?",
+          opts: [["A", "Yes, it was brilliant!"], ["B", "Yes, I am going tomorrow."], ["C", "Yes, I have two brothers."]],
+          ans: "A", zh: "問句用過去式 Did you enjoy...? 問週末玩得開心嗎，答句用過去式 Yes, it was brilliant! 最自然。"
+        },
+        {
+          id: "q32", num: 32, sam: "Where did you stay?",
+          opts: [["A", "We went by bus."], ["B", "At Uncle Charlie's hotel near the lake."], ["C", "On Saturday morning."]],
+          ans: "B", zh: "Where 問「住在哪裡」，只有 B 回答地點（湖邊的查理叔叔旅館）。"
+        },
+        {
+          id: "q33", num: 33, sam: "What was the weather like there?",
+          opts: [["A", "It was sunny and warm, so we walked to a waterfall."], ["B", "I like sunny weather better than snow."], ["C", "Put on your coat and boots!"]],
+          ans: "A", zh: "What was the weather like? 問過去的天氣狀況，A 用過去式 It was sunny and warm 回應最正確。"
+        },
+        {
+          id: "q34", num: 34, sam: "Did you see any wild animals in the forest?",
+          opts: [["A", "No, I don't have a pet dog."], ["B", "Yes, we saw three parrots and a big brown bear!"], ["C", "The forest is greener than the town."]],
+          ans: "B", zh: "問有沒有在森林裡看到野生動物，B 回答看到了三隻鸚鵡和一隻大棕熊。"
+        },
+        {
+          id: "q35", num: 35, sam: "Wow! Were you frightened when you saw the bear?",
+          opts: [["A", "A little, but we were safe on a high rock above the river."], ["B", "Because bears live in the jungle."], ["C", "Yes, I must buy a ticket."]],
+          ans: "A", zh: "問看到熊時有沒有害怕（frightened），A 回答「有一點，但我們在河上方的高石頭上很安全」。"
+        },
+        {
+          id: "q36", num: 36, sam: "Shall we look at your photos after school today?",
+          opts: [["A", "I took them with my dad's camera."], ["B", "That's a great idea! Let's meet at the café."], ["C", "No, I didn't see the film."]],
+          ans: "B", zh: "Shall we...? 是提議「我們……好嗎？」，回應 That's a great idea! 最合適。"
+        }
+      ];
+
+      const RW_PART3_BANK = ["climbed", "headache", "laughed", "umbrella", "sandwich", "hospital", "rainbow", "island", "blanket"];
+      const RW_PART3_GAPS = [
+        { id: "q37", num: 37, ans: "island", zh: "搭小船去湖中央安靜的「小島」→ island。" },
+        { id: "q38", num: 38, ans: "climbed", zh: "吃完午餐後「爬上」小山丘（過去式動詞）→ climbed。" },
+        { id: "q39", num: 39, ans: "umbrella", zh: "突然下雨了，爸爸喊快躲進大「雨傘」下 → umbrella。" },
+        { id: "q40", num: 40, ans: "rainbow", zh: "雨停太陽出來後，湖面上方出現明亮的「彩虹」→ rainbow。" },
+        { id: "q41", num: 41, ans: "sandwich", zh: "調皮的鸚鵡停在爸爸帽子上，想偷吃他最後一塊「三明治」→ sandwich。" }
+      ];
+      const RW_PART3_TITLE = {
+        id: "q42", num: 42,
+        opts: [["A", "Tom's visit to the hospital"], ["B", "A rainy picnic adventure on the island"], ["C", "How to buy a new boat"]],
+        ans: "B",
+        zh: "整篇故事講 Tom 和爸爸去小島野餐遇到下雨、彩虹與鸚鵡的趣事，最適合的標題是 B。"
+      };
+
+      const RW_PART4 = [
+        { id: "q43", num: 43, opts: ["who", "which", "where"], ans: "which", zh: "關係代名詞指稱動物（animals）時用 which（人用 who、地點用 where）。" },
+        { id: "q44", num: 44, opts: ["fast", "faster", "fastest"], ans: "faster", zh: "後面有 than（比較），形容詞要用比較級 faster。" },
+        { id: "q45", num: 45, opts: ["play", "played", "playing"], ans: "playing", zh: "love / like / enjoy 後面要接動名詞 V-ing → love playing。" },
+        { id: "q46", num: 46, opts: ["near", "at", "in"], ans: "near", zh: "海豚在船「附近」游泳，介系詞用 near。" },
+        { id: "q47", num: 47, opts: ["doesn't", "don't", "isn't"], ans: "don't", zh: "主詞 they 是複數，搭配一般動詞 drink 的否定用 don't。" }
+      ];
+
+      const RW_PART5 = [
+        { id: "q48", num: 48, before: "Clare's birthday party was in her parents'", after: ".", accept: ["garden", "own garden", "back garden"], display: "garden", zh: "第一段提到 her parents wanted to have a surprise party in their garden。" },
+        { id: "q49", num: 49, before: "Clare's mum bought balloons, lemonade, and", after: "at the supermarket.", accept: ["a chocolate cake", "chocolate cake", "cake", "a cake"], display: "a chocolate cake", zh: "媽媽去超市買了 a chocolate cake, balloons, and bottles of lemonade。" },
+        { id: "q50", num: 50, before: "Nick bought a board game at the toy shop", after: "the library.", accept: ["opposite"], display: "opposite", zh: "原文：the toy shop opposite the library（在圖書館對面）。" },
+        { id: "q51", num: 51, before: "At three o'clock, the weather became", after: "and cloudy.", accept: ["very windy", "windy"], display: "very windy", zh: "第二段：At three o'clock, it suddenly became very windy and dark clouds appeared。" },
+        { id: "q52", num: 52, before: "Dad and Nick moved the tables, chairs, and food into", after: ".", accept: ["the living room", "living room", "the house"], display: "the living room", zh: "原文：carried all the tables, chairs, and food inside the living room。" },
+        { id: "q53", num: 53, before: "", after: "of Clare's friends were waiting inside the living room.", accept: ["twelve", "12"], display: "Twelve", zh: "第三段：twelve of her friends jumped up and shouted。" },
+        { id: "q54", num: 54, before: "Everyone enjoyed watching", after: "who played music and made balloon animals.", accept: ["a funny clown", "a clown", "the clown", "the funny clown", "funny clown"], display: "a funny clown", zh: "原文：A funny clown played music and made balloon animals for everyone。" }
+      ];
+
+      const RW_PART6 = [
+        { id: "q55", num: 55, kind: "complete", before: "The girl on the blanket is wearing a red", after: ".", accept: ["sweater", "jumper", "shirt", "top"], display: "sweater", zh: "野餐墊上的女孩穿著紅色毛衣（red sweater / jumper）。" },
+        { id: "q56", num: 56, kind: "complete", before: "There are two", after: "swimming on the pond.", accept: ["ducks", "yellow ducks", "little ducks"], display: "ducks", zh: "池塘上有兩隻黃色鴨子（two ducks）在游泳。" },
+        { id: "q57", num: 57, kind: "qa", q: "What is the boy holding in his hands?", accept: ["a camera", "camera", "his camera", "black camera", "a black camera"], display: "a camera", zh: "小男孩手裡拿著一台相機（a camera）在幫狗狗拍照。" },
+        { id: "q58", num: 58, kind: "qa", q: "Where is the kite?", accept: ["in the tree", "in a tree", "on the tree", "up in the tree", "stuck in the tree", "tree"], display: "in the tree", zh: "粉紅色的風箏卡在樹上（in the tree）。" },
+        { id: "q59", num: 59, kind: "sentence", q: "Write a sentence about the picture (Sentence 1):", model: "A brown dog is catching a yellow ball. / The sun is shining in the blue sky.", zh: "自由造句題：只要寫出至少 3 個英文字且符合圖片內容的完整句子即給 1 分；請對照參考範句檢查文法（例如 is + V-ing 或 There is/are）。" },
+        { id: "q60", num: 60, kind: "sentence", q: "Write another sentence about the picture (Sentence 2):", model: "There are three apples and a cake on the blanket. / The girl is drinking juice on the blanket.", zh: "自由造句題：只要寫出至少 3 個英文字且符合圖片內容的完整句子即給 1 分；請家長或孩子對照參考範句一起檢查拼字與句尾標點。" }
+      ];
+
+      // Full bilingual listening transcripts (shown ONLY after submission)
+      const TRANSCRIPTS = [
+        {
+          title: "Listening Part 1 逐字稿（Holiday Park）",
+          lines: [
+            ["Boy: Look at this photo from our trip to the holiday park, Mum! All my friends are here.", "男孩：媽，你看我們去假日公園玩的照片！我所有朋友都在裡面。"],
+            ["Mum: Oh, lovely! Who is the boy flying the blue kite on the grass? — Boy: That's Jack. (Example: G)", "媽媽：真可愛！草地上放藍色風箏的男孩是誰？— 男孩：那是 Jack。（範例：G）"],
+            ["1. Mum: Who is that girl near the tall tree? She's got a camera. — Boy: Oh, that's Daisy! She is taking a photo of a colourful parrot in the tree. (B)", "1. 媽媽：高樹旁拿相機的女孩是誰？— 男孩：那是 Daisy！她正在拍樹上的彩色鸚鵡。（B）"],
+            ["2. Mum: Is that your friend Fred on the lake? — Boy: Yes! Fred is sailing a little red boat on the water. (A)", "2. 媽媽：湖上那個是你朋友 Fred 嗎？— 男孩：對！Fred 正在水上駕紅色小帆船。（A）"],
+            ["3. Mum: And what about the girl riding a bike next to the flower field? — Boy: That's Clare. She rode her bike all the way from the village. (D)", "3. 媽媽：在花田旁騎腳踏車的女孩呢？— 男孩：那是 Clare，她從村子一路騎過來的。（D）"],
+            ["4. Mum: Someone is sitting on that big rock. Is he hungry? — Boy: Haha, yes, that's Peter! He is eating a big cheese sandwich on the rock. (E)", "4. 媽媽：有人坐在大石頭上，他餓了嗎？— 男孩：對，那是 Peter！他在石頭上吃大起司三明治。（E）"],
+            ["5. Mum: And who is that sitting on the green blanket under the umbrella? — Boy: That's Sally. She is reading her favourite comic book. (F)", "5. 媽媽：坐在傘下綠色毯子上的是誰？— 男孩：那是 Sally，她正在看她最愛的漫畫書。（F）"]
+          ]
+        },
+        {
+          title: "Listening Part 2 逐字稿（Uncle Charlie's Hotel）",
+          lines: [
+            ["Mum: Ben, tell me about your class trip this weekend. Where are you going? — Ben: We are going to Uncle Charlie's Hotel! (Example)", "媽媽：Ben，跟我說說這週末的校外教學，你們要去哪裡？— Ben：要去查理叔叔的旅館！（範例）"],
+            ["6. Mum: Which day are you going? Is it Sunday? — Ben: No, Mum. We are going on Saturday.", "6. 媽媽：你們哪一天去？星期日嗎？— Ben：不是，是星期六（Saturday）。"],
+            ["7. Mum: How many children are going on the trip? — Ben: There are 26 students in my class, but two are sick with a cold. So 24 children are going.", "7. 媽媽：有幾個小朋友去？— Ben：班上有 26 人，但 2 個感冒了，所以是 24 位。"],
+            ["8. Mum: What is your favourite room at Uncle Charlie's Hotel? — Ben: They have a café and a big balcony, but my favourite room is the cinema in the basement!", "8. 媽媽：你最喜歡旅館哪個房間？— Ben：有咖啡廳和大陽台，但我最喜歡地下室的電影院（cinema）！"],
+            ["9. Mum: What do you have to bring in your bag? — Ben: Our teacher said we must bring a towel because we are going to swim in the hotel pool.", "9. 媽媽：書包要帶什麼？— Ben：老師說一定要帶一條毛巾（towel），因為要在旅館泳池游泳。"],
+            ["10. Mum: And what is the name of the village where the hotel is? — Ben: It's called Greenrock Village. G-R-E-E-N-R-O-C-K.", "10. 媽媽：旅館所在的村莊叫什麼名字？— Ben：叫 Greenrock 村，拼作 G-R-E-E-N-R-O-C-K。"]
+          ]
+        },
+        {
+          title: "Listening Part 3 逐字稿（Vicky's Busy Week）",
+          lines: [
+            ["11. Grandpa: Oh, look at this small robot! Did you buy it at the supermarket? — Vicky: No, I bought it at my favourite toy shop in town. (A)", "11. 爺爺：這隻小機器人是在超市買的嗎？— Vicky：不是，是在鎮上最喜歡的玩具店買的。（A）"],
+            ["12. Grandpa: What a shiny white shell! Where did you find that? — Vicky: We went to the beach on Thursday afternoon. I found this shell on the sand right next to the sea. (D)", "12. 爺爺：好亮的白色貝殼！在哪撿的？— Vicky：星期四下午去海灘時在海邊沙灘撿的。（D）"],
+            ["13. Grandpa: And you have a lovely book about dolphins too. — Vicky: Yes! I borrowed it from the library. It was upstairs on the second floor. (B)", "13. 爺爺：你還有一本海豚書。— Vicky：對，我在圖書館二樓借的。（B）"],
+            ["14. Grandpa: Did you get a drink when you were in town? — Vicky: Yes! After my swimming lesson, Mum and I went to the little café on the square, and I had a delicious strawberry milkshake. (G)", "14. 爺爺：在鎮上有喝飲料嗎？— Vicky：有！游完泳後和媽媽去廣場上的小咖啡廳喝了草莓奶昔。（G）"],
+            ["15. Grandpa: Why do you have a funny clown hat? — Vicky: Because Dad took me to the circus on Friday night! The clowns gave me this hat. (F)", "15. 爺爺：你怎麼有小丑帽？— Vicky：星期五晚上爸爸帶我去看馬戲團，小丑送我的！（F）"]
+          ]
+        },
+        {
+          title: "Listening Part 4 逐字稿（5 Short Dialogues）",
+          lines: [
+            ["16. Mum: Paul isn't feeling well today. — Doctor: Yesterday he had a stomach-ache. Still his stomach or toothache? — Mum: No, today he has a bad earache and a high temperature. (B)", "16. 媽媽說 Paul 昨天肚子痛、牙齒也沒事，今天是耳朵痛加發高燒。（B）"],
+            ["17. Boy: Was it windy and raining every day on the island? — Jane: No, and it didn't snow. It was sunny every morning, and after a short rain we saw a huge rainbow! (C)", "17. Jane 說沒下雪也沒整天下雨，每天早上晴天，午後短暫下雨後出現大彩虹。（C）"],
+            ["18. Girl: Did you buy that panda teddy bear? — Jim: Too expensive. Mum bought a comic book, so I chose a fun board game instead. (A)", "18. 泰迪熊太貴、媽媽買了漫畫，所以 Jim 選了桌遊。（A）"],
+            ["19. Girl: Is the new sports centre next to the library? — Man: No, the old café is next to the library, the car park is behind the market. The new sports centre is opposite the bus station. (A)", "19. 新運動中心在公車站對面（opposite the bus station）。（A）"],
+            ["20. Boy: Did you see a bear or a kangaroo? — Lily: I hoped to see a bear, my brother thought he saw a bat. Then a bright green parrot flew down near the waterfall! (C)", "20. 最後在瀑布附近看到的是亮綠色鸚鵡（parrot）。（C）"]
+          ]
+        },
+        {
+          title: "Listening Part 5 逐字稿（Town Square）",
+          lines: [
+            ["21. Man: Look at the big bus parked near the bus station. Colour the bus blue, please. (Blue)", "21. 把停在公車站旁的大公車塗成藍色（Blue）。"],
+            ["22. Woman: Can I colour the balloon that the little boy is holding? — Man: Yes! Colour the boy's balloon orange. (Orange)", "22. 把小男孩手上的氣球塗成橘色（Orange）。"],
+            ["23. Man: See the sign above the shop? Write the word TOY, T-O-Y, so it says TOY SHOP. (TOY)", "23. 在商店招牌的 SHOP 前面寫上 TOY（T-O-Y）。"],
+            ["24. Woman: Look at that cute dog next to the fountain wearing a scarf. — Man: Please colour the dog's scarf purple. (Purple)", "24. 把噴水池旁小狗的圍巾塗成紫色（Purple）。"],
+            ["25. Man: Look at the flag on top of the library roof. Please write the word BOOK on the flag. B-O-O-K. (BOOK)", "25. 在圖書館屋頂的旗子上寫上 BOOK（B-O-O-K）。"]
+          ]
+        }
+      ];
+
+      // ==================== STATE ====================
+      let state = {
+        answers: {},
+        submitted: false,
+        secondsLeft: DEFAULT_SECONDS
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state.answers = parsed.answers || {};
+              state.submitted = !!parsed.submitted;
+              if (typeof parsed.secondsLeft === "number" && parsed.secondsLeft >= 0) {
+                state.secondsLeft = parsed.secondsLeft;
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        updateProgress();
+      }
+
+      function setAnswer(id, val) {
+        state.answers[id] = val;
+        saveState();
+        if (id === "q21" || id === "q22" || id === "q23" || id === "q24" || id === "q25") {
+          updatePart5Svg();
+        }
+      }
+
+      function normalize(str) {
+        return String(str || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[.!?,]+$/g, "")
+          .replace(/s+/g, " ");
+      }
+
+      function updateProgress() {
+        let count = 0;
+        for (let i = 1; i <= 60; i++) {
+          const v = state.answers["q" + i];
+          if (v && String(v).trim().length > 0) count++;
+        }
+        document.getElementById("progress-pill").textContent = "已作答 " + count + " / 60 題";
+      }
+
+      // ==================== INTERACTIVE PART 5 SVG ====================
+      const COLOR_HEX = {
+        Red: "#e0433e", Blue: "#4aa3f0", Yellow: "#ffd447", Green: "#4bbf73",
+        Purple: "#9b59b6", Orange: "#f28c28", Pink: "#ff7aa2", Brown: "#a06435"
+      };
+      function updatePart5Svg() {
+        const busEl = document.getElementById("svg-bus-body");
+        if (busEl) busEl.setAttribute("fill", COLOR_HEX[state.answers.q21] || "#fff");
+        const balEl = document.getElementById("svg-balloon");
+        if (balEl) balEl.setAttribute("fill", COLOR_HEX[state.answers.q22] || "#fff");
+        const shopEl = document.getElementById("svg-shop-text");
+        if (shopEl) {
+          const w = (state.answers.q23 || "").trim().toUpperCase();
+          shopEl.textContent = (w ? w : "____") + " SHOP";
+        }
+        const sc1 = document.getElementById("svg-dog-scarf");
+        const sc2 = document.getElementById("svg-dog-scarf-tail");
+        const scCol = COLOR_HEX[state.answers.q24] || "#fff";
+        if (sc1) sc1.setAttribute("fill", scCol);
+        if (sc2) sc2.setAttribute("fill", scCol);
+        const flagEl = document.getElementById("svg-flag-text");
+        if (flagEl) {
+          const w = (state.answers.q25 || "").trim().toUpperCase();
+          flagEl.textContent = w ? w : "____";
+        }
+      }
+
+      // ==================== RENDERING HELPERS ====================
+      function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === "className") node.className = v;
+            else if (k === "html") node.innerHTML = v;
+            else if (k.startsWith("on")) node.addEventListener(k.slice(2).toLowerCase(), v);
+            else node.setAttribute(k, v);
+          }
+        }
+        if (children) {
+          for (const c of (Array.isArray(children) ? children : [children])) {
+            if (typeof c === "string") node.appendChild(document.createTextNode(c));
+            else if (c) node.appendChild(c);
+          }
+        }
+        return node;
+      }
+
+      function makeSelect(id, options, placeholder, extraClass) {
+        const sel = el("select", { className: "q-select" + (extraClass ? " " + extraClass : ""), "data-qid": id });
+        sel.appendChild(el("option", { value: "" }, placeholder || "-- 請選擇 --"));
+        for (const [val, label] of options) {
+          const opt = el("option", { value: val }, label);
+          if (state.answers[id] === val) opt.selected = true;
+          sel.appendChild(opt);
+        }
+        sel.addEventListener("change", () => setAnswer(id, sel.value));
+        return sel;
+      }
+
+      function makeInput(id, placeholder, extraClass) {
+        const inp = el("input", {
+          type: "text",
+          className: "q-input" + (extraClass ? " " + extraClass : ""),
+          placeholder: placeholder || "",
+          value: state.answers[id] || "",
+          autocomplete: "off",
+          spellcheck: "false",
+          "data-qid": id
+        });
+        inp.addEventListener("input", () => setAnswer(id, inp.value));
+        return inp;
+      }
+
+      function makeRadios(id, options, isColor) {
+        const wrap = el("div", { className: "radio-list" + (isColor ? " cols" : "") });
+        for (const item of options) {
+          const val = item[0];
+          const label = isColor ? item[0] : (val + ". " + item[1]);
+          const lab = el("label", { className: "radio-opt" });
+          const rad = el("input", { type: "radio", name: id, value: val });
+          if (state.answers[id] === val) rad.checked = true;
+          rad.addEventListener("change", () => setAnswer(id, val));
+          lab.appendChild(rad);
+          if (isColor) {
+            lab.appendChild(el("span", { className: "swatch", style: "background:" + item[1] }));
+          }
+          lab.appendChild(el("span", null, label));
+          wrap.appendChild(lab);
+        }
+        return wrap;
+      }
+
+      // ==================== RENDER ALL PARTS ====================
+      function renderAll() {
+        // Listening Part 1
+        const lp1 = document.getElementById("mount-l-part1");
+        lp1.innerHTML = "";
+        for (const q of L_PART1) {
+          lp1.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+            el("div", { className: "q-inline" }, [
+              el("div", null, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.name)]),
+              makeSelect(q.id, L_PART1_OPTS, "-- 選擇人物 A–G --")
+            ])
+          ]));
+        }
+
+        // Listening Part 2
+        const lp2 = document.getElementById("mount-l-part2");
+        lp2.innerHTML = "";
+        for (const q of L_PART2) {
+          lp2.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+            el("div", { className: "q-inline" }, [
+              el("div", null, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.label)]),
+              makeInput(q.id, q.placeholder)
+            ])
+          ]));
+        }
+
+        // Listening Part 3
+        const lp3 = document.getElementById("mount-l-part3");
+        lp3.innerHTML = "";
+        for (const q of L_PART3) {
+          lp3.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+            el("div", { className: "q-inline" }, [
+              el("div", null, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.item)]),
+              makeSelect(q.id, L_PART3_OPTS, "-- 選擇地點 A–H --")
+            ])
+          ]));
+        }
+
+        // Listening Part 4
+        const lp4 = document.getElementById("mount-l-part4");
+        lp4.innerHTML = "";
+        for (const q of L_PART4) {
+          lp4.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+            el("div", null, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.q)]),
+            makeRadios(q.id, q.opts, false)
+          ]));
+        }
+
+        // Listening Part 5
+        const lp5 = document.getElementById("mount-l-part5");
+        lp5.innerHTML = "";
+        for (const q of L_PART5) {
+          if (q.kind === "color") {
+            lp5.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+              el("div", null, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.q)]),
+              makeRadios(q.id, q.opts, true)
+            ]));
+          } else {
+            lp5.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+              el("div", { className: "q-inline" }, [
+                el("div", null, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.q)]),
+                makeInput(q.id, q.placeholder)
+              ])
+            ]));
+          }
+        }
+        updatePart5Svg();
+
+        // R&W Part 1
+        const rwp1 = document.getElementById("mount-rw-part1");
+        rwp1.innerHTML = "";
+        const rw1Opts = RW_PART1_WORDS.map(w => [w, w]);
+        for (const q of RW_PART1) {
+          rwp1.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+            el("div", { className: "q-inline" }, [
+              el("div", { style: "flex:1;min-width:240px" }, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.def)]),
+              makeSelect(q.id, rw1Opts, "-- 選擇單字 --")
+            ])
+          ]));
+        }
+
+        // R&W Part 2
+        const rwp2 = document.getElementById("mount-rw-part2");
+        rwp2.innerHTML = "";
+        for (const q of RW_PART2) {
+          rwp2.appendChild(el("div", { className: "q-row", id: "row-" + q.id }, [
+            el("div", null, [
+              el("span", { className: "q-num" }, "Q" + q.num),
+              el("span", { className: "dialogue-speaker" }, "Sam:"),
+              el("span", { className: "q-prompt" }, "“" + q.sam + "”")
+            ]),
+            makeRadios(q.id, q.opts, false)
+          ]));
+        }
+
+        // R&W Part 3
+        const rwp3 = document.getElementById("mount-rw-part3");
+        rwp3.innerHTML = "";
+        const bankOpts = RW_PART3_BANK.map(w => [w, w]);
+        const story3 = el("div", { className: "story-box" });
+        story3.append("Last Sunday, Tom and his dad sailed a small boat to a quiet ");
+        story3.append(el("strong", null, "(37) "));
+        story3.append(makeSelect("q37", bankOpts, "-- Q37 --", "inline-gap"));
+        story3.append(" in the middle of the lake. They carried a big picnic basket with cheese sandwiches, apples, and two bottles of orange juice. After lunch, Tom ");
+        story3.append(el("strong", null, "(38) "));
+        story3.append(makeSelect("q38", bankOpts, "-- Q38 --", "inline-gap"));
+        story3.append(" up a small hill to look at the village across the water. Suddenly, dark grey clouds covered the sky and it started to rain! “Quick, Tom! Come under my big ");
+        story3.append(el("strong", null, "(39) "));
+        story3.append(makeSelect("q39", bankOpts, "-- Q39 --", "inline-gap"));
+        story3.append("!” shouted Dad. They waited under a tall tree for ten minutes. When the rain stopped, the sun came out again and they saw a bright ");
+        story3.append(el("strong", null, "(40) "));
+        story3.append(makeSelect("q40", bankOpts, "-- Q40 --", "inline-gap"));
+        story3.append(" over the lake. On the boat ride home, a funny parrot landed on Dad's hat and tried to eat his last ");
+        story3.append(el("strong", null, "(41) "));
+        story3.append(makeSelect("q41", bankOpts, "-- Q41 --", "inline-gap"));
+        story3.append(". Tom and Dad laughed all the way back to the beach.");
+        rwp3.appendChild(story3);
+
+        rwp3.appendChild(el("div", { className: "q-row", id: "row-q42" }, [
+          el("div", null, [el("span", { className: "q-num" }, "Q42"), el("span", { className: "q-prompt" }, "Now choose the best name for the story:")]),
+          makeRadios("q42", RW_PART3_TITLE.opts, false)
+        ]));
+
+        // R&W Part 4
+        const rwp4 = document.getElementById("mount-rw-part4");
+        rwp4.innerHTML = "";
+        const story4 = el("div", { className: "story-box" });
+        story4.appendChild(el("h4", null, "🐬 Dolphins"));
+        story4.append("Dolphins are very clever animals ");
+        story4.append(el("strong", null, "(43) "));
+        story4.append(makeSelect("q43", RW_PART4[0].opts.map(x => [x, x]), "-- Q43 --", "inline-gap"));
+        story4.append(" live in the sea. They are not fish; they have to come up to the top of the water to breathe air. A dolphin is ");
+        story4.append(el("strong", null, "(44) "));
+        story4.append(makeSelect("q44", RW_PART4[1].opts.map(x => [x, x]), "-- Q44 --", "inline-gap"));
+        story4.append(" than most sharks and it can swim very fast! Dolphins usually live in big families and they love ");
+        story4.append(el("strong", null, "(45) "));
+        story4.append(makeSelect("q45", RW_PART4[2].opts.map(x => [x, x]), "-- Q45 --", "inline-gap"));
+        story4.append(" together in the waves. They make funny clicking sounds to talk to each other. Sometimes, sailors see dolphins swimming ");
+        story4.append(el("strong", null, "(46) "));
+        story4.append(makeSelect("q46", RW_PART4[3].opts.map(x => [x, x]), "-- Q46 --", "inline-gap"));
+        story4.append(" their boats on sunny days. Dolphins eat fish and squid, and they ");
+        story4.append(el("strong", null, "(47) "));
+        story4.append(makeSelect("q47", RW_PART4[4].opts.map(x => [x, x]), "-- Q47 --", "inline-gap"));
+        story4.append(" drink sea water because they get all the water they need from their food.");
+        rwp4.appendChild(story4);
+
+        // R&W Part 5
+        const rwp5 = document.getElementById("mount-rw-part5");
+        rwp5.innerHTML = "";
+        const sections5 = [
+          {
+            title: "Part 1 — Getting Ready for the Party",
+            text: "It was Clare's tenth birthday on Friday, and her parents wanted to have a surprise party in their garden. In the morning, Clare's mum went to the supermarket to buy a chocolate cake, balloons, and bottles of lemonade. Clare's older brother, Nick, went to the toy shop opposite the library. He bought Clare a new board game because she loved playing games with her friends.",
+            qs: RW_PART5.slice(0, 3)
+          },
+          {
+            title: "Part 2 — A Sudden Change in the Weather",
+            text: "At three o'clock, it suddenly became very windy and dark clouds appeared in the sky. “Oh no! We can't have the party outside if it rains!” said Mum. Dad and Nick quickly carried all the tables, chairs, and food inside the living room. They put colourful balloons on the stairs and near the balcony door.",
+            qs: RW_PART5.slice(3, 5)
+          },
+          {
+            title: "Part 3 — Happy Birthday, Clare!",
+            text: "When Clare came home from school at four o'clock, the house was completely quiet. She opened the living room door and twelve of her friends jumped up and shouted, “Happy Birthday, Clare!” A funny clown played music and made balloon animals for everyone. Clare said it was the best birthday party she ever had.",
+            qs: RW_PART5.slice(5, 7)
+          }
+        ];
+        for (const sec of sections5) {
+          rwp5.appendChild(el("div", { className: "story-box" }, [
+            el("h4", null, sec.title),
+            el("p", { style: "margin:0" }, sec.text)
+          ]));
+          for (const q of sec.qs) {
+            const row = el("div", { className: "q-row", id: "row-" + q.id });
+            row.appendChild(el("span", { className: "q-num" }, "Q" + q.num));
+            if (q.before) row.appendChild(document.createTextNode(q.before + " "));
+            row.appendChild(makeInput(q.id, "1–3 words", "inline-gap"));
+            if (q.after) row.appendChild(document.createTextNode(" " + q.after));
+            rwp5.appendChild(row);
+          }
+        }
+
+        // R&W Part 6
+        const rwp6 = document.getElementById("mount-rw-part6");
+        rwp6.innerHTML = "";
+        for (const q of RW_PART6) {
+          const row = el("div", { className: "q-row", id: "row-" + q.id });
+          if (q.kind === "complete") {
+            row.appendChild(el("span", { className: "q-num" }, "Q" + q.num));
+            row.appendChild(document.createTextNode(q.before + " "));
+            row.appendChild(makeInput(q.id, "1–2 words", "inline-gap"));
+            row.appendChild(document.createTextNode(" " + q.after));
+          } else if (q.kind === "qa") {
+            row.appendChild(el("div", null, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.q)]));
+            row.appendChild(makeInput(q.id, "輸入簡短英文回答", "wide"));
+          } else {
+            row.appendChild(el("div", null, [el("span", { className: "q-num" }, "Q" + q.num), el("span", { className: "q-prompt" }, q.q)]));
+            row.appendChild(makeInput(q.id, "例如：A brown dog is catching a ball.", "wide"));
+          }
+          rwp6.appendChild(row);
+        }
+
+        updateProgress();
+      }
+
+      // ==================== GRADING ====================
+      function shieldsFor(score, max) {
+        const pct = score / max;
+        if (pct >= 0.88) return 5;
+        if (pct >= 0.72) return 4;
+        if (pct >= 0.56) return 3;
+        if (pct >= 0.36) return 2;
+        return 1;
+      }
+
+      function renderShields(n) {
+        return "🛡️".repeat(n) + "◽".repeat(5 - n) + " (" + n + " / 5 盾牌)";
+      }
+
+      function evaluateAll() {
+        const results = [];
+        let lScore = 0;
+        let rwScore = 0;
+
+        // L Part 1 (1-5)
+        for (const q of L_PART1) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) lScore++;
+          results.push({ num: q.num, part: "Listening Part 1", prompt: q.name, user: u || "（未作答）", correct: q.ans, status: ok ? "ok" : "no", zh: q.zh });
+        }
+        // L Part 2 (6-10)
+        for (const q of L_PART2) {
+          const u = state.answers[q.id] || "";
+          const ok = q.accept.includes(normalize(u));
+          if (ok) lScore++;
+          results.push({ num: q.num, part: "Listening Part 2", prompt: q.label, user: u || "（未作答）", correct: q.display, status: ok ? "ok" : "no", zh: q.zh });
+        }
+        // L Part 3 (11-15)
+        for (const q of L_PART3) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) lScore++;
+          results.push({ num: q.num, part: "Listening Part 3", prompt: q.item, user: u || "（未作答）", correct: q.ans, status: ok ? "ok" : "no", zh: q.zh });
+        }
+        // L Part 4 (16-20)
+        for (const q of L_PART4) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) lScore++;
+          results.push({ num: q.num, part: "Listening Part 4", prompt: q.q, user: u || "（未作答）", correct: q.ans, status: ok ? "ok" : "no", zh: q.zh });
+        }
+        // L Part 5 (21-25)
+        for (const q of L_PART5) {
+          const u = state.answers[q.id] || "";
+          let ok = false;
+          let disp = q.ans || q.display;
+          if (q.kind === "color") {
+            ok = u === q.ans;
+          } else {
+            ok = q.accept.includes(normalize(u));
+          }
+          if (ok) lScore++;
+          results.push({ num: q.num, part: "Listening Part 5", prompt: q.q, user: u || "（未作答）", correct: disp, status: ok ? "ok" : "no", zh: q.zh });
+        }
+
+        // R&W Part 1 (26-30)
+        for (const q of RW_PART1) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) rwScore++;
+          results.push({ num: q.num, part: "R&W Part 1", prompt: q.def, user: u || "（未作答）", correct: q.ans, status: ok ? "ok" : "no", zh: q.zh });
+        }
+        // R&W Part 2 (31-36)
+        for (const q of RW_PART2) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) rwScore++;
+          results.push({ num: q.num, part: "R&W Part 2", prompt: "Sam: " + q.sam, user: u || "（未作答）", correct: q.ans, status: ok ? "ok" : "no", zh: q.zh });
+        }
+        // R&W Part 3 (37-42)
+        for (const q of RW_PART3_GAPS) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) rwScore++;
+          results.push({ num: q.num, part: "R&W Part 3", prompt: "Story gap (" + q.num + ")", user: u || "（未作答）", correct: q.ans, status: ok ? "ok" : "no", zh: q.zh });
+        }
+        {
+          const u = state.answers.q42 || "";
+          const ok = u === RW_PART3_TITLE.ans;
+          if (ok) rwScore++;
+          results.push({ num: 42, part: "R&W Part 3", prompt: "Best name for the story", user: u || "（未作答）", correct: RW_PART3_TITLE.ans, status: ok ? "ok" : "no", zh: RW_PART3_TITLE.zh });
+        }
+        // R&W Part 4 (43-47)
+        for (const q of RW_PART4) {
+          const u = state.answers[q.id] || "";
+          const ok = u === q.ans;
+          if (ok) rwScore++;
+          results.push({ num: q.num, part: "R&W Part 4", prompt: "Dolphins cloze (" + q.num + ")", user: u || "（未作答）", correct: q.ans, status: ok ? "ok" : "no", zh: q.zh });
+        }
+        // R&W Part 5 (48-54)
+        for (const q of RW_PART5) {
+          const u = state.answers[q.id] || "";
+          const ok = q.accept.includes(normalize(u));
+          if (ok) rwScore++;
+          results.push({ num: q.num, part: "R&W Part 5", prompt: (q.before + " ___ " + q.after).trim(), user: u || "（未作答）", correct: q.display, status: ok ? "ok" : "no", zh: q.zh });
+        }
+        // R&W Part 6 (55-60)
+        for (const q of RW_PART6) {
+          const u = (state.answers[q.id] || "").trim();
+          if (q.kind === "sentence") {
+            const words = u.split(/s+/).filter(w => /[a-zA-Z]/.test(w));
+            const ok = words.length >= 3;
+            if (ok) rwScore++;
+            results.push({
+              num: q.num, part: "R&W Part 6", prompt: q.q,
+              user: u || "（未作答）",
+              correct: "參考範句：" + q.model,
+              status: ok ? "self" : "no",
+              zh: q.zh
+            });
+          } else {
+            const ok = q.accept.includes(normalize(u));
+            if (ok) rwScore++;
+            results.push({
+              num: q.num, part: "R&W Part 6",
+              prompt: q.kind === "complete" ? (q.before + " ___ " + q.after) : q.q,
+              user: u || "（未作答）",
+              correct: q.display,
+              status: ok ? "ok" : "no",
+              zh: q.zh
+            });
+          }
+        }
+
+        return { lScore, rwScore, total: lScore + rwScore, results };
+      }
+
+      function renderReport() {
+        const mount = document.getElementById("report-mount");
+        if (!state.submitted) {
+          mount.innerHTML = "";
+          mount.appendChild(el("div", { className: "empty-report" }, [
+            el("h2", { style: "margin-top:0;color:var(--navy)" }, "尚未交卷"),
+            el("p", { style: "color:var(--muted)" }, "完成聽力與閱讀寫作題目後，按下「交卷並計分」，這裡會顯示完整成績單、劍橋盾牌評級、每題中文詳解與聽力逐字稿。"),
+            el("button", { type: "button", className: "btn orange", onClick: () => submitExam() }, "✅ 立即交卷並計分")
+          ]));
+          return;
+        }
+
+        const { lScore, rwScore, total, results } = evaluateAll();
+        const lShields = shieldsFor(lScore, 25);
+        const rwShields = shieldsFor(rwScore, 35);
+
+        let msg = "";
+        if (total >= 52) msg = "太棒了！你的表現非常穩定，已經具備拿 5 個盾牌的實力，明天正式考試保持平常心就沒問題！";
+        else if (total >= 42) msg = "很不錯喔！基礎很紮實，把下面標紅色的幾題詳解看過一遍，明天一定能更上一層樓！";
+        else if (total >= 30) msg = "表現有在軌道上！建議把錯題和聽力逐字稿對照再聽一次，熟悉題型陷阱後分數會進步很快！";
+        else msg = "完成整份 60 題模擬考已經非常了不起！先看錯題的中文詳解，把常考單字和聽力關鍵字抓出來，明天一定會更順手！";
+
+        mount.innerHTML = "";
+
+        // Hero Score Card
+        mount.appendChild(el("div", { className: "score-hero" }, [
+          el("h2", null, "🏆 A1 Movers 正式模擬考成績單"),
+          el("div", { className: "score-grid" }, [
+            el("div", { className: "score-card" }, [
+              el("div", { className: "sc-label" }, "總分 Total Score"),
+              el("div", { className: "sc-big" }, total + " / 60"),
+              el("div", null, "正確率 " + Math.round((total / 60) * 100) + "%")
+            ]),
+            el("div", { className: "score-card" }, [
+              el("div", { className: "sc-label" }, "聽力 Listening"),
+              el("div", { className: "sc-big" }, lScore + " / 25"),
+              el("div", { className: "shields" }, renderShields(lShields))
+            ]),
+            el("div", { className: "score-card" }, [
+              el("div", { className: "sc-label" }, "閱讀與寫作 Reading & Writing"),
+              el("div", { className: "sc-big" }, rwScore + " / 35"),
+              el("div", { className: "shields" }, renderShields(rwShields))
+            ])
+          ]),
+          el("div", { className: "encourage" }, "💬 " + msg)
+        ]));
+
+        // Full Listening Transcripts (unlocked after submission)
+        const scriptSec = el("div", { className: "part-card" }, [
+          el("div", { className: "part-head" }, [
+            el("h3", null, "📜 聽力完整逐字稿（英中對照）"),
+            el("span", { className: "part-pts" }, "點擊各 Part 展開複習")
+          ])
+        ]);
+        for (const tr of TRANSCRIPTS) {
+          const det = el("details", { className: "script-box" }, [
+            el("summary", null, tr.title)
+          ]);
+          for (const [en, zh] of tr.lines) {
+            det.appendChild(el("div", { className: "script-line" }, [
+              el("div", null, en),
+              el("span", { className: "script-zh" }, zh)
+            ]));
+          }
+          scriptSec.appendChild(det);
+        }
+        mount.appendChild(scriptSec);
+
+        // Detailed 60-Question Review
+        const revCard = el("div", { className: "part-card" }, [
+          el("div", { className: "part-head" }, [
+            el("h3", null, "📝 60 題逐題檢討與中文詳解"),
+            el("span", { className: "part-pts" }, "共 " + results.filter(r => r.status === "no").length + " 題待加強")
+          ])
+        ]);
+        for (const r of results) {
+          const badgeText = r.status === "ok" ? "✓ 答對" : (r.status === "self" ? "✓ 已作答（請對照範句自評）" : "✗ 答錯");
+          revCard.appendChild(el("div", { className: "review-item " + r.status }, [
+            el("div", null, [
+              el("span", { className: "badge " + r.status }, badgeText),
+              el("strong", null, "Q" + r.num + " [" + r.part + "] "),
+              el("span", null, r.prompt)
+            ]),
+            el("div", { className: "rev-meta" }, [
+              el("span", null, "你的答案："),
+              el("strong", { style: r.status === "no" ? "color:var(--red)" : "color:var(--green)" }, r.user),
+              el("span", null, "　｜　標準答案："),
+              el("strong", { style: "color:var(--navy)" }, r.correct)
+            ]),
+            el("div", { className: "rev-exp" }, "💡 " + r.zh)
+          ]));
+        }
+        mount.appendChild(revCard);
+
+        // Highlight rows in tabs too
+        for (const r of results) {
+          const row = document.getElementById("row-q" + r.num);
+          if (row) {
+            row.classList.remove("is-correct", "is-wrong");
+            row.classList.add(r.status === "no" ? "is-wrong" : "is-correct");
+          }
+        }
+      }
+
+      // ==================== TABS & ACTIONS ====================
+      function switchTab(name) {
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          const active = btn.getAttribute("data-tab") === name;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach(p => {
+          p.classList.toggle("active", p.id === "tab-" + name);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function submitExam(force) {
+        let answered = 0;
+        for (let i = 1; i <= 60; i++) {
+          if (state.answers["q" + i] && String(state.answers["q" + i]).trim()) answered++;
+        }
+        if (!force && answered < 60) {
+          const ok = window.confirm("你目前作答了 " + answered + " / 60 題，還有 " + (60 - answered) + " 題未填寫。確定要現在交卷並計分嗎？");
+          if (!ok) return;
+        }
+        stopTimer();
+        state.submitted = true;
+        saveState();
+        renderReport();
+        switchTab("report");
+      }
+
+      // ==================== TIMER ====================
+      let timerId = null;
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return "⏱️ " + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+      function updateTimerUi() {
+        const elTimer = document.getElementById("timer-display");
+        elTimer.textContent = formatTime(state.secondsLeft);
+        elTimer.classList.toggle("low", state.secondsLeft <= 300);
+        document.getElementById("btn-timer-toggle").textContent = timerId ? "暫停計時" : "開始計時";
+      }
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        updateTimerUi();
+      }
+      function toggleTimer() {
+        if (timerId) {
+          stopTimer();
+          return;
+        }
+        timerId = setInterval(() => {
+          if (state.secondsLeft > 0) {
+            state.secondsLeft--;
+            if (state.secondsLeft % 5 === 0) saveState();
+            updateTimerUi();
+          } else {
+            stopTimer();
+            window.alert("時間到！系統將自動幫你交卷並計分。");
+            submitExam(true);
+          }
+        }, 1000);
+        updateTimerUi();
+      }
+
+      // ==================== WIRE UP ====================
+      loadState();
+      renderAll();
+      renderReport();
+      updateTimerUi();
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+      document.getElementById("btn-to-reading").addEventListener("click", () => switchTab("reading"));
+      document.getElementById("btn-back-listening").addEventListener("click", () => switchTab("listening"));
+      document.getElementById("btn-submit-top").addEventListener("click", () => submitExam(false));
+      document.getElementById("btn-submit-bottom").addEventListener("click", () => submitExam(false));
+      document.getElementById("btn-timer-toggle").addEventListener("click", toggleTimer);
+      document.getElementById("btn-timer-reset").addEventListener("click", () => {
+        stopTimer();
+        state.secondsLeft = DEFAULT_SECONDS;
+        saveState();
+        updateTimerUi();
+      });
+      document.getElementById("btn-reset-all").addEventListener("click", () => {
+        if (!window.confirm("確定要清除所有作答紀錄並重新開始嗎？")) return;
+        stopTimer();
+        state = { answers: {}, submitted: false, secondsLeft: DEFAULT_SECONDS };
+        saveState();
+        renderAll();
+        renderReport();
+        updateTimerUi();
+        switchTab("listening");
+      });
+    })();
+  </script>
+</body>
+</html>
